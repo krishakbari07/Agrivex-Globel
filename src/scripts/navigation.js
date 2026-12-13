@@ -1,31 +1,11 @@
-// Navigation: Sticky header scroll transition, Mega Menu, Mobile Drawer & Back to Top
+// Navigation: Sticky Liquid Glass scroll shadow, Mega Menu, Mobile Drawer & Back to Top
 
 function initNavigation() {
   const header = document.getElementById('site-header');
-  const topBar = document.getElementById('top-info-bar');
 
   if (header) {
-    const isHome = header.getAttribute('data-is-home') === 'true';
-
     const updateHeaderState = () => {
-      const scrolled = window.scrollY > 40;
-      if (isHome) {
-        if (scrolled) {
-          header.classList.remove('glass-nav-hero', 'text-white');
-          header.classList.add('liquid-glass-navbar', 'text-charcoal');
-          if (topBar) {
-            topBar.classList.remove('bg-forest-dark/70', 'text-ivory/90', 'border-white/10');
-            topBar.classList.add('bg-forest', 'text-ivory', 'border-forest-dark/20');
-          }
-        } else {
-          header.classList.add('glass-nav-hero', 'text-white');
-          header.classList.remove('liquid-glass-navbar', 'text-charcoal');
-          if (topBar) {
-            topBar.classList.add('bg-forest-dark/70', 'text-ivory/90', 'border-white/10');
-            topBar.classList.remove('bg-forest', 'text-ivory', 'border-forest-dark/20');
-          }
-        }
-      } else if (scrolled) {
+      if (window.scrollY > 24) {
         header.classList.add('shadow-md');
       } else {
         header.classList.remove('shadow-md');

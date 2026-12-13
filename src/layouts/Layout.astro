@@ -3,6 +3,7 @@ import SEO, { type BreadcrumbItem } from '../components/SEO.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsApp from '../components/WhatsApp.astro';
+import SocialRail from '../components/SocialRail.astro';
 import QuoteModal from '../components/QuoteModal.astro';
 import '../styles/global.css';
 
@@ -69,6 +70,17 @@ const {
       crossorigin="anonymous"
     />
     <slot name="head" />
+    <script is:inline>
+      try {
+        var l = localStorage.getItem('agv_lang');
+        if (l) {
+          document.documentElement.setAttribute('lang', l);
+          if (l === 'ar' || l === 'ur') {
+            document.documentElement.setAttribute('dir', 'rtl');
+          }
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-ivory text-charcoal antialiased flex flex-col min-h-screen">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -80,6 +92,7 @@ const {
     </main>
 
     <Footer />
+    <SocialRail />
     <WhatsApp customMessage={whatsappMessage} />
     <QuoteModal />
 
@@ -87,6 +100,7 @@ const {
       import '../scripts/navigation.js';
       import '../scripts/animations.js';
       import '../scripts/forms.js';
+      import '../scripts/i18n.js';
     </script>
   </body>
 </html>

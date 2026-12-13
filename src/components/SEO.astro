@@ -42,9 +42,9 @@ const shouldNoindex = noindex || isPreviewNoindex;
 const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Agrivex Global',
+  name: 'Agrivex Global Impex',
   url: siteUrl,
-  logo: `${siteUrl}/images/logo.png`,
+  logo: `${siteUrl}/images/agrivex-global-impex-logo.png`,
   email: 'agrivexglobalimpex@gmail.com',
   address: {
     '@type': 'PostalAddress',
@@ -91,7 +91,7 @@ const productLd = productSchema
       category: productSchema.category,
       brand: {
         '@type': 'Brand',
-        name: 'Agrivex Global',
+        name: 'Agrivex Global Impex',
       },
       countryOfOrigin: productSchema.origin || 'India',
       ...(productSchema.sku ? { sku: productSchema.sku } : {}),
@@ -106,17 +106,17 @@ const productLd = productSchema
 <link rel="canonical" href={canonicalUrl} />
 {shouldNoindex && <meta name="robots" content="noindex, nofollow" />}
 
-<!-- Icons -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<!-- Brand Icons (public/icons/) -->
+<link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+<link rel="shortcut icon" href="/icons/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#12372A" />
+<meta name="theme-color" content="#062B49" />
 
 <!-- Open Graph -->
-<meta property="og:site_name" content="Agrivex Global" />
+<meta property="og:site_name" content="Agrivex Global Impex" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={type === 'product' ? 'product' : 'website'} />

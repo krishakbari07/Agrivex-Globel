@@ -27,12 +27,12 @@ const breadcrumbs = [
   { label: product.name },
 ];
 
-const waMessage = `Hello Agrivex Global, I would like to request an export quotation for ${product.name} (${product.categoryName}).`;
+const waMessage = `Hello Agrivex Global Impex, I would like to request an export quotation for ${product.name} (${product.categoryName}).`;
 const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 ---
 
 <Layout
-  title={`${product.name} Exporter from India | ${product.categoryName} | Agrivex Global`}
+  title={`${product.name} Exporter from India | ${product.categoryName} | Agrivex Global Impex`}
   description={product.shortDescription}
   image={product.images[0]}
   type="product"
@@ -48,7 +48,7 @@ const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURI
   }}
 >
   <!-- Product Hero / Breadcrumb -->
-  <section class="bg-white border-b border-forest/12 py-10 sm:py-14">
+  <section class="bg-gradient-to-b from-mint/45 to-white border-b border-navy/10 py-10 sm:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <Breadcrumb items={breadcrumbs} />
 
@@ -59,7 +59,7 @@ const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURI
             <img
               id="main-product-image"
               src={product.images[0]}
-              alt={`${product.name} exported by Agrivex Global`}
+              alt={`${product.name} exported by Agrivex Global Impex`}
               width="840"
               height="630"
               class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
@@ -73,7 +73,7 @@ const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURI
               aria-label="Enlarge product image"
               class="absolute bottom-3 right-3 liquid-glass-dark text-white hover:bg-forest px-3 py-2 rounded-sm text-xs font-semibold inline-flex items-center gap-1.5"
             >
-              <ZoomIn class="w-4 h-4 text-gold" aria-hidden="true" />
+              <ZoomIn class="w-4 h-4 text-lime" aria-hidden="true" />
               <span>Zoom</span>
             </button>
           </div>
@@ -115,26 +115,26 @@ const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURI
           </p>
 
           <!-- Key Trade Metadata -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-forest/12">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-navy/12">
             <div class="liquid-glass-panel p-4">
-              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald">
-                <MapPin class="w-4 h-4 text-gold" aria-hidden="true" />
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-agri">
+                <MapPin class="w-4 h-4 text-agri" aria-hidden="true" />
                 <span>Country of Origin</span>
               </div>
-              <div class="text-sm font-semibold text-forest mt-1">{product.origin}</div>
+              <div class="text-sm font-semibold text-navy mt-1">{product.origin}</div>
             </div>
 
             <div class="liquid-glass-panel p-4">
-              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald">
-                <CheckCircle2 class="w-4 h-4 text-gold" aria-hidden="true" />
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-agri">
+                <CheckCircle2 class="w-4 h-4 text-agri" aria-hidden="true" />
                 <span>Export Availability</span>
               </div>
-              <div class="text-sm font-semibold text-forest mt-1">{product.availability}</div>
+              <div class="text-sm font-semibold text-navy mt-1">{product.availability}</div>
             </div>
 
             <div class="liquid-glass-panel p-4 sm:col-span-2">
-              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald">
-                <Package class="w-4 h-4 text-gold" aria-hidden="true" />
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-agri">
+                <Package class="w-4 h-4 text-agri" aria-hidden="true" />
                 <span>Packaging &amp; Order Terms</span>
               </div>
               <div class="text-sm text-charcoal mt-1.5 space-y-1">

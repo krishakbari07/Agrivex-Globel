@@ -3,37 +3,37 @@ import { ArrowRight, Phone, MessageSquare } from '@lucide/astro';
 import company from '../data/company.json';
 
 const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURIComponent(
-  'Hello Agrivex Global, we would like to discuss an agricultural export partnership.'
+  'Hello Agrivex Global Impex, we would like to discuss an agricultural export partnership.'
 )}`;
 ---
 
-<section class="py-20 lg:py-24 bg-forest-dark text-white border-t border-gold/25">
+<section class="py-20 lg:py-24 bg-natural">
   <div class="max-w-5xl mx-auto px-4 sm:px-6" data-reveal>
-    <div class="liquid-glass-card p-8 sm:p-14 text-center hover:transform-none">
-      <div class="eyebrow eyebrow-light justify-center mb-4">International Trade Partnerships</div>
-      <h2 class="font-display text-3xl sm:text-5xl font-semibold text-white leading-tight">
+    <div class="liquid-glass-panel p-8 sm:p-14 text-center hover:transform-none rounded-md">
+      <div class="eyebrow justify-center mb-4">International Trade Partnerships</div>
+      <h2 class="font-display text-3xl sm:text-5xl font-semibold text-navy leading-tight">
         Let's Grow Together Across Borders.
       </h2>
-      <p class="mt-5 text-base sm:text-lg text-ivory/85 max-w-2xl mx-auto leading-relaxed">
+      <p class="mt-5 text-base sm:text-lg text-slate max-w-2xl mx-auto leading-relaxed">
         Connect with our Ahmedabad export desk for current crop specifications, container pricing, sample requests, and shipment schedules.
       </p>
 
       <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-        <a href="/request-quote" class="btn-gold">
+        <a href="/request-quote" class="btn-primary">
           <span>Request a Quote</span>
           <ArrowRight class="w-4 h-4" aria-hidden="true" />
         </a>
-        <a href="/contact" class="liquid-glass-button">
-          <Phone class="w-4 h-4" aria-hidden="true" />
+        <a href="/contact" class="btn-outline-forest">
+          <Phone class="w-4 h-4 text-agri" aria-hidden="true" />
           <span>Contact Our Team</span>
         </a>
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="liquid-glass-button"
+          class="btn-outline-forest"
         >
-          <MessageSquare class="w-4 h-4 text-gold" aria-hidden="true" />
+          <MessageSquare class="w-4 h-4 text-agri" aria-hidden="true" />
           <span>WhatsApp Inquiry</span>
         </a>
       </div>

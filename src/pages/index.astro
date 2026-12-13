@@ -1,41 +1,33 @@
 ---
-import { ArrowRight, Info } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import AboutSection from '../components/AboutSection.astro';
 import CategoryCard from '../components/CategoryCard.astro';
-import ProductCard from '../components/ProductCard.astro';
-import WhyChooseUs from '../components/WhyChooseUs.astro';
-import ExportProcess from '../components/ExportProcess.astro';
 import GlobalMap from '../components/GlobalMap.astro';
-import QualitySection from '../components/QualitySection.astro';
-import Certifications from '../components/Certifications.astro';
 import BrochureSection from '../components/BrochureSection.astro';
 import CTASection from '../components/CTASection.astro';
 
 import company from '../data/company.json';
 import categories from '../data/categories.json';
-import products from '../data/products.json';
-
-const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
 ---
 
 <Layout
   isHome={true}
-  title="Agrivex Global | Indian Agricultural Products Exporter & Global Trade Partner"
-  description="Agrivex Global is an India-based agricultural import-export company delivering cattle feed, pulses, fresh vegetables, fruits, oilseeds, and spices to global markets."
+  title="Agrivex Global Impex | Indian Agricultural Products Exporter & Global Trade Partner"
+  description="Agrivex Global Impex is an India-based agricultural import-export company delivering cattle feed, pulses, fresh vegetables, fruits, oilseeds, and spices to global markets."
 >
-  <!-- 1. Hero Section -->
+  <!-- 1. Animated Six-Commodity Hero Slider -->
   <Hero />
 
   <!-- 2. Trust & Credibility Metrics -->
-  <section id="trust-metrics" class="py-14 bg-ivory-deep/50 hairline-b">
+  <section id="trust-metrics" class="py-14 bg-mint/45 hairline-b">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {company.stats.map((stat) => (
           <div class="liquid-glass-light p-6">
             <div
-              class="font-display text-4xl sm:text-5xl font-semibold text-forest"
+              class="font-display text-4xl sm:text-5xl font-semibold text-navy"
               data-counter={stat.value}
               data-counter-suffix={stat.suffix}
             >
@@ -49,16 +41,16 @@ const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
     </div>
   </section>
 
-  <!-- 3. About Company Section -->
+  <!-- 3. About Company Introduction -->
   <AboutSection />
 
-  <!-- 4. Product Categories Section -->
+  <!-- 4. Six Core Agricultural Commodity Lines -->
   <section class="py-20 lg:py-24 bg-white hairline-b">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
         <div class="max-w-2xl">
           <div class="eyebrow mb-3">What We Export</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest leading-tight">
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy leading-tight">
             Six Core Agricultural Commodity Lines
           </h2>
           <p class="text-slate mt-3 text-base leading-relaxed">
@@ -86,59 +78,12 @@ const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
     </div>
   </section>
 
-  <!-- 5. Featured Products Section -->
-  <section class="py-20 lg:py-24 bg-ivory hairline-b">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-        <div class="max-w-2xl">
-          <div class="eyebrow mb-3">Selected Commodities</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest leading-tight">
-            Featured Export Products
-          </h2>
-          <p class="text-slate mt-3 text-base leading-relaxed">
-            Representative agricultural commodities from our verified export catalog. Click any product for origin, packaging, and technical specifications.
-          </p>
-        </div>
-        <a href="/products" class="btn-primary shrink-0">
-          <span>Browse All {products.length} Products</span>
-          <ArrowRight class="w-4 h-4" aria-hidden="true" />
-        </a>
-      </div>
-
-      <div data-stagger-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-        {featuredProducts.map((product) => (
-          <ProductCard
-            slug={product.slug}
-            name={product.name}
-            category={product.category}
-            categoryName={product.categoryName}
-            shortDescription={product.shortDescription}
-            image={product.images[0]}
-            origin={product.origin}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Why Choose Us -->
-  <WhyChooseUs />
-
-  <!-- 7. Export Process -->
-  <ExportProcess />
-
-  <!-- 8. Global Markets World Map -->
+  <!-- 5. Verified International Export Markets -->
   <GlobalMap />
 
-  <!-- 9. Quality Assurance -->
-  <QualitySection />
-
-  <!-- 10. Certifications & Compliance -->
-  <Certifications compact={true} />
-
-  <!-- 11. Corporate Brochure Section -->
+  <!-- 6. Company Brochure Section -->
   <BrochureSection />
 
-  <!-- 12. Call To Action -->
+  <!-- 7. Contact & Request a Quote CTA -->
   <CTASection />
 </Layout>

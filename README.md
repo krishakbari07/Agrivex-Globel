@@ -1,6 +1,6 @@
-# Agrivex Global — Agricultural Import & Export Website
+# Agrivex Global Impex — Agricultural Import & Export Website
 
-Modern, static B2B international trade website for **Agrivex Global** (Ahmedabad, Gujarat, India), built with **Astro**, **Tailwind CSS**, **GSAP + ScrollTrigger**, and **Lucide Astro**.
+Modern, static B2B international trade website for **Agrivex Global Impex** (Ahmedabad, Gujarat, India), built with **Astro**, **Tailwind CSS**, **GSAP + ScrollTrigger**, and **Lucide Astro**.
 
 ## Tech Stack
 
@@ -16,9 +16,9 @@ Modern, static B2B international trade website for **Agrivex Global** (Ahmedabad
 ```text
 agrivex-global-v2/
 ├── public/
-│   ├── images/              # Brand logo, world map SVG, and commodity photography
+│   ├── icons/               # Agrivex Global Impex leaf favicons & PWA/Apple touch icons
+│   ├── images/              # Brand logo, world map SVG, agricultural footer SVG, flags & photography
 │   ├── documents/           # Optional PDF brochure & certificate files
-│   ├── favicon.svg
 │   └── robots.txt
 ├── src/
 │   ├── components/          # Reusable UI, navigation, forms, SEO, and map components
@@ -61,6 +61,7 @@ All website copy, commodities, categories, markets, and compliance records live 
 - **`src/data/markets.json`**: Verified export destinations and map coordinates.
 - **`src/data/certifications.json`**: Pre-shipment inspection documents and accreditation verification records.
 - **`src/data/gallery.json`**: Categorized gallery imagery with clear source labeling.
+- **`src/data/languages.json` & `public/i18n/*.json`**: 20-language UI metadata and locally stored static translation packs (with automatic `dir="rtl"` for Arabic and Urdu, loaded on-demand with zero API keys or deprecated third-party widgets).
 
 ## Form Configuration (Contact & Request a Quote)
 

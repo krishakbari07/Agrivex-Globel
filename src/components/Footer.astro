@@ -1,5 +1,6 @@
 ---
 import { MapPin, Mail, Phone, ArrowUp, ExternalLink } from '@lucide/astro';
+import AgricultureFooterArt from './AgricultureFooterArt.astro';
 import company from '../data/company.json';
 import categories from '../data/categories.json';
 
@@ -18,158 +19,182 @@ const quickLinks = [
 ];
 ---
 
-<footer class="bg-forest text-ivory border-t border-gold/25">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-10">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-      <!-- Brand Column -->
-      <div class="lg:col-span-4 space-y-5">
-        <a href="/" class="inline-block bg-white px-3 py-2 rounded-sm">
-          <img
-            src="/images/logo.png"
-            alt="Agrivex Global"
-            class="h-11 w-auto object-contain"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <p class="text-sm text-ivory/80 leading-relaxed max-w-sm">
-          {company.shortIntro}
-        </p>
-        <div class="flex items-center gap-3 pt-1">
-          <a
-            href={company.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/20 text-xs font-medium text-ivory hover:border-gold hover:text-gold transition-colors rounded-sm"
-            aria-label="LinkedIn"
-          >
-            <span>LinkedIn</span>
-            <ExternalLink class="w-3 h-3" aria-hidden="true" />
+<div class="relative bg-natural">
+  <AgricultureFooterArt />
+
+  <footer class="relative bg-forest-deep text-natural overflow-hidden">
+    <!-- Subtle Decorative Leaf Watermarks -->
+    <svg
+      class="pointer-events-none absolute -left-10 bottom-6 w-64 h-64 text-lime opacity-[0.05] select-none"
+      viewBox="0 0 128 128"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M24 108c6-28 20-48 40-62 18-12 34-18 50-40-2 34-12 58-32 74-16 12-34 18-52 18 10-14 24-28 46-40-22 8-38 22-52 50Z" stroke="currentColor" stroke-width="2.5" />
+    </svg>
+    <svg
+      class="pointer-events-none absolute right-6 top-10 w-56 h-56 text-lime opacity-[0.04] rotate-12 select-none"
+      viewBox="0 0 128 128"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M24 108c6-28 20-48 40-62 18-12 34-18 50-40-2 34-12 58-32 74-16 12-34 18-52 18 10-14 24-28 46-40-22 8-38 22-52 50Z" stroke="currentColor" stroke-width="2.5" />
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-5">
+          <a href="/" class="inline-block bg-natural/95 px-3.5 py-2 rounded-sm shadow-sm">
+            <img
+              src="/images/agrivex-global-impex-logo.webp"
+              alt="Agrivex Global Impex Logo"
+              width="173"
+              height="90"
+              class="h-12 w-auto object-contain"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
-          <a
-            href={company.social.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/20 text-xs font-medium text-ivory hover:border-gold hover:text-gold transition-colors rounded-sm"
-            aria-label="Instagram"
-          >
-            <span>Instagram</span>
-            <ExternalLink class="w-3 h-3" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-
-      <!-- Quick Links -->
-      <div class="lg:col-span-3">
-        <h2 class="font-display text-base font-semibold text-white mb-4 tracking-wide">
-          Navigation
-        </h2>
-        <ul class="grid grid-cols-1 gap-2 text-sm">
-          {quickLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="text-ivory/75 hover:text-gold transition-colors inline-block"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Product Categories -->
-      <div class="lg:col-span-2">
-        <h2 class="font-display text-base font-semibold text-white mb-4 tracking-wide">
-          Commodities
-        </h2>
-        <ul class="space-y-2 text-sm">
-          {categories.map((cat) => (
-            <li>
-              <a
-                href={`/products/category/${cat.slug}`}
-                class="text-ivory/75 hover:text-gold transition-colors inline-block"
-              >
-                {cat.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Contact Details -->
-      <div class="lg:col-span-3">
-        <div class="liquid-glass-card p-5 space-y-4 hover:transform-none">
-          <h2 class="font-display text-base font-semibold text-white tracking-wide">
-            Trade Headquarters
-          </h2>
-        <ul class="space-y-3.5 text-sm text-ivory/80">
-          <li class="flex items-start gap-3">
-            <MapPin class="w-4 h-4 text-gold shrink-0 mt-1" aria-hidden="true" />
-            <span>{company.headquarters.display}</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <Mail class="w-4 h-4 text-gold shrink-0 mt-1" aria-hidden="true" />
+          <p class="text-sm text-mint/85 leading-relaxed max-w-sm">
+            {company.shortIntro}
+          </p>
+          <div class="flex items-center gap-3 pt-1">
             <a
-              href={`mailto:${company.contact.email}`}
-              class="hover:text-gold transition-colors break-all"
+              href={company.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="liquid-glass-button py-1.5 px-3 text-xs"
+              aria-label="Agrivex Global Impex on LinkedIn"
             >
-              {company.contact.email}
+              <span>LinkedIn</span>
+              <ExternalLink class="w-3 h-3 text-lime" aria-hidden="true" />
             </a>
-          </li>
-          <li class="flex items-start gap-3">
-            <Phone class="w-4 h-4 text-gold shrink-0 mt-1" aria-hidden="true" />
-            <div>
-              <a
-                href={`https://wa.me/${company.contact.whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:text-gold transition-colors font-medium text-white block"
-              >
-                {company.contact.whatsappDisplay} (WhatsApp / Direct)
-              </a>
-              <span class="text-[11px] text-ivory/55 block mt-0.5">
-                {company.contact.responseSla}
-              </span>
-            </div>
-          </li>
-        </ul>
+            <a
+              href={company.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="liquid-glass-button py-1.5 px-3 text-xs"
+              aria-label="Agrivex Global Impex on Instagram"
+            >
+              <span>Instagram</span>
+              <ExternalLink class="w-3 h-3 text-lime" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-3">
+          <h2 class="font-display text-base font-semibold text-white mb-4 tracking-wide">
+            Navigation
+          </h2>
+          <ul class="grid grid-cols-1 gap-2 text-sm">
+            {quickLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-mint/80 hover:text-lime transition-colors inline-block"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Product Categories -->
+        <div class="lg:col-span-2">
+          <h2 class="font-display text-base font-semibold text-white mb-4 tracking-wide">
+            Commodities
+          </h2>
+          <ul class="space-y-2 text-sm">
+            {categories.map((cat) => (
+              <li>
+                <a
+                  href={`/products/category/${cat.slug}`}
+                  class="text-mint/80 hover:text-lime transition-colors inline-block"
+                >
+                  {cat.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Contact Details (Liquid Glass Card) -->
+        <div class="lg:col-span-3">
+          <div class="liquid-glass-card p-5 space-y-4 hover:transform-none">
+            <h2 class="font-display text-base font-semibold text-white tracking-wide">
+              Trade Headquarters
+            </h2>
+            <ul class="space-y-3.5 text-sm text-mint/85">
+              <li class="flex items-start gap-3">
+                <MapPin class="w-4 h-4 text-lime shrink-0 mt-1" aria-hidden="true" />
+                <span>{company.headquarters.display}</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <Mail class="w-4 h-4 text-lime shrink-0 mt-1" aria-hidden="true" />
+                <a
+                  href={`mailto:${company.contact.email}`}
+                  class="hover:text-lime transition-colors break-all"
+                >
+                  {company.contact.email}
+                </a>
+              </li>
+              <li class="flex items-start gap-3">
+                <Phone class="w-4 h-4 text-lime shrink-0 mt-1" aria-hidden="true" />
+                <div>
+                  <a
+                    href={`https://wa.me/${company.contact.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-lime transition-colors font-medium text-white block"
+                  >
+                    {company.contact.whatsappDisplay} (WhatsApp / Direct)
+                  </a>
+                  <span class="text-[11px] text-mint/65 block mt-0.5">
+                    {company.contact.responseSla}
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-7 pb-14 sm:pb-2 sm:pr-44 lg:pr-48 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mint/75">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
+          <span>&copy; {currentYear} {company.legalName}. All Rights Reserved.</span>
+          <span class="hidden sm:inline opacity-40">|</span>
+          <a href="/privacy-policy" class="hover:text-lime transition-colors">Privacy Policy</a>
+          <span class="hidden sm:inline opacity-40">|</span>
+          <a href="/terms" class="hover:text-lime transition-colors">Terms &amp; Conditions</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <span class="text-mint/65">
+            Designed &amp; Developed by{' '}
+            <a
+              href={company.developerCredit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white hover:text-lime underline underline-offset-2"
+            >
+              {company.developerCredit.name}
+            </a>
+          </span>
+          <button
+            type="button"
+            id="back-to-top"
+            class="liquid-glass-button py-1.5 px-3 text-xs"
+            aria-label="Back to top"
+          >
+            <span>Top</span>
+            <ArrowUp class="w-3.5 h-3.5 text-lime" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </div>
-
-    <!-- Bottom Bar -->
-    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/65">
-      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
-        <span>&copy; {currentYear} {company.legalName}. All Rights Reserved.</span>
-        <span class="hidden sm:inline opacity-40">|</span>
-        <a href="/privacy-policy" class="hover:text-gold transition-colors">Privacy Policy</a>
-        <span class="hidden sm:inline opacity-40">|</span>
-        <a href="/terms" class="hover:text-gold transition-colors">Terms &amp; Conditions</a>
-      </div>
-
-      <div class="flex items-center gap-4">
-        <span class="text-ivory/60">
-          Designed &amp; Developed by{' '}
-          <a
-            href={company.developerCredit.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-ivory/90 hover:text-gold underline underline-offset-2"
-          >
-            {company.developerCredit.name}
-          </a>
-        </span>
-        <button
-          type="button"
-          id="back-to-top"
-          class="liquid-glass-button py-1.5 px-3 text-xs"
-          aria-label="Back to top"
-        >
-          <span>Top</span>
-          <ArrowUp class="w-3.5 h-3.5" aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  </div>
-</footer>
+  </footer>
+</div>

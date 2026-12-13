@@ -1,0 +1,37 @@
+---
+import company from '../data/company.json';
+---
+
+<!-- Compact Vertical Floating Social Buttons (Verified Accounts Only) -->
+<aside
+  aria-label="Social media links"
+  class="hidden md:flex flex-col gap-2 fixed left-3 top-1/2 -translate-y-1/2 z-30"
+>
+  <a
+    href={company.social.instagram}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Agrivex Global Impex on Instagram"
+    class="liquid-glass-light w-10 h-10 rounded-full flex items-center justify-center text-navy hover:bg-agri hover:text-white hover:border-agri transition-all duration-200 hover:scale-105 shadow-md"
+  >
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  </a>
+
+  <a
+    href={company.social.linkedin}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Agrivex Global Impex on LinkedIn"
+    class="liquid-glass-light w-10 h-10 rounded-full flex items-center justify-center text-navy hover:bg-agri hover:text-white hover:border-agri transition-all duration-200 hover:scale-105 shadow-md"
+  >
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  </a>
+</aside>

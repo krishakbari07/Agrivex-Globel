@@ -28,14 +28,14 @@ async function initAnimations() {
     if (rect.top < window.innerHeight * 0.92) return;
 
     gsap.from(el, {
-      y: isMobile ? 14 : 22,
+      y: isMobile ? 12 : 18,
       opacity: 0,
-      duration: 0.6,
+      duration: 0.45,
       ease: 'power2.out',
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger: el,
-        start: 'top 88%',
+        start: 'top 94%',
         once: true,
       },
     });
@@ -50,15 +50,15 @@ async function initAnimations() {
     if (rect.top < window.innerHeight * 0.92) return;
 
     gsap.from(items, {
-      y: isMobile ? 12 : 18,
+      y: isMobile ? 10 : 14,
       opacity: 0,
-      duration: 0.5,
-      stagger: isMobile ? 0.04 : 0.06,
+      duration: 0.4,
+      stagger: isMobile ? 0.03 : 0.05,
       ease: 'power2.out',
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger: grid,
-        start: 'top 86%',
+        start: 'top 94%',
         once: true,
       },
     });

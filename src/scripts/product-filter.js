@@ -67,6 +67,8 @@ function initProductFilter() {
         btn.setAttribute('aria-pressed', 'false');
       }
     });
+
+    window.agvRefreshTranslation?.();
   };
 
   categoryButtons.forEach((btn) => {

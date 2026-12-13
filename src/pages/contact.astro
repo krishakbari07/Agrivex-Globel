@@ -9,19 +9,19 @@ const breadcrumbs = [{ label: 'Contact Us' }];
 ---
 
 <Layout
-  title="Contact Agrivex Global | Export Desk & Trade Inquiries"
-  description="Contact Agrivex Global in Ahmedabad, Gujarat, India for agricultural commodity specifications, export pricing, samples, and international trade partnerships."
+  title="Contact Agrivex Global Impex | Export Desk & Trade Inquiries"
+  description="Contact Agrivex Global Impex in Ahmedabad, Gujarat, India for agricultural commodity specifications, export pricing, samples, and international trade partnerships."
   breadcrumbs={breadcrumbs}
 >
-  <section class="bg-forest text-white py-16 sm:py-22 border-b border-gold/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <Breadcrumb items={breadcrumbs} dark={true} />
+  <section class="relative overflow-hidden bg-gradient-to-br from-natural via-mint to-sage/75 py-16 sm:py-22 border-b border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <Breadcrumb items={breadcrumbs} dark={false} />
       <div class="max-w-3xl">
-        <div class="eyebrow eyebrow-light mb-3">Global Trade Desk</div>
-        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight">
+        <div class="eyebrow mb-3">Global Trade Desk</div>
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-navy leading-tight">
           Contact Our Export Team
         </h1>
-        <p class="mt-4 text-ivory/85 text-base sm:text-lg leading-relaxed">
+        <p class="mt-4 text-slate text-base sm:text-lg leading-relaxed">
           Reach our Ahmedabad trade desk for commodity specifications, packaging requirements, sample dispatch, and shipping terms. {company.contact.responseSla}.
         </p>
       </div>
@@ -35,7 +35,7 @@ const breadcrumbs = [{ label: 'Contact Us' }];
         <!-- Info Column -->
         <div class="lg:col-span-5 space-y-5">
           <div class="liquid-glass-light p-6 flex items-start gap-4">
-            <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-mint border border-agri/15 text-agri flex items-center justify-center shrink-0">
               <MapPin class="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
@@ -54,7 +54,7 @@ const breadcrumbs = [{ label: 'Contact Us' }];
           </div>
 
           <div class="liquid-glass-light p-6 flex items-start gap-4">
-            <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-mint border border-agri/15 text-agri flex items-center justify-center shrink-0">
               <Mail class="w-5 h-5" aria-hidden="true" />
             </div>
             <div class="min-w-0">
@@ -70,7 +70,7 @@ const breadcrumbs = [{ label: 'Contact Us' }];
           </div>
 
           <div class="liquid-glass-light p-6 flex items-start gap-4">
-            <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-mint border border-agri/15 text-agri flex items-center justify-center shrink-0">
               <Phone class="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
@@ -91,7 +91,7 @@ const breadcrumbs = [{ label: 'Contact Us' }];
           </div>
 
           <div class="liquid-glass-light p-6 flex items-start gap-4">
-            <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-mint border border-agri/15 text-agri flex items-center justify-center shrink-0">
               <Clock class="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
@@ -162,22 +162,22 @@ const breadcrumbs = [{ label: 'Contact Us' }];
         <div
           id="map-embed-container"
           data-map-src={company.headquarters.mapEmbedUrl}
-          class="relative w-full h-[360px] rounded-sm overflow-hidden border border-forest/15 bg-forest-dark text-white flex items-center justify-center"
+          class="relative w-full h-[360px] rounded-xl overflow-hidden border border-agri/15 bg-gradient-to-br from-mint/85 via-natural to-sage/70 text-navy flex items-center justify-center shadow-subtle"
         >
           <div class="relative z-10 text-center p-6 max-w-md space-y-4">
-            <div class="w-12 h-12 rounded-sm bg-gold text-forest flex items-center justify-center mx-auto">
+            <div class="w-12 h-12 rounded-xl bg-agri/12 border border-agri/20 text-agri flex items-center justify-center mx-auto">
               <MapPin class="w-6 h-6" aria-hidden="true" />
             </div>
             <div>
-              <div class="font-display text-xl text-white">{company.headquarters.display}</div>
-              <p class="text-xs text-ivory/80 mt-1">
+              <div class="font-display text-xl font-semibold text-navy">{company.headquarters.display}</div>
+              <p class="text-xs text-slate mt-1">
                 Interactive map loads on demand to keep initial page loading fast.
               </p>
             </div>
             <button
               type="button"
               id="load-google-map-btn"
-              class="btn-gold text-xs py-2.5 px-5"
+              class="btn-primary text-xs py-2.5 px-5"
             >
               Load Interactive Google Map
             </button>
@@ -197,7 +197,7 @@ const breadcrumbs = [{ label: 'Contact Us' }];
     btn.addEventListener('click', () => {
       const src = container.getAttribute('data-map-src');
       if (!src) return;
-      container.innerHTML = `<iframe title="Agrivex Global Corporate Headquarters in Ahmedabad, Gujarat, India" src="${src}" width="100%" height="360" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      container.innerHTML = `<iframe title="Agrivex Global Impex Corporate Headquarters in Ahmedabad, Gujarat, India" src="${src}" width="100%" height="360" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     });
   });
 </script>

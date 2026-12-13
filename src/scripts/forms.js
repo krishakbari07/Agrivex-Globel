@@ -198,7 +198,7 @@ export function initForms() {
         const getVal = (name) => form.querySelector(`[name="${name}"]`)?.value?.trim() || '';
 
         const lines = [
-          'Hello Agrivex Global, I would like to request an export quotation:',
+          'Hello Agrivex Global Impex, I would like to request an export quotation:',
           getVal('fullName') ? `Name: ${getVal('fullName')}` : '',
           getVal('companyName') ? `Company: ${getVal('companyName')}` : '',
           getVal('productCategory') ? `Category: ${categorySelect.options[categorySelect.selectedIndex]?.text || getVal('productCategory')}` : '',

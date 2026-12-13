@@ -1,0 +1,17 @@
+---
+import fs from 'fs';
+import path from 'path';
+
+const rawSvg = fs.readFileSync(path.resolve('public/images/agriculture-footer.svg'), 'utf8');
+---
+
+<div
+  data-reveal
+  class="w-full overflow-hidden bg-transparent leading-none select-none pointer-events-none -mb-px"
+  aria-hidden="true"
+>
+  <div
+    class="w-full max-w-[1920px] mx-auto [&>svg]:w-full [&>svg]:h-[120px] sm:[&>svg]:h-[170px] lg:[&>svg]:h-[215px] [&>svg]:block"
+    set:html={rawSvg}
+  />
+</div>

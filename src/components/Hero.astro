@@ -1,89 +1,448 @@
 ---
-import { Picture } from 'astro:assets';
-import { ArrowRight, ArrowDown } from '@lucide/astro';
-import company from '../data/company.json';
-import heroImage from '../assets/images/hero_spices.webp';
+import { getImage } from 'astro:assets';
+import { ChevronLeft, ChevronRight, ArrowRight } from '@lucide/astro';
+import categories from '../data/categories.json';
+
+import cattleFeedCover from '../assets/images/category_cattle_feed.webp';
+import pulsesCover from '../assets/images/category_pulses.webp';
+import vegetablesCover from '../assets/images/category_vegetables.webp';
+import fruitsCover from '../assets/images/category_fruits.webp';
+import oilseedsCover from '../assets/images/hero_sesame.webp';
+import spicesCover from '../assets/images/hero_spices.webp';
+
+// Reuse exact 6 category cover images from "Six Core Agricultural Commodity Lines"
+const coverImageMap: Record<string, ImageMetadata> = {
+  'cattle-feed': cattleFeedCover,
+  pulses: pulsesCover,
+  vegetables: vegetablesCover,
+  fruits: fruitsCover,
+  oilseeds: oilseedsCover,
+  spices: spicesCover,
+};
+
+const heroQuotes: Record<string, string> = {
+  'cattle-feed': '"Quality Feed for Better Livestock Nutrition"',
+  pulses: '"Naturally Sourced, Carefully Selected"',
+  vegetables: '"Fresh Produce from Trusted Agricultural Sources"',
+  fruits: '"Naturally Fresh, Globally Connected"',
+  oilseeds: '"Quality Oilseeds for International Markets"',
+  spices: '"Authentic Flavours from Indian Agriculture"',
+};
+
+const slides = await Promise.all(
+  categories.map(async (cat, idx) => {
+    const asset = coverImageMap[cat.slug] || cattleFeedCover;
+    const [avif640, avif1200, webp640, webp1200] = await Promise.all([
+      getImage({ src: asset, width: 640, format: 'avif', quality: 80 }),
+      getImage({ src: asset, width: 1200, format: 'avif', quality: 84 }),
+      getImage({ src: asset, width: 640, format: 'webp', quality: 84 }),
+      getImage({ src: asset, width: 1200, format: 'webp', quality: 88 }),
+    ]);
+
+    return {
+      index: idx,
+      slug: cat.slug,
+      name: cat.name,
+      quote: heroQuotes[cat.slug] || cat.tagline,
+      avifSrcset: `${avif640.src} 640w, ${avif1200.src} 1200w`,
+      webpSrcset: `${webp640.src} 640w, ${webp1200.src} 1200w`,
+      fallbackSrc: webp1200.src,
+      width: webp1200.attributes.width,
+      height: webp1200.attributes.height,
+    };
+  })
+);
 ---
 
-<section class="relative min-h-[88vh] sm:min-h-[92vh] flex items-center bg-forest-dark text-white overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
-  <!-- Prioritized Hero LCP Picture (AVIF + WebP, eager, fetchpriority="high") -->
-  <Picture
-    src={heroImage}
-    formats={['avif', 'webp']}
-    fallbackFormat="webp"
-    widths={[640, 1024, 1600]}
-    sizes="100vw"
-    alt="Indian whole and ground agricultural spices exported by Agrivex Global"
-    loading="eager"
-    decoding="sync"
-    fetchpriority="high"
-    class="absolute inset-0 w-full h-full object-cover object-center"
-  />
-
-  <!-- Contrast Overlay (Pure CSS, non-blocking) -->
-  <div
-    class="absolute inset-0 bg-gradient-to-r from-forest-dark/90 via-forest-dark/75 to-forest-dark/42"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute inset-0 bg-gradient-to-t from-forest-dark/80 via-transparent to-forest-dark/25"
-    aria-hidden="true"
-  ></div>
-
-  <!-- Hero Content (Immediately Visible — No Opacity Delay) -->
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-    <div class="max-w-3xl">
-      <div class="eyebrow eyebrow-light mb-5">
-        Indian Agricultural Export House
-      </div>
-
-      <h1 class="font-display text-4xl sm:text-5xl lg:text-[4rem] font-semibold text-white leading-[1.08] tracking-tight">
-        {company.tagline}
-      </h1>
-
-      <p class="mt-6 text-base sm:text-lg lg:text-xl text-ivory/92 leading-relaxed max-w-2xl font-normal">
-        {company.heroSupportingText}
-      </p>
-
-      <div class="mt-9 flex flex-wrap items-center gap-4">
-        <a href="/products" class="btn-gold">
-          <span>Explore Products</span>
-          <ArrowRight class="w-4 h-4" aria-hidden="true" />
-        </a>
-        <a href="/request-quote" class="liquid-glass-button">
-          <span>Request a Quote</span>
-        </a>
-      </div>
-
-      <!-- Liquid Glass Key Pillars Strip -->
-      <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-xs">
-        <div class="liquid-glass-card p-3.5">
-          <div class="text-gold font-bold uppercase tracking-wider">Origin</div>
-          <div class="text-white mt-1 font-medium">Ahmedabad, India</div>
+<section
+  id="hero-slider"
+  aria-roledescription="carousel"
+  aria-label="Agrivex Global Impex Export Commodities"
+  tabindex="0"
+  class="relative w-full h-[80vh] sm:h-[85vh] lg:h-[88vh] min-h-[520px] max-h-[860px] flex items-center justify-center bg-forest-deep text-white overflow-hidden focus:outline-none"
+>
+  <!-- Edge-to-Edge Agricultural Cover Images -->
+  <div class="absolute inset-0">
+    {slides.map((slide, idx) => {
+      const isFirst = idx === 0;
+      return (
+        <div
+          data-hero-slide={idx}
+          aria-hidden={!isFirst ? 'true' : 'false'}
+          class={`hero-slide absolute inset-0 transition-opacity duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isFirst ? 'is-active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+          }`}
+        >
+          <picture>
+            <source
+              type="image/avif"
+              srcset={isFirst ? slide.avifSrcset : undefined}
+              data-deferred-srcset={!isFirst ? slide.avifSrcset : undefined}
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcset={isFirst ? slide.webpSrcset : undefined}
+              data-deferred-srcset={!isFirst ? slide.webpSrcset : undefined}
+              sizes="100vw"
+            />
+            <img
+              src={isFirst ? slide.fallbackSrc : undefined}
+              data-deferred-src={!isFirst ? slide.fallbackSrc : undefined}
+              alt={`${slide.name} — Agrivex Global Impex agricultural export commodity`}
+              width={slide.width}
+              height={slide.height}
+              loading={isFirst ? 'eager' : 'lazy'}
+              decoding={isFirst ? 'sync' : 'async'}
+              fetchpriority={isFirst ? 'high' : 'low'}
+              class="hero-slide-img w-full h-full object-cover object-center will-change-transform"
+            />
+          </picture>
         </div>
-        <div class="liquid-glass-card p-3.5">
-          <div class="text-gold font-bold uppercase tracking-wider">Portfolio</div>
-          <div class="text-white mt-1 font-medium">48 Export Commodities</div>
-        </div>
-        <div class="liquid-glass-card p-3.5">
-          <div class="text-gold font-bold uppercase tracking-wider">Inspection</div>
-          <div class="text-white mt-1 font-medium">Pre-Shipment Lab Tested</div>
-        </div>
-        <div class="liquid-glass-card p-3.5">
-          <div class="text-gold font-bold uppercase tracking-wider">Response</div>
-          <div class="text-white mt-1 font-medium">Within 4 Business Hours</div>
-        </div>
-      </div>
-    </div>
+      );
+    })}
   </div>
 
-  <!-- Scroll Indicator -->
-  <a
-    href="#trust-metrics"
-    aria-label="Scroll to company overview"
-    class="hidden md:inline-flex items-center gap-2 absolute bottom-7 right-8 z-10 text-xs uppercase tracking-[0.18em] text-ivory/80 hover:text-gold transition-colors"
+  <!-- Ultra-Light Center Contrast Vignette (Keeps hero photography crisp, bright, and vivid) -->
+  <div
+    class="absolute inset-0 z-10 bg-black/8 pointer-events-none"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(6,24,18,0.32)_0%,rgba(6,24,18,0.10)_54%,transparent_100%)] pointer-events-none"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Faint Vertical Hairline Dividers Across Hero (Reference Editorial Frame) -->
+  <div class="hidden md:grid grid-cols-5 absolute inset-0 z-10 pointer-events-none" aria-hidden="true">
+    <div class="border-r border-white/10"></div>
+    <div class="border-r border-white/10"></div>
+    <div class="border-r border-white/10"></div>
+    <div class="border-r border-white/10"></div>
+    <div></div>
+  </div>
+
+  <!-- Centered Category Heading, Quote & Liquid Glass CTA -->
+  <div class="relative z-20 max-w-4xl mx-auto px-14 sm:px-20 text-center">
+    {slides.map((slide, idx) => {
+      const isFirst = idx === 0;
+      const HeadingTag = isFirst ? 'h1' : 'h2';
+      return (
+        <div
+          data-hero-copy={idx}
+          class={isFirst ? 'block' : 'hidden'}
+        >
+          <div class="relative inline-block overflow-hidden align-middle px-2">
+            <HeadingTag
+              data-hero-heading
+              class="font-display font-bold text-white leading-[1.06] tracking-tight drop-shadow-[0_4px_24px_rgba(6,43,73,0.55)] text-[clamp(2.4rem,6vw,5.25rem)] transition-opacity duration-150"
+            >
+              {slide.name}
+            </HeadingTag>
+            <span
+              data-hero-veil
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-white/95 opacity-0 rounded-[2px]"
+            ></span>
+          </div>
+
+          <p
+            data-hero-desc
+            class="mt-4 sm:mt-5 text-base sm:text-xl lg:text-2xl text-white/95 font-medium max-w-2xl mx-auto drop-shadow-[0_2px_12px_rgba(6,43,73,0.6)] transition-all duration-500 ease-out"
+          >
+            {slide.quote}
+          </p>
+
+          <div
+            data-hero-btn
+            class="mt-7 sm:mt-9 transition-all duration-500 ease-out origin-center"
+          >
+            <a
+              href={`/products/category/${slide.slug}`}
+              class="liquid-glass-hero-btn"
+            >
+              <span>View Products</span>
+              <ArrowRight class="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <!-- Vertically Stacked Previous & Next Liquid Glass Arrows on Right Side -->
+  <div
+    class="absolute right-2.5 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2 sm:gap-2.5"
+    aria-label="Hero slide navigation"
   >
-    <span>Scroll</span>
-    <ArrowDown class="w-4 h-4" aria-hidden="true" />
-  </a>
+    <button
+      type="button"
+      id="hero-prev"
+      aria-label="Previous commodity slide"
+      class="liquid-glass-card w-9 h-9 sm:w-12 sm:h-12 rounded-md flex items-center justify-center text-white hover:bg-agri hover:border-lime transition-all focus:outline-none"
+    >
+      <ChevronLeft class="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+    </button>
+    <button
+      type="button"
+      id="hero-next"
+      aria-label="Next commodity slide"
+      class="liquid-glass-card w-9 h-9 sm:w-12 sm:h-12 rounded-md flex items-center justify-center text-white hover:bg-agri hover:border-lime transition-all focus:outline-none"
+    >
+      <ChevronRight class="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- Bottom Center Liquid Glass Slide Indicators -->
+  <div class="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 liquid-glass-dark px-4 py-2.5 rounded-full" role="tablist" aria-label="Select hero slide">
+    {slides.map((slide, idx) => (
+      <button
+        type="button"
+        role="tab"
+        data-hero-dot={idx}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        aria-label={`Slide ${idx + 1}: ${slide.name}`}
+        class={`h-2 rounded-full transition-all duration-300 ${
+          idx === 0 ? 'w-7 bg-lime' : 'w-2 bg-white/55 hover:bg-white/90'
+        }`}
+      ></button>
+    ))}
+  </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.getElementById('hero-slider');
+    if (!slider) return;
+
+    const slideEls = slider.querySelectorAll('[data-hero-slide]');
+    const copyEls = slider.querySelectorAll('[data-hero-copy]');
+    const dotEls = slider.querySelectorAll('[data-hero-dot]');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+
+    const total = slideEls.length;
+    if (total <= 1) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer = null;
+    let seqTimers = [];
+    const INTERVAL_MS = 4500;
+
+    function clearSequenceTimers() {
+      seqTimers.forEach((t) => clearTimeout(t));
+      seqTimers = [];
+    }
+
+    function flashArrowRing(btn) {
+      if (!btn) return;
+      btn.classList.add('hero-arrow-active');
+      setTimeout(() => btn.classList.remove('hero-arrow-active'), 420);
+    }
+
+    function hydrateSlideMedia(idx) {
+      const slideEl = slideEls[idx];
+      if (!slideEl) return;
+      slideEl.querySelectorAll('source[data-deferred-srcset]').forEach((srcEl) => {
+        const val = srcEl.getAttribute('data-deferred-srcset');
+        if (val) {
+          srcEl.setAttribute('srcset', val);
+          srcEl.removeAttribute('data-deferred-srcset');
+        }
+      });
+      const img = slideEl.querySelector('img[data-deferred-src]');
+      if (img) {
+        const val = img.getAttribute('data-deferred-src');
+        if (val) {
+          img.setAttribute('src', val);
+          img.removeAttribute('data-deferred-src');
+        }
+      }
+    }
+
+    function animateCopyEntrance(copyEl) {
+      if (reducedMotion || !copyEl) return;
+      clearSequenceTimers();
+
+      const heading = copyEl.querySelector('[data-hero-heading]');
+      const veil = copyEl.querySelector('[data-hero-veil]');
+      const desc = copyEl.querySelector('[data-hero-desc]');
+      const btn = copyEl.querySelector('[data-hero-btn]');
+
+      // Stage 0: Prepare reference sequencing (subtitle immediate, heading veiled, button compact pill)
+      if (desc) {
+        desc.style.opacity = '0';
+        desc.style.transform = 'translateY(8px)';
+      }
+      if (heading) {
+        heading.style.opacity = '0';
+      }
+      if (veil) {
+        veil.classList.remove('hero-veil-sweep');
+        veil.style.opacity = '0';
+      }
+      if (btn) {
+        btn.style.opacity = '0';
+        btn.style.transform = 'scaleX(0.42) translateY(6px)';
+      }
+
+      // Stage 1 (0ms): Quote/description appears smoothly as image crossfades
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (desc) {
+            desc.style.opacity = '1';
+            desc.style.transform = 'translateY(0)';
+          }
+        });
+      });
+
+      // Stage 2 (~520ms): Block-wipe veil sweeps left-to-right across heading box & uncovers headline
+      seqTimers.push(
+        setTimeout(() => {
+          if (veil) {
+            veil.style.opacity = '1';
+            void veil.offsetWidth;
+            veil.classList.add('hero-veil-sweep');
+          }
+          seqTimers.push(
+            setTimeout(() => {
+              if (heading) heading.style.opacity = '1';
+            }, 260)
+          );
+        }, 520)
+      );
+
+      // Stage 3 (~920ms): Liquid Glass CTA expands cleanly into full width button
+      seqTimers.push(
+        setTimeout(() => {
+          if (btn) {
+            btn.style.opacity = '1';
+            btn.style.transform = 'scaleX(1) translateY(0)';
+          }
+        }, 920)
+      );
+    }
+
+    function showSlide(nextIdx) {
+      const target = (nextIdx + total) % total;
+      if (target === current) return;
+
+      hydrateSlideMedia(target);
+      hydrateSlideMedia((target + 1) % total);
+
+      slideEls.forEach((el, i) => {
+        const active = i === target;
+        el.classList.toggle('is-active', active);
+        el.classList.toggle('opacity-100', active);
+        el.classList.toggle('z-10', active);
+        el.classList.toggle('opacity-0', !active);
+        el.classList.toggle('z-0', !active);
+        el.classList.toggle('pointer-events-none', !active);
+        el.setAttribute('aria-hidden', String(!active));
+      });
+
+      copyEls.forEach((el, i) => {
+        const active = i === target;
+        el.classList.toggle('hidden', !active);
+        el.classList.toggle('block', active);
+        if (active) animateCopyEntrance(el);
+      });
+
+      dotEls.forEach((dot, i) => {
+        const active = i === target;
+        dot.setAttribute('aria-selected', String(active));
+        dot.classList.toggle('w-7', active);
+        dot.classList.toggle('bg-lime', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-white/55', !active);
+      });
+
+      current = target;
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (reducedMotion || document.hidden) return;
+      timer = setInterval(() => {
+        showSlide(current + 1);
+      }, INTERVAL_MS);
+    }
+
+    function resetAutoOnInteraction() {
+      startAuto();
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      flashArrowRing(prevBtn);
+      resetAutoOnInteraction();
+      showSlide(current - 1);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      flashArrowRing(nextBtn);
+      resetAutoOnInteraction();
+      showSlide(current + 1);
+    });
+
+    dotEls.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        resetAutoOnInteraction();
+        showSlide(idx);
+      });
+    });
+
+    slider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        resetAutoOnInteraction();
+        showSlide(current - 1);
+      } else if (e.key === 'ArrowRight') {
+        resetAutoOnInteraction();
+        showSlide(current + 1);
+      }
+    });
+
+    let touchStartX = 0;
+    slider.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0]?.clientX || 0;
+      },
+      { passive: true }
+    );
+
+    slider.addEventListener(
+      'touchend',
+      (e) => {
+        const touchEndX = e.changedTouches[0]?.clientX || 0;
+        const delta = touchEndX - touchStartX;
+        if (Math.abs(delta) > 45) {
+          resetAutoOnInteraction();
+          showSlide(delta > 0 ? current - 1 : current + 1);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    if (!reducedMotion) {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => hydrateSlideMedia(1), { timeout: 1200 });
+      } else {
+        setTimeout(() => hydrateSlideMedia(1), 600);
+      }
+      startAuto();
+    }
+  });
+</script>
