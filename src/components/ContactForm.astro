@@ -1,0 +1,118 @@
+---
+import { Send } from '@lucide/astro';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+
+<form
+  data-validated-form
+  data-endpoint={endpoint}
+  novalidate
+  class="space-y-4"
+>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <input type="hidden" name="formType" value="General Export Contact" />
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+        Full Name <span class="text-red-600">*</span>
+      </label>
+      <input
+        type="text"
+        name="fullName"
+        required
+        placeholder="e.g. John Smith"
+        class="w-full px-3.5 py-2.5 liquid-glass-input text-sm text-charcoal"
+      />
+      <p data-field-error class="hidden text-xs text-red-600 mt-1"></p>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+        Company Name
+      </label>
+      <input
+        type="text"
+        name="companyName"
+        placeholder="e.g. Agro Imports Ltd."
+        class="w-full px-3.5 py-2.5 liquid-glass-input text-sm text-charcoal"
+      />
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+        Email Address <span class="text-red-600">*</span>
+      </label>
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder="name@company.com"
+        class="w-full px-3.5 py-2.5 liquid-glass-input text-sm text-charcoal"
+      />
+      <p data-field-error class="hidden text-xs text-red-600 mt-1"></p>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+        Phone Number
+      </label>
+      <input
+        type="tel"
+        name="phone"
+        placeholder="+1 555 000 0000"
+        class="w-full px-3.5 py-2.5 liquid-glass-input text-sm text-charcoal"
+      />
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+        Country <span class="text-red-600">*</span>
+      </label>
+      <input
+        type="text"
+        name="country"
+        required
+        placeholder="e.g. United Kingdom"
+        class="w-full px-3.5 py-2.5 liquid-glass-input text-sm text-charcoal"
+      />
+      <p data-field-error class="hidden text-xs text-red-600 mt-1"></p>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+        Subject <span class="text-red-600">*</span>
+      </label>
+      <input
+        type="text"
+        name="subject"
+        required
+        placeholder="Commodity Inquiry / Partnership"
+        class="w-full px-3.5 py-2.5 liquid-glass-input text-sm text-charcoal"
+      />
+      <p data-field-error class="hidden text-xs text-red-600 mt-1"></p>
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+      Message <span class="text-red-600">*</span>
+    </label>
+    <textarea
+      name="message"
+      rows="5"
+      required
+      placeholder="Share commodity details, quantity, packaging, destination port, or trade inquiry..."
+      class="w-full px-3.5 py-2.5 liquid-glass-input text-sm text-charcoal"
+    ></textarea>
+    <p data-field-error class="hidden text-xs text-red-600 mt-1"></p>
+  </div>
+
+  <button type="submit" class="btn-primary w-full sm:w-auto">
+    <Send class="w-4 h-4" aria-hidden="true" />
+    <span data-btn-label>Send Message</span>
+  </button>
+
+  <div data-form-status role="status" aria-live="polite" class="hidden"></div>
+</form>

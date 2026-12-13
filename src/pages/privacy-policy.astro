@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import company from '../data/company.json';
+
+const breadcrumbs = [{ label: 'Privacy Policy' }];
+---
+
+<Layout
+  title="Privacy Policy | Agrivex Global"
+  description="Privacy policy describing how Agrivex Global handles trade inquiry details and business contact information."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-forest text-white py-14 border-b border-gold/25">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <Breadcrumb items={breadcrumbs} dark={true} />
+      <h1 class="font-display text-4xl font-semibold text-white">Privacy Policy</h1>
+    </div>
+  </section>
+
+  <section class="py-16 bg-ivory">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 liquid-glass-light p-8 sm:p-12 space-y-6 text-sm text-slate leading-relaxed">
+      <p>
+        <strong>Effective Date:</strong> 2026 &bull; <strong>Controller:</strong> {company.legalName} ({company.headquarters.display})
+      </p>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">1. Information We Collect</h2>
+        <p>
+          When you submit a contact inquiry or export quotation request on our website, we collect the business contact information you voluntarily provide, including your name, company name, email address, phone or WhatsApp number, destination country/port, and commodity specifications.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">2. How We Use Your Information</h2>
+        <p>
+          Submitted information is used solely to prepare commodity quotations, share product specifications and inspection documentation, respond to trade inquiries, and coordinate export logistics. We do not sell or rent your business contact details to third parties.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">3. Third-Party Services</h2>
+        <p>
+          If an external form-processing provider is configured for online submissions, form payloads are transmitted securely to that provider for delivery to our trade desk. WhatsApp links open WhatsApp directly with your prefilled inquiry text.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">4. Contact Regarding Privacy</h2>
+        <p>
+          For questions or deletion requests regarding business contact records, please email{' '}
+          <a href={`mailto:${company.contact.email}`} class="text-emerald font-semibold underline">
+            {company.contact.email}
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "cattle-feed",
+    "legacySlug": "cattlefeed",
+    "name": "Cattle Feed",
+    "shortName": "Cattle Feed",
+    "order": "01",
+    "tagline": "High-protein livestock nutrition, pellets, and oilseed meals",
+    "description": "Nutritious livestock feed commodities including dehydrated alfalfa pellets, balanced dairy rations, mineral mixtures, and solvent-extracted oilseed meals processed for animal health and dairy productivity.",
+    "image": "/images/category_cattle_feed.webp",
+    "featuredImage": "/images/cattle_alfalfa_pellets.webp",
+    "origin": "India",
+    "productCount": 7
+  },
+  {
+    "slug": "pulses",
+    "legacySlug": "pulses",
+    "name": "Pulses",
+    "shortName": "Pulses",
+    "order": "02",
+    "tagline": "Machine-cleaned chickpeas, lentils, kidney beans, and dals",
+    "description": "High-protein Indian legumes and pulses sorted under strict Sortex gravity separators, including Kabuli & Desi chickpeas, Toor dal, Moong beans, Urad dal, Masoor dal, Rajma, green peas, and Lobia.",
+    "image": "/images/category_pulses.webp",
+    "featuredImage": "/images/pulse_chickpeas.webp",
+    "origin": "India",
+    "productCount": 8
+  },
+  {
+    "slug": "vegetables",
+    "legacySlug": "vegetables",
+    "name": "Fresh Vegetables",
+    "shortName": "Vegetables",
+    "order": "03",
+    "tagline": "Farm-fresh Indian produce graded for global export logistics",
+    "description": "Export-grade fresh vegetables sourced directly from India's premier growing belts, including red onions, Jyoti & LR potatoes, sun-cured garlic, G4 green chillies, tomatoes, okra, and gherkins.",
+    "image": "/images/category_vegetables.webp",
+    "featuredImage": "/images/veg_onion.webp",
+    "origin": "India",
+    "productCount": 11
+  },
+  {
+    "slug": "fruits",
+    "legacySlug": "fruits",
+    "name": "Premium Fruits",
+    "shortName": "Fruits",
+    "order": "04",
+    "tagline": "Peak-maturity tropical fruits in climate-controlled transit",
+    "description": "Export-grade fresh Indian fruits harvested at peak maturity and packed for long-distance sea and air freight, featuring Alphonso & Kesar mangoes, table grapes, Bhagwa pomegranates, Cavendish bananas, and coconuts.",
+    "image": "/images/category_fruits.webp",
+    "featuredImage": "/images/fruit_mango.webp",
+    "origin": "India",
+    "productCount": 8
+  },
+  {
+    "slug": "oilseeds",
+    "legacySlug": "oilseeds",
+    "name": "Oil Seeds",
+    "shortName": "Oil Seeds",
+    "order": "05",
+    "tagline": "Double Sortex-cleaned sesame, groundnuts, and oilseeds",
+    "description": "High-oil-yield sesame seeds, Bold & Java groundnuts, niger seeds, and sunflower seeds machine cleaned and double Sortex processed for edible oil extraction, bakery, and confectionery applications.",
+    "image": "/images/hero_sesame.webp",
+    "featuredImage": "/images/seed_white_sesame.webp",
+    "origin": "India",
+    "productCount": 5
+  },
+  {
+    "slug": "spices",
+    "legacySlug": "spices",
+    "name": "Premium Spices",
+    "shortName": "Spices",
+    "order": "06",
+    "tagline": "Aromatic whole and ground spices rich in natural essential oils",
+    "description": "Authentic Indian whole and ground spices selected for rich natural aroma, essential oil content, and vibrant color—covering high-curcumin turmeric, red chilli, cumin, black pepper, cloves, coriander, and fennel.",
+    "image": "/images/hero_spices.webp",
+    "featuredImage": "/images/spice_turmeric_powder.webp",
+    "origin": "India",
+    "productCount": 9
+  }
+]

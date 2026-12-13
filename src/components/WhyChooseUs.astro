@@ -1,0 +1,91 @@
+---
+import {
+  Award,
+  Sprout,
+  FileSpreadsheet,
+  Microscope,
+  PackageCheck,
+  Ship,
+  Headset,
+  Clock,
+} from '@lucide/astro';
+
+const strengths = [
+  {
+    icon: Award,
+    title: 'Premium Quality Products',
+    description: 'Export-grade agricultural commodities cleaned, graded, and verified to meet destination standards.',
+  },
+  {
+    icon: Sprout,
+    title: 'Reliable Farm Sourcing',
+    description: 'Direct procurement from trusted regional growing belts and certified agricultural cooperatives across India.',
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'Competitive Quotations',
+    description: 'Transparent FOB, CIF, and CFR pricing structures built for long-term B2B trade partnerships.',
+  },
+  {
+    icon: Microscope,
+    title: 'Third-Party Inspection',
+    description: 'Pre-shipment verification through accredited laboratories and agencies such as SGS and Geo-Chem.',
+  },
+  {
+    icon: PackageCheck,
+    title: 'Export-Grade Packaging',
+    description: 'Moisture-controlled PP, kraft paper, jute, and ventilated export cartons tailored to buyer specifications.',
+  },
+  {
+    icon: Ship,
+    title: 'International Logistics',
+    description: 'Seamless containerized dry and reefer freight coordination from major Indian seaports and air hubs.',
+  },
+  {
+    icon: Headset,
+    title: 'Dedicated Trade Support',
+    description: 'Responsive export desk providing specifications, sampling coordination, and shipment tracking updates.',
+  },
+  {
+    icon: Clock,
+    title: 'Timely Dispatch & Delivery',
+    description: 'Disciplined scheduling and complete customs documentation to minimize port clearance delays.',
+  },
+];
+---
+
+<section class="py-20 lg:py-24 bg-white hairline-b">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div data-reveal class="max-w-2xl mb-14">
+      <div class="eyebrow mb-3">Why Agrivex Global</div>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest leading-tight">
+        Built for International Trade Dependability
+      </h2>
+      <p class="text-slate mt-3 text-base leading-relaxed">
+        Every container is backed by disciplined sourcing, transparent specifications, and coordinated port logistics.
+      </p>
+    </div>
+
+    <div data-stagger-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {strengths.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div
+            data-stagger-item
+            class="liquid-glass-panel p-6 hover:-translate-y-1"
+          >
+            <div class="w-11 h-11 rounded-sm bg-white/90 border border-forest/12 text-forest flex items-center justify-center mb-5 shadow-xs">
+              <Icon class="w-5 h-5 text-emerald" aria-hidden="true" />
+            </div>
+            <h3 class="font-display text-lg font-semibold text-forest mb-2">
+              {item.title}
+            </h3>
+            <p class="text-sm text-slate leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

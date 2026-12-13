@@ -1,0 +1,63 @@
+---
+import { ShieldCheck, Ship, Clock } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+
+const breadcrumbs = [{ label: 'Request a Quote' }];
+---
+
+<Layout
+  title="Request an Export Quotation | Agrivex Global"
+  description="Request FOB, CIF, or CFR export pricing for Indian agricultural commodities including cattle feed, pulses, fresh vegetables, fruits, oilseeds, and spices."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-forest text-white py-16 sm:py-22 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <Breadcrumb items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl">
+        <div class="eyebrow eyebrow-light mb-3">Commercial Quotation</div>
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight">
+          Request an Export Quote
+        </h1>
+        <p class="mt-4 text-ivory/85 text-base sm:text-lg leading-relaxed">
+          Select your product category, commodity, required quantity, packaging preference, and destination port to receive a tailored export quotation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8 liquid-glass-light p-7 sm:p-10">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest mb-2">
+          Commodity Quotation Form
+        </h2>
+        <p class="text-sm text-slate mb-6">
+          Fields marked with <span class="text-red-600">*</span> are required. You can also compile your selected requirements and send them directly via WhatsApp.
+        </p>
+        <QuoteForm />
+      </div>
+
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="liquid-glass-dark bg-forest text-ivory p-6 space-y-4">
+          <h3 class="font-display text-xl text-white">What We Include in Every Quote</h3>
+          <ul class="space-y-3 text-xs text-ivory/85 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <Ship class="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <span>FOB Indian Port, CFR, or CIF destination port pricing based on container load.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <ShieldCheck class="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <span>Moisture, purity, and grading parameters aligned with destination country norms.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Clock class="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <span>Estimated stuffing timeline, transit lead time, and inspection documentation checklist.</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>

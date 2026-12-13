@@ -1,0 +1,923 @@
+[
+  {
+    "id": "alfalfa-pellets",
+    "slug": "alfalfa-pellets",
+    "name": "Alfalfa Pellets",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "High-protein dehydrated alfalfa pellets compressed for easy digestion and maximum nutrient retention in cattle.",
+    "description": "High-protein dehydrated alfalfa pellets processed and compressed for optimal digestibility, consistent fiber density, and nutrient retention for dairy and beef cattle rations.",
+    "images": ["/images/cattle_alfalfa_pellets.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Form", "value": "Compressed Dehydrated Pellets" },
+      { "label": "Application", "value": "Dairy & Beef Cattle Nutrition" },
+      { "label": "Quality Control", "value": "Pre-shipment Moisture & Purity Inspection" }
+    ],
+    "packaging": "25kg / 50kg PP Woven Bags & Jumbo Bags (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Seasonal Harvest Confirmation",
+    "featured": true
+  },
+  {
+    "id": "dairy-cattle-feed",
+    "slug": "dairy-cattle-feed",
+    "name": "Dairy Cattle Feed",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Balanced dairy ration mixture of flaked grains, corn, and essential energy supplements for dairy cows.",
+    "description": "Balanced dairy ration formulated from flaked grains, corn, and energy supplements to support consistent milk production and livestock herd health.",
+    "images": ["/images/cattle_dairy_feed.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Composition Base", "value": "Flaked Grains, Corn & Energy Supplements" },
+      { "label": "Application", "value": "Lactating & Dairy Herd Rations" }
+    ],
+    "packaging": "25kg / 50kg Export PP Bags (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Order Specification",
+    "featured": false
+  },
+  {
+    "id": "high-protein-mineral-mixtures",
+    "slug": "high-protein-mineral-mixtures",
+    "name": "High Protein & Mineral Mixtures",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Mineralized feed pellets enriched with trace minerals, calcium, and protein for herd growth and vitality.",
+    "description": "Mineralized feed pellets enriched with trace minerals, calcium, and digestible protein designed to support herd growth, metabolic balance, and vitality.",
+    "images": ["/images/cattle_protein_mineral.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Key Nutrients", "value": "Trace Minerals, Calcium & Protein Blend" },
+      { "label": "Form", "value": "Pellets / Granular Mixture" }
+    ],
+    "packaging": "25kg / 50kg Moisture-Barrier Bags (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Order Specification",
+    "featured": false
+  },
+  {
+    "id": "soybean-meal",
+    "slug": "soybean-meal",
+    "name": "Soybean Meal",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Solvent-extracted high protein soybean meal, ideal for livestock feed formulations and animal nutrition.",
+    "description": "Solvent-extracted high-protein soybean meal widely used in commercial cattle, poultry, and aquaculture feed formulations.",
+    "images": ["/images/cattle_soybean_meal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Processing Method", "value": "Solvent-Extracted Meal" },
+      { "label": "Primary Use", "value": "High-Protein Livestock Feed Formulations" }
+    ],
+    "packaging": "50kg PP Bags / Jumbo Tote Bags / Bulk Container",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "rice-bran-white-bran",
+    "slug": "rice-bran-white-bran",
+    "name": "Rice Bran & White Bran",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Nutritious de-oiled rice bran and white wheat bran, rich in dietary fiber and essential vitamins.",
+    "description": "De-oiled rice bran (DORB) and white wheat bran providing digestible fiber, natural energy, and essential vitamins for balanced cattle feed rations.",
+    "images": ["/images/cattle_rice_bran.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Variants", "value": "De-Oiled Rice Bran & White Wheat Bran" },
+      { "label": "Nutritional Profile", "value": "High Dietary Fiber & Essential Vitamins" }
+    ],
+    "packaging": "50kg PP Bags / Bulk Containers (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "rapeseed-meal",
+    "slug": "rapeseed-meal",
+    "name": "Rapeseed Meal",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Mustard and rapeseed meal cake, rich in essential amino acids for livestock feed.",
+    "description": "Mustard and rapeseed meal cake rich in essential amino acids, widely exported for dairy and beef cattle protein supplementation.",
+    "images": ["/images/cattle_rapeseed_meal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Mustard / Rapeseed Extraction Meal Cake" },
+      { "label": "Key Attribute", "value": "Rich in Essential Amino Acids" }
+    ],
+    "packaging": "50kg PP Bags / Bulk Container",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "cottonseed-meal",
+    "slug": "cottonseed-meal",
+    "name": "Cottonseed Meal",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "High-protein cottonseed meal cake processed for beef and dairy cattle feed.",
+    "description": "High-protein cottonseed meal cake processed in Gujarat and central Indian oil mills for beef and dairy livestock nutrition.",
+    "images": ["/images/cattle_cottonseed_meal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Cottonseed Meal Cake" },
+      { "label": "Application", "value": "Beef & Dairy Cattle Protein Ration" }
+    ],
+    "packaging": "50kg PP Woven Bags / Container Bulk",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "chickpeas-chana",
+    "slug": "chickpeas-chana",
+    "name": "Chickpeas (Chana)",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "Kabuli and Desi chickpeas, double Sortex cleaned with uniform size and rich plant protein.",
+    "description": "Export-grade Kabuli and Desi chickpeas double Sortex cleaned for uniform caliber, low foreign matter, and rich plant protein.",
+    "images": ["/images/pulse_chickpeas.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Kabuli & Desi Chickpeas" },
+      { "label": "Cleaning Grade", "value": "Double Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg PP Bags or Vacuum Sacks",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": true
+  },
+  {
+    "id": "toor-dal",
+    "slug": "toor-dal",
+    "name": "Toor Dal",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "Unpolished yellow pigeon peas processed for pure flavor, aroma, and high nutritional value.",
+    "description": "Unpolished yellow pigeon peas (Toor Dal) milled and gravity-sorted for natural flavor, clean cooking texture, and high nutritional density.",
+    "images": ["/images/pulse_toor_dal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Unpolished Yellow Pigeon Peas (Split)" },
+      { "label": "Sorting", "value": "Gravity & Optical Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg PP Bags (Custom retail packs on inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "moong-beans",
+    "slug": "moong-beans",
+    "name": "Moong Beans",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "Whole and split green mung beans harvested for high dietary fiber and easy digestibility.",
+    "description": "Whole and split green mung beans sorted for consistent grain size, bright natural color, high dietary fiber, and easy digestibility.",
+    "images": ["/images/pulse_moong_beans.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Forms Available", "value": "Whole Green Mung & Split Moong Dal" },
+      { "label": "Cleaning", "value": "Machine & Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg Moisture-Proof Sacks",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "urad-dal",
+    "slug": "urad-dal",
+    "name": "Urad Dal",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "Whole black gram and split white urad dal, ideal for traditional recipes and food processing.",
+    "description": "Whole black gram (Urad Whole) and split skinned white urad dal (Urad Gota / Split) graded for food processing and culinary export markets.",
+    "images": ["/images/pulse_urad_dal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Forms Available", "value": "Whole Black Gram & Split White Urad Dal" },
+      { "label": "Cleaning", "value": "Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "masoor-dal",
+    "slug": "masoor-dal",
+    "name": "Masoor Dal",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "Red lentils and whole brown masoor, fast-cooking and packed with essential minerals.",
+    "description": "Split red lentils (Masoor Dal) and whole brown masoor cleaned for uniform color, fast cooking performance, and balanced vegetable protein.",
+    "images": ["/images/pulse_masoor_dal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Forms Available", "value": "Split Red Lentils & Whole Brown Masoor" },
+      { "label": "Cleaning", "value": "Machine & Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "kidney-beans-rajma",
+    "slug": "kidney-beans-rajma",
+    "name": "Kidney Beans (Rajma)",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "Dark red and Jammu rajma kidney beans sorted for glossy skin and rich taste.",
+    "description": "Carefully hand-picked and machine-sorted dark red and Jammu kidney beans (Rajma), packed in moisture-proof export sacks with high plant protein content.",
+    "images": ["/images/pulse_kidney_beans.webp", "/images/hero_pulses.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Bean Count", "value": "180 - 200 Beans per 100g" },
+      { "label": "Purity Grade", "value": "98% Machine Cleaned & Sorted" },
+      { "label": "Moisture Content", "value": "12% Max" },
+      { "label": "Protein Content", "value": "22% - 24% Vegetable Protein" }
+    ],
+    "packaging": "25kg Vacuum Sacks & Bulk Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Cooperative Lot Verification",
+    "featured": true
+  },
+  {
+    "id": "pulses-green-peas",
+    "slug": "pulses-green-peas",
+    "name": "Dry Green Peas (Matar)",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "Export-grade dry green peas sorted for uniform color, intact grain, and natural sweetness.",
+    "description": "Export-grade dry whole and split green peas harvested at peak maturity, machine-cleaned and graded for bulk food distribution and canning.",
+    "images": ["/images/pulse_green_peas.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Whole / Split Dry Green Peas" },
+      { "label": "Cleaning", "value": "Machine Cleaned & Graded" }
+    ],
+    "packaging": "25kg / 50kg PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Seasonal Harvest",
+    "featured": false
+  },
+  {
+    "id": "black-eye-beans-lobia",
+    "slug": "black-eye-beans-lobia",
+    "name": "Black Eye Beans (Lobia)",
+    "category": "pulses",
+    "categoryName": "Pulses",
+    "shortDescription": "White cowpeas with distinct black eyes, sorted for uniform grain size and purity.",
+    "description": "Clean white cowpeas (Black Eye Beans / Lobia) processed through gravity separators for uniform grain size, bright skin, and export-grade purity.",
+    "images": ["/images/pulse_lobia.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "White Cowpeas (Black Eye Beans)" },
+      { "label": "Sorting", "value": "Gravity & Sortex Graded" }
+    ],
+    "packaging": "25kg / 50kg PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "onion",
+    "slug": "onion",
+    "name": "Fresh Red & Pink Onion",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Export-grade red and pink onions with crisp layers, pungent aroma, and high storage shelf life.",
+    "description": "Export-grade Indian red and pink onions cured for dry outer skins, crisp concentric layers, strong pungency, and reliable maritime shelf life.",
+    "images": ["/images/veg_onion.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Red & Pink Indian Onions" },
+      { "label": "Grading", "value": "Export Size Graded & Cured for Shelf Life" }
+    ],
+    "packaging": "Mesh Bags (5kg, 10kg, 20kg, 25kg, 50kg) — Confirm upon inquiry",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Harvest Sourcing",
+    "featured": true
+  },
+  {
+    "id": "potato",
+    "slug": "potato",
+    "name": "Potato (Jyoti & LR)",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Farm-fresh Jyoti and LR potatoes, sorted and graded for uniform size and skin texture.",
+    "description": "Farm-fresh Jyoti and Lady Rosetta (LR) potatoes washed, brushed, and size-graded for table consumption and food-processing exports.",
+    "images": ["/images/veg_potato.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Jyoti & Lady Rosetta (LR)" },
+      { "label": "Grading", "value": "Size Sorted & Skin Checked" }
+    ],
+    "packaging": "Mesh / Leno Bags (10kg, 25kg, 50kg) — Confirm upon inquiry",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Cold Storage & Fresh Harvest",
+    "featured": false
+  },
+  {
+    "id": "garlic",
+    "slug": "garlic",
+    "name": "Fresh Garlic Bulbs",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Bold white garlic bulbs with strong pungent cloves, sun-cured for global shipment.",
+    "description": "Bold white Indian garlic bulbs sun-cured for extended export transit stability, featuring tight papery skins and aromatic pungent cloves.",
+    "images": ["/images/veg_garlic.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Type", "value": "Bold White Sun-Cured Garlic Bulbs" },
+      { "label": "Preparation", "value": "Dry-Cured & Clove-Sorted" }
+    ],
+    "packaging": "Mesh Bags / Cartons (10kg, 20kg, 25kg)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "green-chilli",
+    "slug": "green-chilli",
+    "name": "Green Chilli (G4 & Teja)",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Fresh G4 and Teja green chillies with vibrant glossy skin and fiery heat.",
+    "description": "Fresh G4 and Teja green chillies hand-harvested with intact stems, vibrant glossy green skin, and characteristic pungency for air and reefer export.",
+    "images": ["/images/veg_green_chilli.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "G4 & Teja Green Chillies" },
+      { "label": "Transit Handling", "value": "Pre-Cooled Reefer / Air Cargo" }
+    ],
+    "packaging": "Corrugated Ventilated Export Cartons (3.8kg / 5kg)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "tomato",
+    "slug": "tomato",
+    "name": "Fresh Red Tomato",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Firm red tomatoes harvested at peak color, ideal for fresh consumption and processing.",
+    "description": "Firm export-grade red tomatoes harvested at optimal maturity and graded for uniform shape, color, and transit firmness.",
+    "images": ["/images/veg_tomato.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Grade", "value": "Export Table & Processing Grade" },
+      { "label": "Handling", "value": "Temperature-Controlled Transit" }
+    ],
+    "packaging": "Ventilated Plastic Crates / Corrugated Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Seasonal Harvest",
+    "featured": false
+  },
+  {
+    "id": "okra",
+    "slug": "okra",
+    "name": "Okra (Lady Finger)",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Tender green lady fingers harvested early for low fiber, crisp texture, and premium quality.",
+    "description": "Tender young green okra (lady finger) hand-picked early for low crude fiber, crisp snap, and vibrant color for air-freight markets.",
+    "images": ["/images/veg_okra.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Selection", "value": "Tender Young Pods (Low Fiber)" },
+      { "label": "Logistics", "value": "Air & Refrigerated Export Dispatch" }
+    ],
+    "packaging": "Ventilated Export Cartons (4kg / 5kg)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "cauliflower",
+    "slug": "cauliflower",
+    "name": "Fresh Cauliflower",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Tight white snow-headed cauliflower florets wrapped in protective green outer leaves.",
+    "description": "Compact white snow-headed cauliflower curds wrapped in protective outer jacket leaves to preserve freshness during refrigerated transit.",
+    "images": ["/images/veg_cauliflower.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Curd Quality", "value": "Tight White Snow-Headed Curds" },
+      { "label": "Handling", "value": "Pre-Cooled Cold Chain" }
+    ],
+    "packaging": "Export Crates / Corrugated Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Seasonal Availability",
+    "featured": false
+  },
+  {
+    "id": "cabbage",
+    "slug": "cabbage",
+    "name": "Fresh Green Cabbage",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Solid compact green cabbage heads harvested fresh with smooth outer leaves.",
+    "description": "Dense, compact green cabbage heads harvested fresh and trimmed for clean outer leaves and high refrigerated shelf stability.",
+    "images": ["/images/veg_cabbage.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Head Quality", "value": "Compact & Solid Green Heads" },
+      { "label": "Transit", "value": "Reefer Container Export" }
+    ],
+    "packaging": "Mesh Bags / Ventilated Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Seasonal Availability",
+    "featured": false
+  },
+  {
+    "id": "brinjal",
+    "slug": "brinjal",
+    "name": "Brinjal (Eggplant)",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Deep purple glossy brinjals with tender flesh and low seed content.",
+    "description": "Glossy deep-purple brinjals (eggplant) carefully selected for tender flesh, minimal seed content, and intact green calyxes.",
+    "images": ["/images/veg_brinjal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Appearance", "value": "Deep Purple Glossy Skin" },
+      { "label": "Flesh Quality", "value": "Tender & Low Seed Content" }
+    ],
+    "packaging": "Ventilated Export Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "gherkin",
+    "slug": "gherkin",
+    "name": "Export Gherkins",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Crisp pickled and fresh export gherkins carefully graded by count per kilogram.",
+    "description": "Crisp Indian export gherkins carefully sorted and graded by count per kilogram for international brining, pickling, and food-processing buyers.",
+    "images": ["/images/veg_gherkin.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Forms", "value": "Fresh / Brine & Acetic Acid Preserved" },
+      { "label": "Grading", "value": "Calibrated by Count per Kilogram" }
+    ],
+    "packaging": "Food-Grade HDPE Drums / Export Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Processing",
+    "featured": false
+  },
+  {
+    "id": "fresh-green-peas",
+    "slug": "fresh-green-peas",
+    "name": "Fresh Green Peas",
+    "category": "vegetables",
+    "categoryName": "Fresh Vegetables",
+    "shortDescription": "Sweet green peas podded and quick-frozen or farm-fresh packed for long-distance export.",
+    "description": "Sweet tender green peas supplied either farm-fresh in pods or IQF/quick-frozen for extended international export transit.",
+    "images": ["/images/veg_green_peas.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Supply Options", "value": "Fresh Pods & Quick-Frozen" },
+      { "label": "Harvest Standard", "value": "Picked at Peak Sweetness" }
+    ],
+    "packaging": "Ventilated Cartons / Insulated Export Packs",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Seasonal Fresh / Year-Round Frozen",
+    "featured": false
+  },
+  {
+    "id": "fresh-mango",
+    "slug": "fresh-mango",
+    "name": "Fresh Mango (Alphonso & Kesar)",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Export-grade Alphonso & Kesar mangoes known for rich sweetness, vibrant golden color, and aroma.",
+    "description": "Export-grade Indian Alphonso and Gir Kesar mangoes harvested at physiological maturity for signature saffron pulp color, intense aroma, and rich brix.",
+    "images": ["/images/fruit_mango.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Alphonso & Kesar" },
+      { "label": "Treatment", "value": "Hot Water / Vapor Heat Treated (Destination Compliant)" }
+    ],
+    "packaging": "3kg / 4kg / 5kg Corrugated Export Boxes with Cushioning",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Seasonal Export (April – July; confirm schedule)",
+    "featured": true
+  },
+  {
+    "id": "grapes",
+    "slug": "grapes",
+    "name": "Seedless Table Grapes",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Fresh seedless dark and green table grapes harvested from solar-ripened vineyards with high sugar content.",
+    "description": "Export-grade seedless green and dark table grapes harvested from Nashik belt vineyards with crisp berry texture and balanced Brix sweetness.",
+    "images": ["/images/fruit_grapes.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Thompson Seedless & Black Seedless" },
+      { "label": "Cold Chain", "value": "Pre-Cooled with SO2 Dual-Release Pads" }
+    ],
+    "packaging": "4.5kg / 5kg Export Cartons with Punnets or Pouches",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Seasonal Export (January – May; confirm schedule)",
+    "featured": false
+  },
+  {
+    "id": "pomegranates",
+    "slug": "pomegranates",
+    "name": "Bhagwa Pomegranates",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Bhagwa ruby red pomegranates with juicy seeds, thin skin, and excellent shelf life for long-distance export.",
+    "description": "Premium Bhagwa ruby-red pomegranates prized for deep crimson arils, soft seeds, thin glossy rind, and extended cold-chain shelf life.",
+    "images": ["/images/fruit_pomegranates.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Variety", "value": "Bhagwa Ruby Red" },
+      { "label": "Aril Quality", "value": "Soft-Seeded Deep Crimson Arils" }
+    ],
+    "packaging": "3.5kg / 4kg / 5kg Corrugated Export Boxes",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Multi-Harvest Availability",
+    "featured": false
+  },
+  {
+    "id": "oranges",
+    "slug": "oranges",
+    "name": "Nagpur Oranges & Mandarins",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Juicy Nagpur mandarins and fresh oranges rich in Vitamin C with vibrant color and refreshing flavor.",
+    "description": "Juicy Nagpur mandarins and sweet Indian oranges graded by diameter, waxed and packed in ventilated export cartons for fresh market distribution.",
+    "images": ["/images/fruit_oranges.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Nagpur Mandarins & Fresh Oranges" },
+      { "label": "Grading", "value": "Size Calibrated & Food-Grade Waxed" }
+    ],
+    "packaging": "10kg / 15kg Ventilated Telescopic Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Seasonal Export (October – March; confirm schedule)",
+    "featured": false
+  },
+  {
+    "id": "bananas",
+    "slug": "bananas",
+    "name": "Cavendish Bananas",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Premium Cavendish yellow bananas, uniformly ripened and packed in climate-controlled export cartons.",
+    "description": "Export-grade Grand Naine Cavendish bananas harvested green, washed, fungicide-treated, and vacuum-poly-lined for reefer sea freight.",
+    "images": ["/images/fruit_bananas.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Variety", "value": "Grand Naine Cavendish (G9)" },
+      { "label": "Logistics", "value": "13.5°C Reefer Container Controlled Transit" }
+    ],
+    "packaging": "13kg / 13.5kg Net Corrugated Export Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Harvest",
+    "featured": false
+  },
+  {
+    "id": "guava",
+    "slug": "guava",
+    "name": "Fresh Pink & White Guava",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Farm-fresh pink and white guavas with crisp texture, rich aroma, and high dietary fiber.",
+    "description": "Farm-fresh pink and white guavas selected for firm crisp skin, distinctive tropical aroma, and natural Vitamin C richness.",
+    "images": ["/images/fruit_guava.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Pink & White Flesh Guava" },
+      { "label": "Protection", "value": "Individual Foam Net Sleeves" }
+    ],
+    "packaging": "4kg / 5kg Corrugated Export Boxes",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Multi-Season Harvest",
+    "featured": false
+  },
+  {
+    "id": "papaya",
+    "slug": "papaya",
+    "name": "Red Lady Papaya",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Red Lady papayas with firm orange flesh, high natural sweetness, and digestive enzyme richness.",
+    "description": "Red Lady solo-type papayas featuring firm reddish-orange flesh, sweet aromatic flavor, and protective foam-net export packing.",
+    "images": ["/images/fruit_papaya.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Variety", "value": "Red Lady Solo Papaya" },
+      { "label": "Packaging Protection", "value": "Foam Sleeve Wrapped in Export Cartons" }
+    ],
+    "packaging": "5kg / 10kg Ventilated Export Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "coconut",
+    "slug": "coconut",
+    "name": "Semi-Husked & Tender Coconut",
+    "category": "fruits",
+    "categoryName": "Premium Fruits",
+    "shortDescription": "Semi-husked and fresh tender coconuts harvested for rich electrolyte coconut water and thick kernel.",
+    "description": "Mature semi-husked coconuts with thick white copra kernel and fresh tender green coconuts packed for maritime and air export.",
+    "images": ["/images/fruit_coconut.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Types", "value": "Semi-Husked Mature & Tender Green Coconut" },
+      { "label": "Selection", "value": "Sound Eye Inspection & Weight Graded" }
+    ],
+    "packaging": "25-Nut / 30-Nut PP Mesh Bags or Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "sesame-seeds-white",
+    "slug": "sesame-seeds-white",
+    "name": "Sesame Seeds (White & Hulled)",
+    "category": "oilseeds",
+    "categoryName": "Oil Seeds",
+    "shortDescription": "Natural white and hulled sesame seeds, double Sortex cleaned with 99.9% purity and high oil content.",
+    "description": "Air-hulled and optical double-Sortex cleaned natural white sesame seeds with exceptional oil yields, tailored for industrial bakery, confectionery, tahini, and oil processing.",
+    "images": ["/images/seed_white_sesame.webp", "/images/hero_sesame.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Purity Grade", "value": "99.9% Double Sortex Cleaned" },
+      { "label": "Oil Content", "value": "48% - 50% Minimum" },
+      { "label": "Moisture Content", "value": "5% Max" },
+      { "label": "Free Fatty Acid (FFA)", "value": "1% Max" },
+      { "label": "Appearance", "value": "Pearly White Hulled / Natural Grains" }
+    ],
+    "packaging": "25kg / 50kg Kraft Paper Bags & PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": true
+  },
+  {
+    "id": "sesame-seeds-black",
+    "slug": "sesame-seeds-black",
+    "name": "Sesame Seeds (Black)",
+    "category": "oilseeds",
+    "categoryName": "Oil Seeds",
+    "shortDescription": "Natural black sesame seeds rich in minerals, antioxidants, and aromatic essential oil.",
+    "description": "Sortex-cleaned natural black sesame seeds prized in East Asian culinary applications, bakery toppings, and specialty cold-pressed oil extraction.",
+    "images": ["/images/seed_black_sesame.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Natural Black Sesame Seeds" },
+      { "label": "Cleaning", "value": "Double Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg Multi-Wall Paper or PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "peanuts",
+    "slug": "peanuts",
+    "name": "Groundnuts (Peanuts)",
+    "category": "oilseeds",
+    "categoryName": "Oil Seeds",
+    "shortDescription": "Bold and Java raw peanuts/groundnuts, machine cleaned and graded for oil extraction and edible use.",
+    "description": "Gujarat-sourced Bold and Java raw groundnut kernels, machine-cleaned, aflatoxin-tested, and count-graded for confectionery, roasting, peanut butter, and oil extraction.",
+    "images": ["/images/seed_groundnut.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Bold & Java Raw Groundnut Kernels" },
+      { "label": "Quality Inspection", "value": "Machine Cleaned & Count Graded" }
+    ],
+    "packaging": "25kg / 50kg Jute or Vacuum PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": true
+  },
+  {
+    "id": "niger-seeds",
+    "slug": "niger-seeds",
+    "name": "Niger Seeds",
+    "category": "oilseeds",
+    "categoryName": "Oil Seeds",
+    "shortDescription": "Cleaned black niger seeds rich in healthy fats, essential fatty acids, and birdfeed/oil use.",
+    "description": "Machine-cleaned black niger seeds (Guizotia abyssinica) processed for commercial birdseed blends and specialty edible oil extraction.",
+    "images": ["/images/seed_niger.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Machine-Cleaned Black Niger Seeds" },
+      { "label": "Applications", "value": "Birdseed Blends & Oil Extraction" }
+    ],
+    "packaging": "25kg / 50kg PP or Kraft Paper Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Seasonal & Contract Supply",
+    "featured": false
+  },
+  {
+    "id": "sunflower-seeds",
+    "slug": "sunflower-seeds",
+    "name": "Sunflower Seeds",
+    "category": "oilseeds",
+    "categoryName": "Oil Seeds",
+    "shortDescription": "Premium striped and black sunflower seeds, machine cleaned with high oil yield and nutrition.",
+    "description": "Machine-cleaned striped confectionery and black oil-grade sunflower seeds graded for bakery, snacking, and edible oil extraction.",
+    "images": ["/images/seed_sunflower.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Striped Confectionery & Black Oil Grade" },
+      { "label": "Cleaning", "value": "Gravity & Optical Cleaned" }
+    ],
+    "packaging": "25kg / 50kg PP or Paper Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "turmeric-powder",
+    "slug": "turmeric-powder",
+    "name": "Turmeric Powder",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "High-curcumin golden yellow turmeric powder processed from premium Salem & Nizamabad fingers.",
+    "description": "High-curcumin golden turmeric powder ground from select Salem and Nizamabad fingers under controlled temperatures to retain natural volatile oils and 3.5% - 5.0% active curcumin.",
+    "images": ["/images/spice_turmeric_powder.webp", "/images/hero_spices.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Curcumin Content", "value": "3.5% - 5.0% Active Curcumin" },
+      { "label": "Moisture Content", "value": "10% Max" },
+      { "label": "Extraneous Matter", "value": "0.5% Max" },
+      { "label": "Microbiological Spec", "value": "Steam Sterilized / ETO Treated" },
+      { "label": "Quality Compliance", "value": "EU & US FDA Pesticide Compliant" }
+    ],
+    "packaging": "25kg Paper & Vacuum Barrier Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": true
+  },
+  {
+    "id": "red-chilli-powder",
+    "slug": "red-chilli-powder",
+    "name": "Red Chilli Powder",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Vibrant red stemless chilli powder with high ASTA color value and balanced pungency.",
+    "description": "Vibrant crimson stemless red chilli powder milled from export-grade Indian chillies, tested for ASTA color, capsaicin heat level, and aflatoxin compliance.",
+    "images": ["/images/spice_red_chilli_powder.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Origin Grade", "value": "Stemless Export-Grade Chillies" },
+      { "label": "Attributes", "value": "High ASTA Color & Balanced Pungency" }
+    ],
+    "packaging": "25kg Paper / Poly-Lined Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "cumin",
+    "slug": "cumin",
+    "name": "Cumin Seeds (Jeera)",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Bold aromatic cumin seeds (Jeera), double Sortex cleaned for export purity.",
+    "description": "Bold Gujarat-sourced aromatic cumin seeds (Jeera), double Sortex cleaned for high volatile oil aroma, low moisture, and uniform pale-brown grain quality.",
+    "images": ["/images/spice_cumin_seeds.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Purity Processing", "value": "Double Sortex Cleaned" },
+      { "label": "Form", "value": "Whole Bold Aromatic Seeds" }
+    ],
+    "packaging": "25kg / 50kg PP or Kraft Paper Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": true
+  },
+  {
+    "id": "black-pepper",
+    "slug": "black-pepper",
+    "name": "Black Pepper",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Tellicherry and Malabar black peppercorns known for intense heat and pungent aroma.",
+    "description": "Tellicherry Garbled Extra Bold (TGEB) and Malabar black peppercorns prized globally for high piperine pungency and dense essential oil aroma.",
+    "images": ["/images/spice_black_pepper.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Varieties", "value": "Tellicherry & Malabar Black Peppercorns" },
+      { "label": "Form", "value": "Whole Dried Berries" }
+    ],
+    "packaging": "25kg / 50kg Multi-Layer Barrier Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "cloves",
+    "slug": "cloves",
+    "name": "Whole Spice Cloves",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Handpicked aromatic spice cloves with high eugenol content and intact flower heads.",
+    "description": "Handpicked reddish-brown whole cloves selected for intact flower buds, rich eugenol essential oil concentration, and crisp aroma.",
+    "images": ["/images/spice_cloves.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Selection", "value": "Handpicked with Intact Flower Heads" },
+      { "label": "Aroma Profile", "value": "High Natural Eugenol Oil" }
+    ],
+    "packaging": "25kg / 50kg Jute or Poly-Lined Cartons",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "coriander-seeds",
+    "slug": "coriander-seeds",
+    "name": "Coriander Seeds (Dhania)",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Whole golden green coriander seeds (Dhania) with citrusy aroma and essential oils.",
+    "description": "Whole golden-green Eagle and Scooter grade coriander seeds (Dhania) machine-cleaned for bright color, citrusy aroma, and culinary/oil-extraction use.",
+    "images": ["/images/spice_coriander_seeds.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Color Grade", "value": "Whole Golden Green Seeds" },
+      { "label": "Cleaning", "value": "Machine & Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 40kg / 50kg PP or Paper Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "fenugreek-seeds",
+    "slug": "fenugreek-seeds",
+    "name": "Fenugreek Seeds (Methi)",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Cleaned golden fenugreek seeds (Methi) packed for medicinal, culinary, and oil extractions.",
+    "description": "Sortex-cleaned golden yellow fenugreek seeds (Methi) widely exported for spice blends, oleoresin extraction, and nutraceutical applications.",
+    "images": ["/images/spice_fenugreek_seeds.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Appearance", "value": "Golden Yellow Whole Seeds" },
+      { "label": "Cleaning", "value": "Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg PP Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "fennel-seeds",
+    "slug": "fennel-seeds",
+    "name": "Fennel Seeds (Saunf)",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Sweet aromatic green fennel seeds (Saunf), machine cleaned for confectionery and tea blends.",
+    "description": "Sweet aromatic green fennel seeds (Saunf) sourced from Gujarat growing regions and machine-cleaned for confectionery, herbal infusions, and culinary blends.",
+    "images": ["/images/spice_fennel_seeds.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Appearance", "value": "Bright Green Sweet Aromatic Seeds" },
+      { "label": "Cleaning", "value": "Machine & Sortex Cleaned" }
+    ],
+    "packaging": "25kg / 50kg PP or Kraft Paper Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "ginger-powder",
+    "slug": "ginger-powder",
+    "name": "Dry Ginger Powder",
+    "category": "spices",
+    "categoryName": "Premium Spices",
+    "shortDescription": "Fine golden ginger powder with intense flavor and aromatic properties for culinary use.",
+    "description": "Finely milled dry ginger powder processed from sun-dried Indian ginger rhizomes to preserve zesty gingerol pungency and warm aroma.",
+    "images": ["/images/spice_ginger_powder.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Form", "value": "Fine Milled Dry Ginger Powder" },
+      { "label": "Aroma Profile", "value": "Warm Pungent Gingerol Retention" }
+    ],
+    "packaging": "25kg Food-Grade Kraft Paper / Poly-Lined Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  }
+]

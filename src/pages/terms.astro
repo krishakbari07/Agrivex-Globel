@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import company from '../data/company.json';
+
+const breadcrumbs = [{ label: 'Terms & Conditions' }];
+---
+
+<Layout
+  title="Terms & Conditions | Agrivex Global"
+  description="Website terms of use and commercial inquiry terms for Agrivex Global agricultural export services."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-forest text-white py-14 border-b border-gold/25">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <Breadcrumb items={breadcrumbs} dark={true} />
+      <h1 class="font-display text-4xl font-semibold text-white">Terms &amp; Conditions</h1>
+    </div>
+  </section>
+
+  <section class="py-16 bg-ivory">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 liquid-glass-light p-8 sm:p-12 space-y-6 text-sm text-slate leading-relaxed">
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">1. Informational Catalog Scope</h2>
+        <p>
+          Product descriptions, packaging formats, and general specifications published on this website are provided for commercial reference. Final crop grades, moisture tolerances, pricing, Incoterms (FOB/CFR/CIF), and shipment schedules are governed exclusively by signed proforma invoices and sales contracts.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">2. Seasonal Availability &amp; Compliance</h2>
+        <p>
+          Fresh agricultural commodities are subject to seasonal harvest cycles and destination country phytosanitary import regulations. Pre-shipment inspections and laboratory tests are arranged per contract specifications.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">3. Intellectual Property</h2>
+        <p>
+          All branding, text, and original visual assets on this site remain the property of {company.legalName} or their respective owners.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold text-forest mb-2">4. Inquiries</h2>
+        <p>
+          For commercial terms or clarification, contact{' '}
+          <a href={`mailto:${company.contact.email}`} class="text-emerald font-semibold underline">
+            {company.contact.email}
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

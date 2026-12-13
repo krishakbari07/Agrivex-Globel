@@ -1,0 +1,306 @@
+---
+import fs from 'fs';
+import path from 'path';
+import { Globe, MapPin, ArrowRight } from '@lucide/astro';
+import markets from '../data/markets.json';
+
+export interface Props {
+  showLinkToPage?: boolean;
+}
+
+const { showLinkToPage = true } = Astro.props;
+
+// Equirectangular projection aligned 1:1 with world_map.svg viewBox="0 0 1000 500"
+function projectCoords(lat: number, lon: number) {
+  const x = ((lon + 180) / 360) * 1000;
+  const y = ((90 - lat) / 180) * 500;
+  return {
+    x: Number(x.toFixed(2)),
+    y: Number(y.toFixed(2)),
+    xPct: Number(((x / 1000) * 100).toFixed(3)),
+    yPct: Number(((y / 500) * 100).toFixed(3)),
+  };
+}
+
+// Extract landmass paths from local world_map.svg at build time so there is no white background rect
+const rawMapSvg = fs.readFileSync(path.resolve('public/images/world_map.svg'), 'utf8');
+const pathMatches = [...rawMapSvg.matchAll(/<path[^>]*d="([^"]+)"[^>]*\/?>/g)];
+const landmassPaths = pathMatches.map((m) => m[1]);
+
+const hqProj = projectCoords(markets.headquarters.lat, markets.headquarters.lon);
+const projectedCountries = markets.countries.map((c) => ({
+  ...c,
+  ...projectCoords(c.lat, c.lon),
+}));
+
+// Compute subtle curved trade route path from India HQ to each destination
+function buildArcPath(x1: number, y1: number, x2: number, y2: number) {
+  const mx = (x1 + x2) / 2;
+  const dist = Math.hypot(x2 - x1, y2 - y1);
+  const my = (y1 + y2) / 2 - Math.min(48, Math.max(12, dist * 0.18));
+  return `M ${x1} ${y1} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2} ${y2}`;
+}
+---
+
+<section class="py-20 lg:py-24 bg-forest text-ivory">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <div class="eyebrow eyebrow-light mb-3">Global Export Footprint</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white leading-tight">
+          Verified International Export Markets
+        </h2>
+        <p class="text-ivory/80 mt-3 text-base leading-relaxed">
+          Supplying Indian agricultural commodities from our {markets.headquarters.city} headquarters across verified export markets in Asia, the Middle East, Europe, North America, and Oceania.
+        </p>
+      </div>
+      {showLinkToPage && (
+        <a href="/global-markets" class="btn-outline-light shrink-0">
+          <span>Explore Global Markets</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
+      )}
+    </div>
+
+    <!-- Interactive World Map Container -->
+    <div data-reveal class="glass-dark rounded-sm p-4 sm:p-7 space-y-6">
+      <div class="relative w-full aspect-[2/1] bg-[#081C15] rounded-sm overflow-visible border border-white/12">
+        <!-- Equirectangular Vector World Map + Trade Arcs -->
+        <svg
+          viewBox="0 0 1000 500"
+          class="w-full h-full block rounded-sm select-none pointer-events-none"
+          role="img"
+          aria-label="World map showing Agrivex Global headquarters in India and verified export destinations"
+        >
+          <g fill="#1F513B" stroke="#C6A15B" stroke-opacity="0.28" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round">
+            {landmassPaths.map((d) => (
+              <path d={d} />
+            ))}
+          </g>
+
+          <!-- Subtle Trade Arcs from India HQ -->
+          <g fill="none" stroke-linecap="round">
+            {projectedCountries.map((country) => (
+              <path
+                data-map-arc={country.id}
+                d={buildArcPath(hqProj.x, hqProj.y, country.x, country.y)}
+                stroke="#C6A15B"
+                stroke-width="1"
+                stroke-opacity="0.28"
+                stroke-dasharray="3 3"
+                class="transition-all duration-300"
+              />
+            ))}
+          </g>
+        </svg>
+
+        <!-- India HQ Marker -->
+        <button
+          type="button"
+          data-map-marker={markets.headquarters.id}
+          data-country-name={markets.headquarters.name}
+          data-country-region={`${markets.headquarters.city} • ${markets.headquarters.region}`}
+          data-country-code={markets.headquarters.code}
+          data-country-flag={markets.headquarters.flag}
+          style={`left: ${hqProj.xPct}%; top: ${hqProj.yPct}%;`}
+          class="map-marker is-hq group absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center z-20 hover:z-40 focus-visible:z-40 focus:outline-none"
+          aria-label={`${markets.headquarters.name}, ${markets.headquarters.city}`}
+        >
+          <span class="relative flex h-4 w-4 items-center justify-center">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-65"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-gold border-2 border-forest-dark shadow-md"></span>
+          </span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 whitespace-nowrap glass-tooltip text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-sm flex items-center gap-2 z-40">
+            <img
+              src={markets.headquarters.flag}
+              alt="India national flag"
+              class="w-4 h-3 object-cover rounded-[1px] shrink-0"
+              width="16"
+              height="12"
+            />
+            <span>{markets.headquarters.name}</span>
+          </span>
+        </button>
+
+        <!-- Verified Export Destination Markers -->
+        {projectedCountries.map((country) => (
+          <button
+            type="button"
+            data-map-marker={country.id}
+            data-country-name={country.name}
+            data-country-region={country.region}
+            data-country-code={country.code}
+            data-country-flag={country.flag}
+            style={`left: ${country.xPct}%; top: ${country.yPct}%;`}
+            class="map-marker group absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center z-10 hover:z-40 focus-visible:z-40 focus:outline-none"
+            aria-label={`${country.name} (${country.region})`}
+          >
+            <span class="relative flex h-3.5 w-3.5 items-center justify-center">
+              <span class="hidden group-[.is-active]:inline-flex animate-ping absolute h-full w-full rounded-full bg-gold opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-ivory group-hover:bg-gold group-hover:scale-125 group-[.is-active]:bg-gold group-[.is-active]:scale-125 border border-forest-dark transition-transform duration-200 shadow-sm"></span>
+            </span>
+            <span class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 whitespace-nowrap glass-tooltip text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-sm flex items-center gap-2 z-40">
+              <img
+                src={country.flag}
+                alt={`${country.name} flag`}
+                class="w-4 h-3 object-cover rounded-[1px] shrink-0"
+                width="16"
+                height="12"
+              />
+              <span>{country.name}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Active Destination Spotlight Bar -->
+      <div class="glass-card p-4 sm:p-5 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:transform-none">
+        <div class="flex items-center gap-4">
+          <img
+            id="map-detail-flag"
+            src={markets.headquarters.flag}
+            alt={`${markets.headquarters.name} flag`}
+            class="w-11 h-8 object-cover rounded-[2px] border border-white/25 shrink-0"
+            width="44"
+            height="32"
+          />
+          <div>
+            <div class="flex items-center gap-2 text-xs uppercase tracking-wider text-gold font-bold">
+              <MapPin class="w-3.5 h-3.5" aria-hidden="true" />
+              <span id="map-detail-region">{markets.headquarters.city} • {markets.headquarters.region}</span>
+            </div>
+            <div id="map-detail-name" class="font-display text-xl sm:text-2xl text-white mt-0.5">
+              {markets.headquarters.name}
+            </div>
+          </div>
+        </div>
+        <div class="text-xs text-ivory/75 sm:text-right">
+          <div class="font-semibold text-gold uppercase tracking-wider">Interactive Footprint</div>
+          <div>Select any map marker or country card below</div>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Verified Export Country Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+        <!-- India HQ Card -->
+        <button
+          type="button"
+          data-map-card={markets.headquarters.id}
+          aria-pressed="true"
+          class="map-country-card is-active glass-card p-3.5 rounded-sm text-left flex flex-col justify-between gap-2.5 border-gold/60 bg-white/15 focus:outline-none"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <img
+              src={markets.headquarters.flag}
+              alt="India national flag"
+              class="w-7 h-5 object-cover rounded-[2px] border border-white/20 shrink-0"
+              width="28"
+              height="21"
+              loading="lazy"
+            />
+            <span class="text-[10px] font-bold tracking-widest text-gold uppercase">HQ • {markets.headquarters.code}</span>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-white leading-snug">India (HQ)</div>
+            <div class="flex items-center gap-1 text-[11px] text-ivory/75 mt-1">
+              <MapPin class="w-3 h-3 text-gold shrink-0" aria-hidden="true" />
+              <span>{markets.headquarters.region}</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- 12 Export Destination Cards -->
+        {projectedCountries.map((country) => (
+          <button
+            type="button"
+            data-map-card={country.id}
+            aria-pressed="false"
+            class="map-country-card glass-card p-3.5 rounded-sm text-left flex flex-col justify-between gap-2.5 focus:outline-none"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <img
+                src={country.flag}
+                alt={`${country.name} national flag`}
+                class="w-7 h-5 object-cover rounded-[2px] border border-white/20 shrink-0"
+                width="28"
+                height="21"
+                loading="lazy"
+              />
+              <span class="text-[10px] font-bold tracking-widest text-ivory/70 uppercase">{country.code}</span>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-white leading-snug">{country.name}</div>
+              <div class="flex items-center gap-1 text-[11px] text-ivory/75 mt-1">
+                <MapPin class="w-3 h-3 text-gold shrink-0" aria-hidden="true" />
+                <span>{country.region}</span>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <p class="text-[11px] text-ivory/60 flex items-center gap-1.5 pt-1">
+        <Globe class="w-3.5 h-3.5 text-gold shrink-0" aria-hidden="true" />
+        <span>{markets.verificationNote}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const markers = document.querySelectorAll('[data-map-marker]');
+    const cards = document.querySelectorAll('[data-map-card]');
+    const arcs = document.querySelectorAll('[data-map-arc]');
+    const nameEl = document.getElementById('map-detail-name');
+    const regionEl = document.getElementById('map-detail-region');
+    const flagEl = document.getElementById('map-detail-flag');
+
+    function activateCountry(id) {
+      let matchedMarker = null;
+
+      markers.forEach((m) => {
+        const isMatch = m.getAttribute('data-map-marker') === id;
+        m.classList.toggle('is-active', isMatch);
+        m.classList.toggle('z-30', isMatch);
+        if (isMatch) matchedMarker = m;
+      });
+
+      cards.forEach((c) => {
+        const isMatch = c.getAttribute('data-map-card') === id;
+        c.classList.toggle('is-active', isMatch);
+        c.classList.toggle('border-gold/60', isMatch);
+        c.classList.toggle('bg-white/15', isMatch);
+        c.setAttribute('aria-pressed', String(isMatch));
+      });
+
+      arcs.forEach((arc) => {
+        const isMatch = arc.getAttribute('data-map-arc') === id;
+        arc.setAttribute('stroke-opacity', isMatch ? '0.9' : '0.25');
+        arc.setAttribute('stroke-width', isMatch ? '1.8' : '1');
+      });
+
+      if (matchedMarker && nameEl && regionEl && flagEl) {
+        const name = matchedMarker.getAttribute('data-country-name') || '';
+        const region = matchedMarker.getAttribute('data-country-region') || '';
+        const flag = matchedMarker.getAttribute('data-country-flag') || '';
+        nameEl.textContent = name;
+        regionEl.textContent = region;
+        flagEl.setAttribute('src', flag);
+        flagEl.setAttribute('alt', `${name} flag`);
+      }
+    }
+
+    markers.forEach((m) => {
+      m.addEventListener('click', () => {
+        activateCountry(m.getAttribute('data-map-marker'));
+      });
+    });
+
+    cards.forEach((c) => {
+      c.addEventListener('click', () => {
+        activateCountry(c.getAttribute('data-map-card'));
+      });
+    });
+  });
+</script>

@@ -1,0 +1,92 @@
+---
+import SEO, { type BreadcrumbItem } from '../components/SEO.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import QuoteModal from '../components/QuoteModal.astro';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'product';
+  noindex?: boolean;
+  isHome?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  whatsappMessage?: string;
+  productSchema?: {
+    name: string;
+    description: string;
+    image: string;
+    category: string;
+    origin?: string;
+    sku?: string;
+  };
+}
+
+const {
+  title,
+  description,
+  canonical,
+  image,
+  type = 'website',
+  noindex = false,
+  isHome = false,
+  breadcrumbs = [],
+  whatsappMessage,
+  productSchema,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      image={image}
+      type={type}
+      noindex={noindex}
+      breadcrumbs={breadcrumbs}
+      productSchema={productSchema}
+    />
+    <!-- Preload critical local WOFF2 fonts -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/manrope-400.woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/playfair-display-600.woff2"
+      crossorigin="anonymous"
+    />
+    <slot name="head" />
+  </head>
+  <body class="bg-ivory text-charcoal antialiased flex flex-col min-h-screen">
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <Navbar isHome={isHome} currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <WhatsApp customMessage={whatsappMessage} />
+    <QuoteModal />
+
+    <script>
+      import '../scripts/navigation.js';
+      import '../scripts/animations.js';
+      import '../scripts/forms.js';
+    </script>
+  </body>
+</html>

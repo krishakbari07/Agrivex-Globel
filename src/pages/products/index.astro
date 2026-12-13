@@ -1,0 +1,146 @@
+---
+import { Search, RotateCcw } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTASection from '../../components/CTASection.astro';
+
+import categories from '../../data/categories.json';
+import products from '../../data/products.json';
+
+const breadcrumbs = [{ label: 'Products' }];
+---
+
+<Layout
+  title="Agricultural Commodities Catalog | Agrivex Global"
+  description="Browse Agrivex Global's export catalog of Indian cattle feed, pulses, fresh vegetables, tropical fruits, oilseeds, and whole & ground spices."
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Page Header -->
+  <section class="bg-forest text-white py-16 sm:py-20 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <Breadcrumb items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl">
+        <div class="eyebrow eyebrow-light mb-3">Export Product Directory</div>
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight">
+          Indian Agricultural Commodities
+        </h1>
+        <p class="mt-4 text-ivory/80 text-base sm:text-lg leading-relaxed">
+          Explore our 48 verified agricultural products across 6 core categories, sourced from Indian growing belts and graded for international buyers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Navigation Strip -->
+  <section class="liquid-glass-light border-x-0 border-t-0 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter products by category">
+          <button
+            type="button"
+            data-filter-category="all"
+            aria-pressed="true"
+            class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm border border-forest bg-forest text-white transition-colors"
+          >
+            All ({products.length})
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-filter-category={cat.slug}
+              aria-pressed="false"
+              class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm border border-forest/20 bg-white text-forest hover:border-forest transition-colors"
+            >
+              {cat.shortName} ({cat.productCount})
+            </button>
+          ))}
+        </div>
+
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <Search
+              class="w-4 h-4 text-slate absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              id="product-search-input"
+              placeholder="Search spices, pulses, onions..."
+              aria-label="Search agricultural products"
+              class="w-full pl-10 pr-4 py-2 text-sm liquid-glass-input text-charcoal"
+            />
+          </div>
+
+          <button
+            type="button"
+            id="clear-filters-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-forest border border-forest/20 rounded-sm hover:bg-ivory transition-colors"
+            title="Reset all filters"
+          >
+            <RotateCcw class="w-3.5 h-3.5" aria-hidden="true" />
+            <span class="hidden md:inline">Clear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Direct Pages Links -->
+      <div class="mt-4 pt-3 border-t border-forest/10 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate">
+        <span class="font-semibold text-forest">Dedicated Category Pages:</span>
+        {categories.map((cat) => (
+          <a href={`/products/category/${cat.slug}`} class="hover:text-emerald underline underline-offset-2">
+            {cat.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <section class="py-14 lg:py-16 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between mb-8">
+        <p id="product-count" class="text-sm font-semibold text-forest">
+          Showing {products.length} commodities
+        </p>
+        <a href="/request-quote" class="text-xs font-bold uppercase tracking-wider text-emerald hover:text-forest underline underline-offset-4">
+          Need Custom Specifications? Request Quote
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {products.map((product) => (
+          <ProductCard
+            slug={product.slug}
+            name={product.name}
+            category={product.category}
+            categoryName={product.categoryName}
+            shortDescription={product.shortDescription}
+            image={product.images[0]}
+            origin={product.origin}
+          />
+        ))}
+      </div>
+
+      <!-- Empty Search State -->
+      <div
+        id="empty-search-state"
+        class="hidden liquid-glass-panel p-12 text-center max-w-lg mx-auto mt-6"
+      >
+        <h2 class="font-display text-2xl text-forest">No matching commodities found</h2>
+        <p class="text-sm text-slate mt-2 leading-relaxed">
+          Try a different keyword or reset the category filter to browse all 48 agricultural commodities.
+        </p>
+        <button type="button" id="clear-filters-empty" class="btn-primary mt-6 text-xs">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</Layout>
+
+<script>
+  import '../../scripts/product-filter.js';
+</script>

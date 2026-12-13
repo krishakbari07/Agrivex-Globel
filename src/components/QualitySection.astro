@@ -1,0 +1,73 @@
+---
+import { Sprout, SearchCheck, Package, Warehouse, FileText, ShieldCheck, ArrowRight } from '@lucide/astro';
+
+const practices = [
+  {
+    icon: Sprout,
+    title: 'Product Sourcing',
+    description: 'Direct procurement from established regional growing belts and farm cooperatives across India.',
+  },
+  {
+    icon: SearchCheck,
+    title: 'Multi-Stage Inspection',
+    description: 'Sortex grading, moisture verification, and pre-shipment inspection through agencies like SGS and Geo-Chem.',
+  },
+  {
+    icon: Package,
+    title: 'Export Packaging',
+    description: 'Moisture-barrier PP sacks, multi-wall kraft paper bags, jute sacks, and ventilated export cartons.',
+  },
+  {
+    icon: Warehouse,
+    title: 'Hygienic Storage',
+    description: 'Dry, temperature-managed, and pest-controlled staging prior to container loading.',
+  },
+  {
+    icon: FileText,
+    title: 'Complete Documentation',
+    description: 'Phytosanitary certificates, Certificates of Analysis (COA), Fumigation, and Origin certification.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Export Compliance',
+    description: 'Alignment with destination port quarantine, labeling, and customs entry regulations.',
+  },
+];
+---
+
+<section class="py-20 lg:py-24 bg-white hairline-b">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div class="max-w-2xl">
+        <div class="eyebrow mb-3">Quality Assurance</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest leading-tight">
+          Rigorous Quality Control Across Every Lot
+        </h2>
+      </div>
+      <a href="/quality-assurance" class="btn-outline-forest shrink-0">
+        <span>View Quality Standards</span>
+        <ArrowRight class="w-4 h-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div data-stagger-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {practices.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div
+            data-stagger-item
+            class="p-7 liquid-glass-panel flex flex-col gap-3 hover:-translate-y-1"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+                <Icon class="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 class="font-display text-xl font-semibold text-forest">{item.title}</h3>
+            </div>
+            <p class="text-sm text-slate leading-relaxed">{item.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+{
+  "inspectionDocuments": [
+    {
+      "id": "phytosanitary",
+      "name": "Phytosanitary Certificate",
+      "issuer": "Government Quarantine / Plant Protection Authorities",
+      "category": "Mandatory Export Clearance",
+      "description": "Issued by authorized plant quarantine departments verifying that agricultural shipments are inspected and free from regulated pests and diseases.",
+      "verified": true,
+      "previewImage": null,
+      "pdfUrl": null,
+      "note": "Issued per shipment prior to vessel loading."
+    },
+    {
+      "id": "coa",
+      "name": "Certificate of Analysis (COA)",
+      "issuer": "Accredited Third-Party Inspection Agencies (e.g., SGS / Geo-Chem)",
+      "category": "Laboratory Quality Verification",
+      "description": "Batch-specific laboratory test report covering purity, moisture content, aflatoxin thresholds, size grading, and physical specifications.",
+      "verified": true,
+      "previewImage": null,
+      "pdfUrl": null,
+      "note": "Provided per export lot upon pre-shipment inspection."
+    },
+    {
+      "id": "fumigation-origin",
+      "name": "Fumigation & Certificate of Origin",
+      "issuer": "Authorized Chambers of Commerce & Quarantine Agencies",
+      "category": "Customs & Origin Compliance",
+      "description": "Certifies Indian origin of agricultural commodities and phytosanitary fumigation compliance required for destination port customs clearance.",
+      "verified": true,
+      "previewImage": null,
+      "pdfUrl": null,
+      "note": "Prepared with commercial invoice, packing list, and bill of lading."
+    }
+  ],
+  "referencedAccreditations": [
+    {
+      "id": "iso-9001",
+      "name": "ISO 9001:2015 Quality Management",
+      "status": "Pending Client Document Verification",
+      "description": "Referenced on the existing Agrivex Global website for quality management across processing, grading, and export operations. Official certificate copy and registration number are awaiting client upload.",
+      "verifiedDocumentAvailable": false,
+      "previewImage": null,
+      "pdfUrl": null
+    },
+    {
+      "id": "apeda",
+      "name": "APEDA Registration",
+      "status": "Pending Client Document Verification",
+      "description": "Agricultural and Processed Food Products Export Development Authority registration referenced on the existing website. RCMC certificate copy is awaiting client upload.",
+      "verifiedDocumentAvailable": false,
+      "previewImage": null,
+      "pdfUrl": null
+    },
+    {
+      "id": "fssai",
+      "name": "FSSAI Export Compliance",
+      "status": "Pending Client Document Verification",
+      "description": "Food Safety and Standards Authority of India license referenced on the existing website. Verified license number and PDF document are awaiting client upload.",
+      "verifiedDocumentAvailable": false,
+      "previewImage": null,
+      "pdfUrl": null
+    },
+    {
+      "id": "organic",
+      "name": "USDA / NPOP Organic Sourcing",
+      "status": "Pending Client Document Verification",
+      "description": "Referenced for select organic pulse lines on the existing website. Scope certificate copies from cooperative suppliers are provided upon verified inquiry and pending public upload.",
+      "verifiedDocumentAvailable": false,
+      "previewImage": null,
+      "pdfUrl": null
+    }
+  ]
+}

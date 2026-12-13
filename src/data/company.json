@@ -1,0 +1,73 @@
+{
+  "name": "Agrivex Global",
+  "legalName": "Agrivex Global",
+  "tagline": "Rooted in Quality. Connected Globally.",
+  "heroSupportingText": "Delivering premium agricultural commodities from India's finest farms to international markets.",
+  "shortIntro": "Agrivex Global is an India-based agricultural import-export company supplying export-grade commodities, pulses, spices, oilseeds, fresh produce, and cattle feed to international markets.",
+  "description": "Agrivex Global operates as an agricultural import-export enterprise based in Ahmedabad, Gujarat, India. We source, grade, inspect, and ship Indian agricultural commodities—including cattle feed, pulses, fresh vegetables, fruits, oilseeds, and spices—to international buyers with a focus on quality, transparency, and timely global logistics.",
+  "vision": "To be a global leader in import-export business with trust and integrity.",
+  "mission": "To provide high-quality products with timely delivery and dependable service.",
+  "values": "We believe in honesty, quality, transparency, and long-term business relationships.",
+  "headquarters": {
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "country": "India",
+    "display": "Ahmedabad, Gujarat, India",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117499.78917849646!2d72.48421884024344!3d23.022505008544837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0x4fcedd11614f6516!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
+    "mapExternalUrl": "https://maps.google.com/?q=Ahmedabad,Gujarat,India"
+  },
+  "contact": {
+    "email": "agrivexglobalimpex@gmail.com",
+    "whatsappNumber": "919106125051",
+    "whatsappDisplay": "+91 91061 25051",
+    "phoneListedLegacy": "+91 (124) 456-7890",
+    "phoneVerificationRequired": true,
+    "phoneVerificationNote": "Legacy site listed +91 (124) 456-7890 alongside WhatsApp +91 91061 25051; client confirmation of landline number is pending.",
+    "responseSla": "Inquiries answered within 4 business hours",
+    "businessHours": "Monday – Saturday, 09:30 AM – 06:30 PM IST (Client verification recommended)"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/agrivex_global?utm_source=qr&igsh=aDhpcjhrZHVtczhw",
+    "linkedin": "https://www.linkedin.com/company/agrivex-global/"
+  },
+  "stats": [
+    {
+      "value": 20,
+      "suffix": "+",
+      "label": "Countries Exported To",
+      "note": "Reported on existing website; map currently lists 12 primary destinations (client verification pending for full country roster)."
+    },
+    {
+      "value": 70,
+      "suffix": "K+",
+      "label": "Metric Tons Delivered",
+      "note": "Reported on existing website; subject to client audit verification."
+    },
+    {
+      "value": 6,
+      "suffix": "",
+      "label": "Core Product Categories",
+      "note": "Cattle Feed, Pulses, Fresh Vegetables, Premium Fruits, Oil Seeds, and Premium Spices."
+    },
+    {
+      "value": 7,
+      "suffix": "+",
+      "label": "Years Trade Excellence",
+      "note": "Reported on existing website; subject to client verification."
+    }
+  ],
+  "brochure": {
+    "title": "Agrivex Global Corporate Product Catalog 2026",
+    "available": false,
+    "pdfPath": null,
+    "statusNote": "Digital PDF brochure is dispatched directly by our export desk upon inquiry while the public download file is finalized with the client."
+  },
+  "forms": {
+    "providerNote": "Set PUBLIC_FORM_ENDPOINT in environment variables (e.g., Formspree endpoint) to activate live email dispatch.",
+    "defaultEndpoint": ""
+  },
+  "developerCredit": {
+    "name": "Krish Akbari",
+    "url": "https://www.linkedin.com/in/krish-akbari-576571323/"
+  }
+}

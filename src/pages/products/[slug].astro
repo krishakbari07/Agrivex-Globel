@@ -1,0 +1,357 @@
+---
+import { ArrowRight, MapPin, Package, CheckCircle2, MessageSquare, ZoomIn, X } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTASection from '../../components/CTASection.astro';
+
+import products from '../../data/products.json';
+import company from '../../data/company.json';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+
+const relatedProducts = products
+  .filter((p) => p.category === product.category && p.slug !== product.slug)
+  .slice(0, 4);
+
+const breadcrumbs = [
+  { label: 'Products', href: '/products' },
+  { label: product.categoryName, href: `/products/category/${product.category}` },
+  { label: product.name },
+];
+
+const waMessage = `Hello Agrivex Global, I would like to request an export quotation for ${product.name} (${product.categoryName}).`;
+const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+---
+
+<Layout
+  title={`${product.name} Exporter from India | ${product.categoryName} | Agrivex Global`}
+  description={product.shortDescription}
+  image={product.images[0]}
+  type="product"
+  breadcrumbs={breadcrumbs}
+  whatsappMessage={waMessage}
+  productSchema={{
+    name: product.name,
+    description: product.description,
+    image: product.images[0],
+    category: product.categoryName,
+    origin: product.origin,
+    sku: product.id,
+  }}
+>
+  <!-- Product Hero / Breadcrumb -->
+  <section class="bg-white border-b border-forest/12 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <Breadcrumb items={breadcrumbs} />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mt-6">
+        <!-- Product Image Gallery -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="relative bg-ivory-deep border border-forest/15 rounded-sm overflow-hidden group">
+            <img
+              id="main-product-image"
+              src={product.images[0]}
+              alt={`${product.name} exported by Agrivex Global`}
+              width="840"
+              height="630"
+              class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <button
+              type="button"
+              id="product-lightbox-open"
+              aria-label="Enlarge product image"
+              class="absolute bottom-3 right-3 liquid-glass-dark text-white hover:bg-forest px-3 py-2 rounded-sm text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              <ZoomIn class="w-4 h-4 text-gold" aria-hidden="true" />
+              <span>Zoom</span>
+            </button>
+          </div>
+
+          {product.images.length > 1 && (
+            <div class="flex flex-wrap gap-3">
+              {product.images.map((img, index) => (
+                <button
+                  type="button"
+                  data-gallery-thumb={img}
+                  aria-label={`View image ${index + 1} of ${product.name}`}
+                  class={`w-20 h-16 rounded-sm overflow-hidden border-2 transition-colors ${
+                    index === 0 ? 'border-forest' : 'border-forest/15 hover:border-gold'
+                  }`}
+                >
+                  <img src={img} alt={`${product.name} thumbnail ${index + 1}`} class="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <!-- Product Summary & Trade Actions -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <a
+              href={`/products/category/${product.category}`}
+              class="eyebrow hover:text-forest transition-colors"
+            >
+              {product.categoryName}
+            </a>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest mt-3 leading-tight">
+              {product.name}
+            </h1>
+          </div>
+
+          <p class="text-base sm:text-lg text-slate leading-relaxed">
+            {product.description}
+          </p>
+
+          <!-- Key Trade Metadata -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-forest/12">
+            <div class="liquid-glass-panel p-4">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald">
+                <MapPin class="w-4 h-4 text-gold" aria-hidden="true" />
+                <span>Country of Origin</span>
+              </div>
+              <div class="text-sm font-semibold text-forest mt-1">{product.origin}</div>
+            </div>
+
+            <div class="liquid-glass-panel p-4">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald">
+                <CheckCircle2 class="w-4 h-4 text-gold" aria-hidden="true" />
+                <span>Export Availability</span>
+              </div>
+              <div class="text-sm font-semibold text-forest mt-1">{product.availability}</div>
+            </div>
+
+            <div class="liquid-glass-panel p-4 sm:col-span-2">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald">
+                <Package class="w-4 h-4 text-gold" aria-hidden="true" />
+                <span>Packaging &amp; Order Terms</span>
+              </div>
+              <div class="text-sm text-charcoal mt-1.5 space-y-1">
+                <div><strong>Packaging Options:</strong> {product.packaging}</div>
+                <div><strong>Minimum Order Quantity:</strong> {product.minimumOrderQuantity}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              data-open-quote-modal
+              data-product-slug={product.slug}
+              data-category-slug={product.category}
+              class="btn-primary"
+            >
+              <span>Request a Quote</span>
+              <ArrowRight class="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            <a
+              href={`/request-quote?product=${encodeURIComponent(product.slug)}&category=${encodeURIComponent(product.category)}`}
+              class="btn-outline-forest"
+            >
+              <span>Full Quotation Form</span>
+            </a>
+
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold"
+            >
+              <MessageSquare class="w-4 h-4" aria-hidden="true" />
+              <span>WhatsApp Inquiry</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specifications Table Section -->
+  <section class="py-14 bg-ivory border-b border-forest/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest mb-5">
+            Commodity Specifications
+          </h2>
+          <div class="liquid-glass-light overflow-hidden">
+            <table class="w-full text-left border-collapse text-sm">
+              <tbody>
+                <tr class="border-b border-forest/10">
+                  <th scope="row" class="py-3.5 px-5 bg-ivory/60 font-semibold text-forest w-2/5">
+                    Product Name
+                  </th>
+                  <td class="py-3.5 px-5 text-charcoal">{product.name}</td>
+                </tr>
+                <tr class="border-b border-forest/10">
+                  <th scope="row" class="py-3.5 px-5 bg-ivory/60 font-semibold text-forest">
+                    Category
+                  </th>
+                  <td class="py-3.5 px-5 text-charcoal">{product.categoryName}</td>
+                </tr>
+                <tr class="border-b border-forest/10">
+                  <th scope="row" class="py-3.5 px-5 bg-ivory/60 font-semibold text-forest">
+                    Origin
+                  </th>
+                  <td class="py-3.5 px-5 text-charcoal">{product.origin}</td>
+                </tr>
+                {product.specifications.map((spec) => (
+                  <tr class="border-b border-forest/10 last:border-b-0">
+                    <th scope="row" class="py-3.5 px-5 bg-ivory/60 font-semibold text-forest">
+                      {spec.label}
+                    </th>
+                    <td class="py-3.5 px-5 text-charcoal">{spec.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="liquid-glass-light p-6 sm:p-7 space-y-4">
+            <div class="eyebrow">Pre-Shipment Assurance</div>
+            <h3 class="font-display text-2xl font-semibold text-forest">
+              Export Documentation Support
+            </h3>
+            <p class="text-sm text-slate leading-relaxed">
+              Detailed laboratory parameters, moisture percentages, and custom packing configurations are confirmed per buyer contract and accompanied by pre-shipment inspection records where required.
+            </p>
+            <ul class="space-y-2 text-sm text-charcoal pt-1">
+              <li class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-emerald shrink-0" aria-hidden="true" />
+                <span>Phytosanitary Certificate</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-emerald shrink-0" aria-hidden="true" />
+                <span>Certificate of Analysis (COA) via SGS / Geo-Chem</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-emerald shrink-0" aria-hidden="true" />
+                <span>Fumigation &amp; Certificate of Origin</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  {relatedProducts.length > 0 && (
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="eyebrow mb-2">Same Category</div>
+            <h2 class="font-display text-3xl font-semibold text-forest">
+              More in {product.categoryName}
+            </h2>
+          </div>
+          <a href={`/products/category/${product.category}`} class="btn-outline-forest text-xs py-2.5 px-4">
+            View Category
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {relatedProducts.map((rel) => (
+            <ProductCard
+              slug={rel.slug}
+              name={rel.name}
+              category={rel.category}
+              categoryName={rel.categoryName}
+              shortDescription={rel.shortDescription}
+              image={rel.images[0]}
+              origin={rel.origin}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTASection />
+
+  <!-- Product Lightbox Modal -->
+  <div
+    id="product-lightbox"
+    class="fixed inset-0 z-50 hidden bg-charcoal/90 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged product photograph"
+  >
+    <button
+      type="button"
+      id="product-lightbox-close"
+      class="absolute top-5 right-5 p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-sm"
+      aria-label="Close image preview"
+    >
+      <X class="w-6 h-6" aria-hidden="true" />
+    </button>
+    <img
+      id="product-lightbox-img"
+      src={product.images[0]}
+      alt={product.name}
+      class="max-h-[85vh] max-w-full object-contain rounded-sm border border-white/15"
+    />
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const mainImg = document.getElementById('main-product-image');
+    const lightbox = document.getElementById('product-lightbox');
+    const lightboxImg = document.getElementById('product-lightbox-img');
+    const openBtn = document.getElementById('product-lightbox-open');
+    const closeBtn = document.getElementById('product-lightbox-close');
+
+    document.querySelectorAll('[data-gallery-thumb]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-gallery-thumb');
+        if (src && mainImg) {
+          mainImg.setAttribute('src', src);
+          if (lightboxImg) lightboxImg.setAttribute('src', src);
+        }
+      });
+    });
+
+    const openLightbox = () => {
+      if (!lightbox || !lightboxImg || !mainImg) return;
+      lightboxImg.setAttribute('src', mainImg.getAttribute('src') || '');
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    };
+
+    const closeLightbox = () => {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    mainImg?.addEventListener('click', openLightbox);
+    openBtn?.addEventListener('click', openLightbox);
+    closeBtn?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  });
+</script>

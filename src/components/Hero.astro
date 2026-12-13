@@ -1,0 +1,89 @@
+---
+import { Picture } from 'astro:assets';
+import { ArrowRight, ArrowDown } from '@lucide/astro';
+import company from '../data/company.json';
+import heroImage from '../assets/images/hero_spices.webp';
+---
+
+<section class="relative min-h-[88vh] sm:min-h-[92vh] flex items-center bg-forest-dark text-white overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
+  <!-- Prioritized Hero LCP Picture (AVIF + WebP, eager, fetchpriority="high") -->
+  <Picture
+    src={heroImage}
+    formats={['avif', 'webp']}
+    fallbackFormat="webp"
+    widths={[640, 1024, 1600]}
+    sizes="100vw"
+    alt="Indian whole and ground agricultural spices exported by Agrivex Global"
+    loading="eager"
+    decoding="sync"
+    fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+  />
+
+  <!-- Contrast Overlay (Pure CSS, non-blocking) -->
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-forest-dark/90 via-forest-dark/75 to-forest-dark/42"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-forest-dark/80 via-transparent to-forest-dark/25"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Hero Content (Immediately Visible — No Opacity Delay) -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
+    <div class="max-w-3xl">
+      <div class="eyebrow eyebrow-light mb-5">
+        Indian Agricultural Export House
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[4rem] font-semibold text-white leading-[1.08] tracking-tight">
+        {company.tagline}
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg lg:text-xl text-ivory/92 leading-relaxed max-w-2xl font-normal">
+        {company.heroSupportingText}
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="/products" class="btn-gold">
+          <span>Explore Products</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
+        <a href="/request-quote" class="liquid-glass-button">
+          <span>Request a Quote</span>
+        </a>
+      </div>
+
+      <!-- Liquid Glass Key Pillars Strip -->
+      <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-xs">
+        <div class="liquid-glass-card p-3.5">
+          <div class="text-gold font-bold uppercase tracking-wider">Origin</div>
+          <div class="text-white mt-1 font-medium">Ahmedabad, India</div>
+        </div>
+        <div class="liquid-glass-card p-3.5">
+          <div class="text-gold font-bold uppercase tracking-wider">Portfolio</div>
+          <div class="text-white mt-1 font-medium">48 Export Commodities</div>
+        </div>
+        <div class="liquid-glass-card p-3.5">
+          <div class="text-gold font-bold uppercase tracking-wider">Inspection</div>
+          <div class="text-white mt-1 font-medium">Pre-Shipment Lab Tested</div>
+        </div>
+        <div class="liquid-glass-card p-3.5">
+          <div class="text-gold font-bold uppercase tracking-wider">Response</div>
+          <div class="text-white mt-1 font-medium">Within 4 Business Hours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <a
+    href="#trust-metrics"
+    aria-label="Scroll to company overview"
+    class="hidden md:inline-flex items-center gap-2 absolute bottom-7 right-8 z-10 text-xs uppercase tracking-[0.18em] text-ivory/80 hover:text-gold transition-colors"
+  >
+    <span>Scroll</span>
+    <ArrowDown class="w-4 h-4" aria-hidden="true" />
+  </a>
+</section>

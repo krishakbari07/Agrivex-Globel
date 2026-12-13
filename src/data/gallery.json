@@ -1,0 +1,98 @@
+[
+  {
+    "id": "gal-containers",
+    "title": "Export Container Port Operations",
+    "category": "Export Shipments",
+    "caption": "Containerized cargo loading operations supporting international sea-freight dispatches.",
+    "sourceType": "Illustrative Trade & Logistics Imagery",
+    "image": "/images/about_containers.webp"
+  },
+  {
+    "id": "gal-truck",
+    "title": "Inland Freight & Port Transit",
+    "category": "Export Shipments",
+    "caption": "Inland logistics fleet connecting regional agricultural hubs in Gujarat to maritime ports.",
+    "sourceType": "Illustrative Trade & Logistics Imagery",
+    "image": "/images/about_truck.webp"
+  },
+  {
+    "id": "gal-pulses-harvest",
+    "title": "High-Protein Pulses & Legumes",
+    "category": "Products",
+    "caption": "Assorted Indian chickpeas, kidney beans, and lentils graded for export shipments.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/category_pulses.webp"
+  },
+  {
+    "id": "gal-spices-harvest",
+    "title": "Indian Whole & Ground Spices",
+    "category": "Quality Inspection",
+    "caption": "High-curcumin turmeric, cumin, and whole spices inspected for purity and essential oil retention.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/hero_spices.webp"
+  },
+  {
+    "id": "gal-sesame",
+    "title": "Sortex-Cleaned White Sesame",
+    "category": "Packaging",
+    "caption": "Double Sortex-cleaned white sesame seeds prepared for 25kg and 50kg kraft paper export sacks.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/hero_sesame.webp"
+  },
+  {
+    "id": "gal-cattle-feed",
+    "title": "Livestock Feed & Alfalfa Pellets",
+    "category": "Warehouses",
+    "caption": "Pelleted cattle feed and oilseed meals staged for bulk and bagged export containers.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/category_cattle_feed.webp"
+  },
+  {
+    "id": "gal-vegetables",
+    "title": "Farm-Fresh Vegetables Sourcing",
+    "category": "Agricultural Farms",
+    "caption": "Fresh red onions, potatoes, and cured garlic sourced from certified Indian agricultural belts.",
+    "sourceType": "Illustrative Farm & Harvest Photography",
+    "image": "/images/hero_vegetables.webp"
+  },
+  {
+    "id": "gal-fruits",
+    "title": "Export-Grade Tropical Fruits",
+    "category": "Agricultural Farms",
+    "caption": "Peak-maturity mangoes, pomegranates, grapes, and bananas prepared for reefer transit.",
+    "sourceType": "Illustrative Farm & Harvest Photography",
+    "image": "/images/hero_fruits.webp"
+  },
+  {
+    "id": "gal-basmati",
+    "title": "1121 Extra Long Basmati Grains",
+    "category": "Quality Inspection",
+    "caption": "Aged extra-long grain basmati rice inspected for length, moisture, and Sortex purity.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/hero_rice.webp"
+  },
+  {
+    "id": "gal-groundnut",
+    "title": "Bold & Java Groundnut Kernels",
+    "category": "Products",
+    "caption": "Machine-cleaned raw groundnut kernels graded for edible and oil-extraction exports.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/seed_groundnut.webp"
+  },
+  {
+    "id": "gal-onion",
+    "title": "Export-Grade Red Onions",
+    "category": "Packaging",
+    "caption": "Cured Indian red onions graded and packed in breathable mesh sacks for maritime transit.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/veg_onion.webp"
+  },
+  {
+    "id": "gal-cumin",
+    "title": "Double Sortex Cumin Seeds",
+    "category": "Quality Inspection",
+    "caption": "Aromatic Indian cumin seeds checked for cleanliness and uniform grain density.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/spice_cumin_seeds.webp"
+  }
+]

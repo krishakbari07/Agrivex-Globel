@@ -1,0 +1,60 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+export interface Props {
+  slug: string;
+  name: string;
+  order: string;
+  tagline: string;
+  image: string;
+  productCount: number;
+}
+
+const { slug, name, order, tagline, image, productCount } = Astro.props;
+const fileName = image.split('/').pop();
+const thumbSrc = fileName ? `/images/thumbs/${fileName}` : image;
+---
+
+<article
+  data-stagger-item
+  class="group liquid-glass-light overflow-hidden flex flex-col hover:-translate-y-1"
+>
+  <a href={`/products/category/${slug}`} class="relative block aspect-[16/10] overflow-hidden bg-ivory-deep">
+    <img
+      src={image}
+      srcset={`${thumbSrc} 480w, ${image} 960w`}
+      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+      alt={`${name} export commodities`}
+      width="960"
+      height="600"
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="absolute top-3 left-3 liquid-glass-dark text-gold text-xs font-bold tracking-widest px-2.5 py-1 rounded-sm">
+      {order}
+    </span>
+    <span class="absolute bottom-3 right-3 liquid-glass-light text-forest text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm">
+      {productCount} Products
+    </span>
+  </a>
+
+  <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+    <div>
+      <h3 class="font-display text-2xl font-semibold text-forest group-hover:text-emerald transition-colors">
+        <a href={`/products/category/${slug}`}>{name}</a>
+      </h3>
+      <p class="text-sm text-slate mt-2 leading-relaxed line-clamp-2">{tagline}</p>
+    </div>
+
+    <div class="pt-3 border-t border-forest/10">
+      <a
+        href={`/products/category/${slug}`}
+        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest group-hover:text-emerald transition-colors"
+      >
+        <span>Explore Category</span>
+        <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,362 @@
+---
+import { Mail, Phone, Globe, ChevronDown, Menu, X, ArrowRight, Sprout } from '@lucide/astro';
+import company from '../data/company.json';
+import categories from '../data/categories.json';
+
+export interface Props {
+  isHome?: boolean;
+  currentPath?: string;
+}
+
+const { isHome = false, currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Products', href: '/products', hasMegaMenu: true },
+  { label: 'Global Markets', href: '/global-markets' },
+  { label: 'Quality Assurance', href: '/quality-assurance' },
+  { label: 'Certifications', href: '/certificates' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Contact Us', href: '/contact' },
+];
+
+function isActive(href: string, path: string): boolean {
+  if (href === '/') return path === '/' || path === '';
+  return path.startsWith(href);
+}
+---
+
+<header
+  id="site-header"
+  data-is-home={isHome ? 'true' : 'false'}
+  class={`w-full z-40 transition-all duration-300 ${
+    isHome
+      ? 'fixed top-0 left-0 right-0 glass-nav-hero text-white'
+      : 'sticky top-0 liquid-glass-navbar text-charcoal'
+  }`}
+>
+  <!-- Top Info Bar -->
+  <div
+    id="top-info-bar"
+    class={`hidden lg:block text-xs border-b transition-colors duration-300 ${
+      isHome
+        ? 'bg-forest-dark/70 text-ivory/90 border-white/10'
+        : 'bg-forest text-ivory border-forest-dark/20'
+    }`}
+  >
+    <div class="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a
+          href={`mailto:${company.contact.email}`}
+          class="inline-flex items-center gap-1.5 hover:text-gold transition-colors"
+        >
+          <Mail class="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+          <span>{company.contact.email}</span>
+        </a>
+        <a
+          href={`https://wa.me/${company.contact.whatsappNumber}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-gold transition-colors"
+        >
+          <Phone class="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+          <span>Trade Desk &amp; WhatsApp: {company.contact.whatsappDisplay}</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <span class="inline-flex items-center gap-1.5 text-ivory/80">
+          <Globe class="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+          <span>International Agricultural Exports • {company.headquarters.display}</span>
+        </span>
+        <div class="flex items-center gap-3 pl-3 border-l border-white/15">
+          <a
+            href={company.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-gold transition-colors font-medium"
+            aria-label="Agrivex Global on LinkedIn"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={company.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-gold transition-colors font-medium"
+            aria-label="Agrivex Global on Instagram"
+          >
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav aria-label="Main navigation" class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="h-18 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="Agrivex Global Home">
+        <div class="bg-white/95 px-2.5 py-1.5 rounded-sm border border-forest/10 shadow-xs">
+          <img
+            src="/images/logo.png"
+            alt="Agrivex Global Logo"
+            class="h-9 sm:h-11 w-auto object-contain"
+            width="140"
+            height="44"
+            decoding="async"
+          />
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="hidden xl:flex items-center gap-1 text-[13.5px] font-medium">
+        {navLinks.map((item) => {
+          const active = isActive(item.href, currentPath);
+          if (item.hasMegaMenu) {
+            return (
+              <li class="relative" data-mega-menu-wrapper>
+                <div class="flex items-center">
+                  <a
+                    href={item.href}
+                    class={`nav-link inline-flex items-center gap-1 px-3 py-2 rounded-sm transition-colors ${
+                      active
+                        ? 'text-gold font-semibold'
+                        : 'hover:text-gold'
+                    }`}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <span>{item.label}</span>
+                  </a>
+                  <button
+                    type="button"
+                    id="products-mega-toggle"
+                    class="p-1 -ml-1.5 hover:text-gold transition-colors"
+                    aria-expanded="false"
+                    aria-controls="products-mega-menu"
+                    aria-label="Toggle product categories menu"
+                  >
+                    <ChevronDown class="w-4 h-4 transition-transform duration-200" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <!-- Product Category Mega Menu -->
+                <div
+                  id="products-mega-menu"
+                  role="region"
+                  aria-label="Product categories"
+                  class="hidden absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[680px] z-50"
+                >
+                  <div class="liquid-glass-light text-charcoal shadow-editorial p-6 grid grid-cols-12 gap-5 rounded-sm">
+                    <div class="col-span-8">
+                      <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald mb-3">
+                        Export Commodity Categories
+                      </p>
+                      <div class="grid grid-cols-2 gap-2.5">
+                        {categories.map((cat) => (
+                          <a
+                            href={`/products/category/${cat.slug}`}
+                            class="group/item flex items-start gap-3 p-2.5 rounded-sm border border-transparent hover:border-forest/15 hover:bg-ivory transition-all"
+                          >
+                            <img
+                              src={cat.image}
+                              alt={cat.name}
+                              class="w-11 h-11 object-cover rounded-sm shrink-0 bg-ivory-deep"
+                              loading="lazy"
+                            />
+                            <div class="min-w-0">
+                              <div class="text-sm font-semibold text-forest group-hover/item:text-emerald flex items-center gap-1">
+                                <span>{cat.name}</span>
+                              </div>
+                              <p class="text-xs text-slate line-clamp-1 mt-0.5">{cat.productCount} export items</p>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div class="col-span-4 bg-forest text-ivory p-4 rounded-sm flex flex-col justify-between">
+                      <div>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-gold font-semibold">
+                          <Sprout class="w-3.5 h-3.5" aria-hidden="true" />
+                          Direct Sourcing
+                        </span>
+                        <h3 class="font-display text-lg text-white mt-2 leading-snug">
+                          Full Export Portfolio
+                        </h3>
+                        <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                          Explore all 48 Indian agricultural commodities graded for international shipment.
+                        </p>
+                      </div>
+                      <a
+                        href="/products"
+                        class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:text-white transition-colors"
+                      >
+                        <span>View All Products</span>
+                        <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          }
+
+          return (
+            <li>
+              <a
+                href={item.href}
+                class={`nav-link px-3 py-2 rounded-sm transition-colors relative ${
+                  active ? 'text-gold font-semibold' : 'hover:text-gold'
+                }`}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+                {active && (
+                  <span class="block h-0.5 bg-gold w-full mt-0.5 rounded-full" aria-hidden="true" />
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <!-- Desktop CTA + Mobile Trigger -->
+      <div class="flex items-center gap-3">
+        <a
+          href="/request-quote"
+          class="hidden sm:inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-forest font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-sm transition-colors"
+        >
+          <span>Request a Quote</span>
+          <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-open"
+          class="xl:hidden p-2 rounded-sm border border-current/20 hover:border-gold transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <Menu class="w-6 h-6" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+  >
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-charcoal/60 backdrop-blur-sm"></div>
+    <div class="fixed top-0 right-0 bottom-0 w-full max-w-sm liquid-glass-panel text-charcoal shadow-2xl flex flex-col overflow-y-auto border-l border-gold/30">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-forest/10 bg-white">
+        <a href="/" class="flex items-center" data-mobile-close>
+          <img src="/images/logo.png" alt="Agrivex Global" class="h-9 w-auto object-contain" />
+        </a>
+        <button
+          type="button"
+          id="mobile-menu-close"
+          class="p-2 text-forest hover:text-emerald rounded-sm border border-forest/15"
+          aria-label="Close navigation menu"
+        >
+          <X class="w-5 h-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="p-5 flex-1 flex flex-col justify-between gap-6">
+        <ul class="space-y-1">
+          {navLinks.map((item) => {
+            const active = isActive(item.href, currentPath);
+            if (item.hasMegaMenu) {
+              return (
+                <li class="border-b border-forest/10 pb-2">
+                  <div class="flex items-center justify-between">
+                    <a
+                      href={item.href}
+                      data-mobile-close
+                      class={`block py-2.5 font-medium text-base ${
+                        active ? 'text-emerald font-bold' : 'text-charcoal'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                    <button
+                      type="button"
+                      id="mobile-cat-toggle"
+                      class="p-2 text-forest"
+                      aria-expanded="false"
+                      aria-controls="mobile-cat-list"
+                      aria-label="Toggle product categories"
+                    >
+                      <ChevronDown class="w-4 h-4 transition-transform" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div id="mobile-cat-list" class="hidden pl-3 space-y-1 mt-1">
+                    {categories.map((cat) => (
+                      <a
+                        href={`/products/category/${cat.slug}`}
+                        data-mobile-close
+                        class="flex items-center justify-between py-2 text-sm text-slate hover:text-forest"
+                      >
+                        <span>{cat.name}</span>
+                        <span class="text-xs text-emerald font-medium">{cat.productCount}</span>
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              );
+            }
+
+            return (
+              <li class="border-b border-forest/10">
+                <a
+                  href={item.href}
+                  data-mobile-close
+                  class={`block py-2.5 font-medium text-base ${
+                    active ? 'text-emerald font-bold' : 'text-charcoal hover:text-forest'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div class="space-y-3 pt-2">
+          <a
+            href="/request-quote"
+            data-mobile-close
+            class="btn-primary w-full justify-center text-sm"
+          >
+            <span>Request a Quote</span>
+            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+
+          <div class="bg-white p-4 border border-forest/10 rounded-sm text-xs text-slate space-y-2">
+            <div class="font-semibold text-forest uppercase tracking-wider">Direct Trade Desk</div>
+            <a href={`mailto:${company.contact.email}`} class="block hover:text-forest">
+              {company.contact.email}
+            </a>
+            <a
+              href={`https://wa.me/${company.contact.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-emerald font-semibold"
+            >
+              WhatsApp: {company.contact.whatsappDisplay}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,135 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'product';
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  productSchema?: {
+    name: string;
+    description: string;
+    image: string;
+    category: string;
+    origin?: string;
+    sku?: string;
+  };
+}
+
+const {
+  title,
+  description,
+  canonical,
+  image = '/images/hero_spices.webp',
+  type = 'website',
+  noindex = false,
+  breadcrumbs = [],
+  productSchema,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://agrivexglobal.com';
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+const isPreviewNoindex = import.meta.env.PUBLIC_PREVIEW_NOINDEX === 'true';
+const shouldNoindex = noindex || isPreviewNoindex;
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Agrivex Global',
+  url: siteUrl,
+  logo: `${siteUrl}/images/logo.png`,
+  email: 'agrivexglobalimpex@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Ahmedabad',
+    addressRegion: 'Gujarat',
+    addressCountry: 'IN',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: '+91-91061-25051',
+    email: 'agrivexglobalimpex@gmail.com',
+    availableLanguage: ['English'],
+  },
+  sameAs: [
+    'https://www.instagram.com/agrivex_global',
+    'https://www.linkedin.com/company/agrivex-global/',
+  ],
+};
+
+const breadcrumbLd =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: b.label,
+          ...(b.href ? { item: `${siteUrl}${b.href}` } : {}),
+        })),
+      }
+    : null;
+
+const productLd = productSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: productSchema.name,
+      description: productSchema.description,
+      image: productSchema.image.startsWith('http')
+        ? productSchema.image
+        : `${siteUrl}${productSchema.image}`,
+      category: productSchema.category,
+      brand: {
+        '@type': 'Brand',
+        name: 'Agrivex Global',
+      },
+      countryOfOrigin: productSchema.origin || 'India',
+      ...(productSchema.sku ? { sku: productSchema.sku } : {}),
+    }
+  : null;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{shouldNoindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#12372A" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Agrivex Global" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type === 'product' ? 'product' : 'website'} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImage} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(organizationLd)} />
+{breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
+{productLd && <script type="application/ld+json" set:html={JSON.stringify(productLd)} />}

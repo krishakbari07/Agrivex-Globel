@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import { ArrowRight, Eye, Compass, ShieldCheck } from '@lucide/astro';
+import company from '../data/company.json';
+import aboutContainers from '../assets/images/about_containers.webp';
+import aboutTruck from '../assets/images/about_truck.webp';
+---
+
+<section class="py-20 lg:py-28 bg-ivory hairline-b">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left Editorial Photography -->
+      <div data-reveal class="lg:col-span-6 relative">
+        <div class="grid grid-cols-12 gap-4 items-end">
+          <div class="col-span-8">
+            <Picture
+              src={aboutContainers}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[480, 760]}
+              sizes="(max-width: 1023px) 66vw, 35vw"
+              alt="Container port operations for Agrivex Global agricultural exports"
+              class="w-full h-[340px] sm:h-[420px] object-cover rounded-sm border border-forest/15 shadow-editorial bg-ivory-deep"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="col-span-4 pb-6">
+            <Picture
+              src={aboutTruck}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[320, 560]}
+              sizes="(max-width: 1023px) 33vw, 18vw"
+              alt="Inland agricultural commodity freight logistics"
+              class="w-full h-[210px] sm:h-[260px] object-cover rounded-sm border border-forest/15 shadow-subtle bg-ivory-deep"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="mt-4 liquid-glass-light px-5 py-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald">
+              Headquarters &amp; Dispatch
+            </div>
+            <div class="text-sm font-semibold text-forest mt-0.5">{company.headquarters.display}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate">
+              Direct Farm Network
+            </div>
+            <div class="text-sm font-semibold text-charcoal mt-0.5">Sortex &amp; Lab Graded</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Editorial Copy -->
+      <div data-reveal class="lg:col-span-6 space-y-6">
+        <div class="eyebrow">About Agrivex Global</div>
+
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-forest leading-[1.15]">
+          Bridging Indian Agriculture with International Markets
+        </h2>
+
+        <p class="text-base text-slate leading-relaxed">
+          {company.description}
+        </p>
+
+        <!-- Vision / Mission / Values -->
+        <div class="space-y-3.5 pt-2 border-t border-forest/12">
+          <div class="liquid-glass-light p-4 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+              <Eye class="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-forest">Our Vision</h3>
+              <p class="text-sm text-slate mt-0.5 leading-relaxed">{company.vision}</p>
+            </div>
+          </div>
+
+          <div class="liquid-glass-light p-4 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+              <Compass class="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-forest">Our Mission</h3>
+              <p class="text-sm text-slate mt-0.5 leading-relaxed">{company.mission}</p>
+            </div>
+          </div>
+
+          <div class="liquid-glass-light p-4 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-sm bg-forest text-gold flex items-center justify-center shrink-0">
+              <ShieldCheck class="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-forest">Commitment to Quality</h3>
+              <p class="text-sm text-slate mt-0.5 leading-relaxed">{company.values}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3">
+          <a href="/about" class="btn-primary">
+            <span>Read More About Us</span>
+            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

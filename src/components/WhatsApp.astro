@@ -1,0 +1,39 @@
+---
+import company from '../data/company.json';
+
+export interface Props {
+  customMessage?: string;
+}
+
+const {
+  customMessage = 'Hello Agrivex Global, I would like to inquire about your agricultural export commodities.',
+} = Astro.props;
+
+const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURIComponent(customMessage)}`;
+---
+
+<div class="fixed bottom-5 right-5 z-40">
+  <a
+    href={waHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Chat with Agrivex Global on WhatsApp (${company.contact.whatsappDisplay})`}
+    class="group glass-dark hover:bg-forest text-white px-4 py-3 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-1 flex items-center gap-2.5"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="w-5 h-5 text-gold shrink-0"
+      aria-hidden="true"
+    >
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+    <span class="hidden sm:inline text-xs font-semibold tracking-wide">WhatsApp Trade Desk</span>
+  </a>
+</div>

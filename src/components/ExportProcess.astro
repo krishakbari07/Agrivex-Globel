@@ -1,0 +1,82 @@
+---
+const steps = [
+  {
+    step: '01',
+    title: 'Customer Inquiry',
+    description: 'Share commodity requirements, target specifications, destination port, and order volume.',
+  },
+  {
+    step: '02',
+    title: 'Product Selection',
+    description: 'Confirm variety, grade, origin preference, and sample evaluation if required.',
+  },
+  {
+    step: '03',
+    title: 'Quotation & Confirmation',
+    description: 'Receive commercial FOB, CIF, or CFR pricing, packing terms, and shipment schedule.',
+  },
+  {
+    step: '04',
+    title: 'Product Sourcing',
+    description: 'Direct procurement from regional growing belts and vetted supplier cooperatives.',
+  },
+  {
+    step: '05',
+    title: 'Quality Inspection',
+    description: 'Cleaning, Sortex grading, moisture checks, and third-party lab testing where required.',
+  },
+  {
+    step: '06',
+    title: 'Export Packaging',
+    description: 'Packing into food-grade PP sacks, kraft bags, cartons, or bulk containers.',
+  },
+  {
+    step: '07',
+    title: 'Documentation',
+    description: 'Preparation of Phytosanitary, COA, Origin, Fumigation, Packing List, and Commercial Invoice.',
+  },
+  {
+    step: '08',
+    title: 'Shipping & Delivery',
+    description: 'Container stuffing, customs clearance, vessel loading, and bill of lading dispatch.',
+  },
+];
+---
+
+<section class="py-20 lg:py-24 bg-ivory hairline-b">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div class="max-w-2xl">
+        <div class="eyebrow mb-3">Export Workflow</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest leading-tight">
+          Structured From Inquiry to Destination Port
+        </h2>
+      </div>
+      <p class="text-sm text-slate max-w-md leading-relaxed">
+        An 8-stage operational protocol designed for predictable quality, transparent documentation, and timely vessel dispatch.
+      </p>
+    </div>
+
+    <div data-stagger-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {steps.map((item) => (
+        <div
+          data-stagger-item
+          class="liquid-glass-light p-6 flex flex-col justify-between hover:-translate-y-1"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-2xl font-bold text-gold">{item.step}</span>
+              <span class="h-px flex-1 bg-forest/12 ml-4" aria-hidden="true"></span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-forest mb-2">
+              {item.title}
+            </h3>
+            <p class="text-sm text-slate leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

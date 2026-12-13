@@ -1,0 +1,99 @@
+// Lightweight dynamic GSAP + ScrollTrigger loader (keeps initial paint unblocked & hero immediate)
+
+async function initAnimations() {
+  if (window.__agvAnimationsInit) return;
+  window.__agvAnimationsInit = true;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const staggerGrids = document.querySelectorAll('[data-stagger-grid]');
+  const counterEls = document.querySelectorAll('[data-counter]');
+
+  if (!revealEls.length && !staggerGrids.length && !counterEls.length) return;
+
+  const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+  ]);
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const isMobile = window.innerWidth < 768;
+
+  // Reveal sections only when below initial viewport so first paint stays immediate
+  revealEls.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) return;
+
+    gsap.from(el, {
+      y: isMobile ? 14 : 22,
+      opacity: 0,
+      duration: 0.6,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        once: true,
+      },
+    });
+  });
+
+  // Staggered card grids
+  staggerGrids.forEach((grid) => {
+    const items = grid.querySelectorAll('[data-stagger-item]');
+    if (!items.length) return;
+
+    const rect = grid.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) return;
+
+    gsap.from(items, {
+      y: isMobile ? 12 : 18,
+      opacity: 0,
+      duration: 0.5,
+      stagger: isMobile ? 0.04 : 0.06,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: grid,
+        start: 'top 86%',
+        once: true,
+      },
+    });
+  });
+
+  // Animated Counters
+  counterEls.forEach((el) => {
+    const target = Number(el.getAttribute('data-counter')) || 0;
+    const suffix = el.getAttribute('data-counter-suffix') || '';
+    const counter = { val: 0 };
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        gsap.to(counter, {
+          val: target,
+          duration: 1.2,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = `${Math.round(counter.val)}${suffix}`;
+          },
+        });
+      },
+    });
+  });
+}
+
+function scheduleAnimations() {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => initAnimations(), { timeout: 350 });
+  } else {
+    setTimeout(initAnimations, 120);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', scheduleAnimations);
