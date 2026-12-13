@@ -1,8 +1,20 @@
 ---
 import { ChevronDown, Menu, X, ArrowRight, Globe, Search } from '@lucide/astro';
+import { getImage } from 'astro:assets';
 import company from '../data/company.json';
 import categories from '../data/categories.json';
 import languages from '../data/languages.json';
+import { coverImageMap } from '../lib/heroSlides';
+
+const megaMenuThumbs = new Map<string, string>();
+await Promise.all(
+  categories.map(async (cat) => {
+    const asset = coverImageMap[cat.slug];
+    if (!asset) return;
+    const thumb = await getImage({ src: asset, width: 88, height: 88, format: 'webp', quality: 76 });
+    megaMenuThumbs.set(cat.slug, thumb.src);
+  })
+);
 
 export interface Props {
   isHome?: boolean;
@@ -103,12 +115,13 @@ function isActive(href: string, path: string): boolean {
                           class="group/item flex items-start gap-3 p-2.5 rounded-sm border border-transparent hover:border-agri/25 hover:bg-mint/70 transition-all"
                         >
                           <img
-                            src={cat.image}
+                            src={megaMenuThumbs.get(cat.slug) || cat.image}
                             alt={cat.name}
                             width="44"
                             height="44"
                             class="w-11 h-11 object-cover rounded-sm shrink-0 bg-mint"
                             loading="lazy"
+                            decoding="async"
                           />
                           <div class="min-w-0">
                             <div class="text-sm font-semibold text-navy group-hover/item:text-agri">

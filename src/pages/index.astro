@@ -10,6 +10,10 @@ import CTASection from '../components/CTASection.astro';
 
 import company from '../data/company.json';
 import categories from '../data/categories.json';
+import { getHeroSlides } from '../lib/heroSlides';
+
+const slides = await getHeroSlides();
+const firstSlide = slides[0];
 ---
 
 <Layout
@@ -17,6 +21,17 @@ import categories from '../data/categories.json';
   title="Agrivex Global Impex | Indian Agricultural Products Exporter & Global Trade Partner"
   description="Agrivex Global Impex is an India-based agricultural import-export company delivering cattle feed, pulses, fresh vegetables, fruits, oilseeds, and spices to global markets."
 >
+  {firstSlide && (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset={firstSlide.avifSrcset}
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+  )}
   <!-- 1. Animated Six-Commodity Hero Slider -->
   <Hero />
 

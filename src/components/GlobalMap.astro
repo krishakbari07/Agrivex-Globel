@@ -1,6 +1,4 @@
 ---
-import fs from 'fs';
-import path from 'path';
 import { Globe, MapPin, ArrowRight } from '@lucide/astro';
 import markets from '../data/markets.json';
 
@@ -20,10 +18,6 @@ function projectCoords(lat: number, lon: number) {
     yPct: Number(((y / 500) * 100).toFixed(3)),
   };
 }
-
-const rawMapSvg = fs.readFileSync(path.resolve('public/images/world_map.svg'), 'utf8');
-const pathMatches = [...rawMapSvg.matchAll(/<path[^>]*d="([^"]+)"[^>]*\/?>/g)];
-const landmassPaths = pathMatches.map((m) => m[1]);
 
 const hqProj = projectCoords(markets.headquarters.lat, markets.headquarters.lon);
 const projectedCountries = markets.countries.map((c) => ({
@@ -62,19 +56,24 @@ function buildArcPath(x1: number, y1: number, x2: number, y2: number) {
     <!-- Interactive World Map Container (Natural White & Soft Mint Liquid Glass) -->
     <div data-reveal class="liquid-glass-light rounded-md p-4 sm:p-7 space-y-6">
       <div class="relative w-full aspect-[2/1] bg-natural rounded-sm overflow-visible border border-navy/12 shadow-inner">
-        <!-- Equirectangular Vector World Map + Trade Arcs -->
-        <svg
-          viewBox="0 0 1000 500"
+        <!-- Equirectangular Vector World Map (Cached SVG) + Trade Arcs Overlay -->
+        <img
+          src="/images/world_map_brand.svg"
+          width="1000"
+          height="500"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           class="w-full h-full block rounded-sm select-none pointer-events-none"
+        />
+        <svg
+          id="world-map-svg"
+          viewBox="0 0 1000 500"
+          class="absolute inset-0 w-full h-full block rounded-sm select-none pointer-events-none"
           role="img"
           aria-label="World map showing Agrivex Global Impex headquarters in India and verified export destinations"
         >
-          <g fill="#CFE3CA" stroke="#328B25" stroke-opacity="0.45" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round">
-            {landmassPaths.map((d) => (
-              <path d={d} />
-            ))}
-          </g>
-
           <!-- Subtle Trade Arcs from India HQ -->
           <g fill="none" stroke-linecap="round">
             {projectedCountries.map((country) => (

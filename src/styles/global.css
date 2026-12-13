@@ -294,8 +294,8 @@ h1, h2, h3, h4, .font-display {
 /* Liquid Glass Hero Primary Button (Frosted Translucent Optical Pill) */
 .liquid-glass-hero-btn {
   background: var(--lg-tint-hero-btn);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(var(--lg-blur-nav)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--lg-blur-nav)) saturate(175%);
   color: #062B49;
   font-weight: 700;
   letter-spacing: 0.08em;

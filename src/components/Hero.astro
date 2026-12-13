@@ -1,57 +1,8 @@
 ---
-import { getImage } from 'astro:assets';
 import { ChevronLeft, ChevronRight, ArrowRight } from '@lucide/astro';
-import categories from '../data/categories.json';
+import { getHeroSlides } from '../lib/heroSlides';
 
-import cattleFeedCover from '../assets/images/category_cattle_feed.webp';
-import pulsesCover from '../assets/images/category_pulses.webp';
-import vegetablesCover from '../assets/images/category_vegetables.webp';
-import fruitsCover from '../assets/images/category_fruits.webp';
-import oilseedsCover from '../assets/images/hero_sesame.webp';
-import spicesCover from '../assets/images/hero_spices.webp';
-
-// Reuse exact 6 category cover images from "Six Core Agricultural Commodity Lines"
-const coverImageMap: Record<string, ImageMetadata> = {
-  'cattle-feed': cattleFeedCover,
-  pulses: pulsesCover,
-  vegetables: vegetablesCover,
-  fruits: fruitsCover,
-  oilseeds: oilseedsCover,
-  spices: spicesCover,
-};
-
-const heroQuotes: Record<string, string> = {
-  'cattle-feed': '"Quality Feed for Better Livestock Nutrition"',
-  pulses: '"Naturally Sourced, Carefully Selected"',
-  vegetables: '"Fresh Produce from Trusted Agricultural Sources"',
-  fruits: '"Naturally Fresh, Globally Connected"',
-  oilseeds: '"Quality Oilseeds for International Markets"',
-  spices: '"Authentic Flavours from Indian Agriculture"',
-};
-
-const slides = await Promise.all(
-  categories.map(async (cat, idx) => {
-    const asset = coverImageMap[cat.slug] || cattleFeedCover;
-    const [avif640, avif1200, webp640, webp1200] = await Promise.all([
-      getImage({ src: asset, width: 640, format: 'avif', quality: 80 }),
-      getImage({ src: asset, width: 1200, format: 'avif', quality: 84 }),
-      getImage({ src: asset, width: 640, format: 'webp', quality: 84 }),
-      getImage({ src: asset, width: 1200, format: 'webp', quality: 88 }),
-    ]);
-
-    return {
-      index: idx,
-      slug: cat.slug,
-      name: cat.name,
-      quote: heroQuotes[cat.slug] || cat.tagline,
-      avifSrcset: `${avif640.src} 640w, ${avif1200.src} 1200w`,
-      webpSrcset: `${webp640.src} 640w, ${webp1200.src} 1200w`,
-      fallbackSrc: webp1200.src,
-      width: webp1200.attributes.width,
-      height: webp1200.attributes.height,
-    };
-  })
-);
+const slides = await getHeroSlides();
 ---
 
 <section
@@ -93,7 +44,7 @@ const slides = await Promise.all(
               width={slide.width}
               height={slide.height}
               loading={isFirst ? 'eager' : 'lazy'}
-              decoding={isFirst ? 'sync' : 'async'}
+              decoding="async"
               fetchpriority={isFirst ? 'high' : 'low'}
               class="hero-slide-img w-full h-full object-cover object-center will-change-transform"
             />
@@ -438,10 +389,13 @@ const slides = await Promise.all(
     });
 
     if (!reducedMotion) {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(() => hydrateSlideMedia(1), { timeout: 1200 });
+      const scheduleNextSlide = () => {
+        setTimeout(() => hydrateSlideMedia(1), 1600);
+      };
+      if (document.readyState === 'complete') {
+        scheduleNextSlide();
       } else {
-        setTimeout(() => hydrateSlideMedia(1), 600);
+        window.addEventListener('load', scheduleNextSlide, { once: true });
       }
       startAuto();
     }

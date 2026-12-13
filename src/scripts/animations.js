@@ -89,11 +89,37 @@ async function initAnimations() {
 }
 
 function scheduleAnimations() {
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(() => initAnimations(), { timeout: 350 });
-  } else {
-    setTimeout(initAnimations, 120);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const targets = document.querySelectorAll('[data-reveal], [data-stagger-grid], [data-counter]');
+  if (!targets.length) return;
+
+  let started = false;
+  const startOnce = () => {
+    if (started) return;
+    started = true;
+    window.removeEventListener('scroll', startOnce);
+    window.removeEventListener('wheel', startOnce);
+    window.removeEventListener('touchmove', startOnce);
+    observer?.disconnect();
+    initAnimations();
+  };
+
+  let observer = null;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          startOnce();
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    targets.forEach((el) => observer.observe(el));
   }
+
+  window.addEventListener('scroll', startOnce, { passive: true, once: true });
+  window.addEventListener('wheel', startOnce, { passive: true, once: true });
+  window.addEventListener('touchmove', startOnce, { passive: true, once: true });
 }
 
 document.addEventListener('DOMContentLoaded', scheduleAnimations);

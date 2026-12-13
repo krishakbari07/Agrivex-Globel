@@ -109,7 +109,7 @@ const breadcrumbs = [{ label: 'Products' }];
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {products.map((product) => (
+        {products.map((product, idx) => (
           <ProductCard
             slug={product.slug}
             name={product.name}
@@ -118,6 +118,8 @@ const breadcrumbs = [{ label: 'Products' }];
             shortDescription={product.shortDescription}
             image={product.images[0]}
             origin={product.origin}
+            eagerLoad={idx < 2}
+            fetchPriority={idx === 0 ? 'high' : 'auto'}
           />
         ))}
       </div>
