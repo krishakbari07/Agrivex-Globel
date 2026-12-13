@@ -12,11 +12,7 @@
   { "code": "ja", "name": "Japanese", "nativeName": "日本語", "short": "JA", "dir": "ltr" },
   { "code": "ko", "name": "Korean", "nativeName": "한국어", "short": "KO", "dir": "ltr" },
   { "code": "tr", "name": "Turkish", "nativeName": "Türkçe", "short": "TR", "dir": "ltr" },
-  { "code": "it", "name": "Italian", "nativeName": "Italiano", "short": "IT", "dir": "ltr" },
-  { "code": "nl", "name": "Dutch", "nativeName": "Nederlands", "short": "NL", "dir": "ltr" },
   { "code": "id", "name": "Indonesian", "nativeName": "Bahasa Indonesia", "short": "ID", "dir": "ltr" },
   { "code": "vi", "name": "Vietnamese", "nativeName": "Tiếng Việt", "short": "VI", "dir": "ltr" },
-  { "code": "th", "name": "Thai", "nativeName": "ไทย", "short": "TH", "dir": "ltr" },
-  { "code": "bn", "name": "Bengali", "nativeName": "বাংলা", "short": "BN", "dir": "ltr" },
   { "code": "ur", "name": "Urdu", "nativeName": "اردو", "short": "UR", "dir": "rtl" }
 ]

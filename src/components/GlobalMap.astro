@@ -129,14 +129,22 @@ function buildArcPath(x1: number, y1: number, x2: number, y2: number) {
             data-country-code={country.code}
             data-country-flag={country.flag}
             style={`left: ${country.xPct}%; top: ${country.yPct}%;`}
-            class="map-marker group absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center z-10 hover:z-40 focus-visible:z-40 focus:outline-none"
+            class="map-marker group absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center z-10 hover:z-40 focus-visible:z-40 focus:outline-none"
             aria-label={`${country.name} (${country.region})`}
           >
             <span class="relative flex h-3.5 w-3.5 items-center justify-center">
               <span class="hidden group-[.is-active]:inline-flex animate-ping absolute h-full w-full rounded-full bg-agri opacity-60"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-agri group-hover:bg-navy group-hover:scale-125 group-[.is-active]:bg-navy group-[.is-active]:scale-125 border border-white transition-transform duration-200 shadow-sm"></span>
             </span>
-            <span class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 whitespace-nowrap glass-tooltip text-[11px] font-semibold px-2.5 py-1.5 rounded-sm flex items-center gap-2 z-40">
+            <span
+              class={`pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-200 absolute bottom-full mb-1.5 whitespace-nowrap glass-tooltip text-[11px] font-semibold px-2.5 py-1.5 rounded-sm flex items-center gap-2 z-40 ${
+                country.xPct < 24
+                  ? 'left-0 translate-x-0'
+                  : country.xPct > 72
+                    ? 'right-0 left-auto translate-x-0'
+                    : 'left-1/2 -translate-x-1/2'
+              }`}
+            >
               <img
                 src={country.flag}
                 alt={`${country.name} flag`}

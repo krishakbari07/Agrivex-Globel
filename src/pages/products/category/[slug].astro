@@ -69,7 +69,7 @@ const breadcrumbs = [
   <section class="liquid-glass-light border-x-0 border-t-0 py-5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <p id="product-count" class="text-sm font-semibold text-forest">
-        Showing {categoryProducts.length} commodities in {category.name}
+        {`Showing ${categoryProducts.length} commodities in ${category.name}`}
       </p>
 
       <div class="flex items-center gap-3 w-full sm:w-auto">
@@ -119,10 +119,10 @@ const breadcrumbs = [
         id="empty-search-state"
         class="hidden liquid-glass-panel p-12 text-center max-w-lg mx-auto mt-6"
       >
-        <h2 class="font-display text-2xl text-forest">No matching products in {category.name}</h2>
+        <h2 class="font-display text-2xl text-forest">{`No matching products in ${category.name}`}</h2>
         <p class="text-sm text-slate mt-2">Clear your search query or explore all product categories.</p>
         <button type="button" id="clear-filters-empty" class="btn-primary mt-5 text-xs">
-          Show All {category.name}
+          {`Show All ${category.name}`}
         </button>
       </div>
 
@@ -141,7 +141,7 @@ const breadcrumbs = [
               >
                 <div class="text-xs font-bold text-gold">{other.order}</div>
                 <div class="font-display text-lg font-semibold text-forest mt-1">{other.name}</div>
-                <div class="text-xs text-slate mt-0.5">{other.productCount} products</div>
+                <div class="text-xs text-slate mt-0.5">{`${other.productCount} products`}</div>
               </a>
             ))}
         </div>

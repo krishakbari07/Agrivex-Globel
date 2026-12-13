@@ -12,13 +12,13 @@ const {
 const waHref = `https://wa.me/${company.contact.whatsappNumber}?text=${encodeURIComponent(customMessage)}`;
 ---
 
-<div class="fixed bottom-5 right-5 z-40">
+<div class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40">
   <a
     href={waHref}
     target="_blank"
     rel="noopener noreferrer"
     aria-label={`Chat with Agrivex Global Impex on WhatsApp (${company.contact.whatsappDisplay})`}
-    class="group bg-agri hover:bg-agri-dark text-white border border-white/40 px-4 py-3 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-1 flex items-center gap-2.5"
+    class="group bg-agri hover:bg-agri-dark text-white border border-white/40 min-w-[44px] min-h-[44px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-1 flex items-center justify-center gap-2.5"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

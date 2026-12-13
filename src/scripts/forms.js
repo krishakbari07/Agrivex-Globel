@@ -24,6 +24,10 @@ function clearFieldError(input) {
   }
 }
 
+function tr(text) {
+  return typeof window.agvT === 'function' ? window.agvT(text) : text;
+}
+
 function validateForm(form) {
   let valid = true;
   const fields = form.querySelectorAll('input[required], select[required], textarea[required]');
@@ -33,13 +37,13 @@ function validateForm(form) {
     const val = field.value.trim();
 
     if (!val) {
-      showFieldError(field, 'This field is required.');
+      showFieldError(field, tr('This field is required.'));
       valid = false;
       return;
     }
 
     if (field.type === 'email' && !validateEmail(val)) {
-      showFieldError(field, 'Please enter a valid business email address.');
+      showFieldError(field, tr('Please enter a valid business email address.'));
       valid = false;
     }
   });
@@ -70,15 +74,14 @@ async function handleFormSubmit(form, statusEl) {
   if (!endpoint) {
     statusEl.className =
       'mt-4 p-4 rounded-sm text-sm border bg-amber-50 border-amber-300 text-amber-950 block';
-    statusEl.innerHTML =
-      '<strong>Form endpoint not yet configured.</strong> No external form service URL is set in <code>PUBLIC_FORM_ENDPOINT</code>. Please send your inquiry directly via WhatsApp or email <a href="mailto:agrivexglobalimpex@gmail.com" class="underline font-semibold">agrivexglobalimpex@gmail.com</a>.';
+    statusEl.innerHTML = `<strong>${tr('Form endpoint not yet configured.')}</strong> <span>${tr('Please send your inquiry directly via WhatsApp or email')}</span> <a href="mailto:agrivexglobalimpex@gmail.com" class="underline font-semibold" data-no-translate>agrivexglobalimpex@gmail.com</a>.`;
     statusEl.focus?.();
     return;
   }
 
   try {
     if (submitBtn) submitBtn.disabled = true;
-    if (btnText) btnText.textContent = 'Sending...';
+    if (btnText) btnText.textContent = tr('Sending...');
 
     const formData = new FormData(form);
     const response = await fetch(endpoint, {
@@ -90,8 +93,7 @@ async function handleFormSubmit(form, statusEl) {
     if (response.ok) {
       statusEl.className =
         'mt-4 p-4 rounded-sm text-sm border bg-emerald/10 border-emerald/30 text-forest block';
-      statusEl.innerHTML =
-        '<strong>Inquiry dispatched successfully.</strong> Our export desk will respond within 4 business hours.';
+      statusEl.innerHTML = `<strong>${tr('Inquiry dispatched successfully.')}</strong> <span>${tr('Our export desk will respond within 4 business hours.')}</span>`;
       form.reset();
     } else {
       throw new Error('Submission failed');
@@ -99,8 +101,7 @@ async function handleFormSubmit(form, statusEl) {
   } catch {
     statusEl.className =
       'mt-4 p-4 rounded-sm text-sm border bg-red-50 border-red-300 text-red-900 block';
-    statusEl.innerHTML =
-      '<strong>Unable to submit online right now.</strong> Please email <a href="mailto:agrivexglobalimpex@gmail.com" class="underline font-semibold">agrivexglobalimpex@gmail.com</a> or use the WhatsApp option below.';
+    statusEl.innerHTML = `<strong>${tr('Unable to submit online right now.')}</strong> <span>${tr('Please email or use the WhatsApp option below:')}</span> <a href="mailto:agrivexglobalimpex@gmail.com" class="underline font-semibold" data-no-translate>agrivexglobalimpex@gmail.com</a>`;
   } finally {
     if (submitBtn) submitBtn.disabled = false;
     if (btnText) btnText.textContent = originalLabel;
@@ -148,11 +149,16 @@ export function initForms() {
         ? catalog.filter((p) => p.category === selectedCat || p.categoryName === selectedCat)
         : catalog;
 
-      productSelect.innerHTML = '<option value="">Select Product</option>';
+      productSelect.innerHTML = '';
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = tr('Select Product');
+      productSelect.appendChild(defaultOpt);
+
       filtered.forEach((p) => {
         const opt = document.createElement('option');
         opt.value = p.name;
-        opt.textContent = p.name;
+        opt.textContent = tr(p.name);
         if (preferredProduct && (p.slug === preferredProduct || p.name.toLowerCase() === preferredProduct.toLowerCase())) {
           opt.selected = true;
         }

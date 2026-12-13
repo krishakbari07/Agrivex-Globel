@@ -1,5 +1,5 @@
 ---
-import { ChevronDown, Menu, X, ArrowRight, Sprout, Globe, Search } from '@lucide/astro';
+import { ChevronDown, Menu, X, ArrowRight, Globe, Search } from '@lucide/astro';
 import company from '../data/company.json';
 import categories from '../data/categories.json';
 import languages from '../data/languages.json';
@@ -45,19 +45,19 @@ function isActive(href: string, path: string): boolean {
   <nav aria-label="Main navigation" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
     <div class="h-18 sm:h-20 flex items-center justify-between gap-4">
       <!-- Left: Original Agrivex Global Impex Logo -->
-      <a href="/" class="flex items-center shrink-0 group" aria-label="Agrivex Global Impex Home">
+      <a href="/" class="flex items-center shrink-0 group min-h-[44px]" aria-label="Agrivex Global Impex Home">
         <img
           src="/images/agrivex-global-impex-logo.webp"
           alt="Agrivex Global Impex Logo"
-          class="h-11 sm:h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+          class="h-10 sm:h-11 xl:h-13 w-auto max-w-[160px] sm:max-w-[190px] object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           width="154"
           height="80"
           decoding="async"
         />
       </a>
 
-      <!-- Center: Clean Centered Navigation Links -->
-      <ul class="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap">
+      <!-- Center: Full Desktop Navigation Links (1280px+ only so tablets stay uncluttered) -->
+      <ul class="hidden xl:flex items-center justify-center gap-1.5 text-[14px] font-semibold whitespace-nowrap">
         {navLinks.map((item) => {
           const active = isActive(item.href, currentPath);
           if (item.hasMegaMenu) {
@@ -90,58 +90,34 @@ function isActive(href: string, path: string): boolean {
                   id="products-mega-menu"
                   role="region"
                   aria-label="Product categories"
-                  class="hidden absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[700px] max-w-[92vw] z-50 whitespace-normal"
+                  class="hidden absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[500px] max-w-[92vw] z-50 whitespace-normal"
                 >
-                  <div class="liquid-glass-dropdown text-charcoal shadow-editorial p-6 grid grid-cols-12 gap-5">
-                    <div class="col-span-8">
-                      <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-agri mb-3">
-                        Export Commodity Categories
-                      </p>
-                      <div class="grid grid-cols-2 gap-2.5">
-                        {categories.map((cat) => (
-                          <a
-                            href={`/products/category/${cat.slug}`}
-                            class="group/item flex items-start gap-3 p-2.5 rounded-sm border border-transparent hover:border-agri/25 hover:bg-mint/70 transition-all"
-                          >
-                            <img
-                              src={cat.image}
-                              alt={cat.name}
-                              width="44"
-                              height="44"
-                              class="w-11 h-11 object-cover rounded-sm shrink-0 bg-mint"
-                              loading="lazy"
-                            />
-                            <div class="min-w-0">
-                              <div class="text-sm font-semibold text-navy group-hover/item:text-agri">
-                                {cat.name}
-                              </div>
-                              <p class="text-xs text-slate line-clamp-1 mt-0.5">{cat.productCount} export items</p>
+                  <div class="liquid-glass-dropdown text-charcoal shadow-editorial p-5">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-agri mb-3">
+                      Export Commodity Categories
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      {categories.map((cat) => (
+                        <a
+                          href={`/products/category/${cat.slug}`}
+                          class="group/item flex items-start gap-3 p-2.5 rounded-sm border border-transparent hover:border-agri/25 hover:bg-mint/70 transition-all"
+                        >
+                          <img
+                            src={cat.image}
+                            alt={cat.name}
+                            width="44"
+                            height="44"
+                            class="w-11 h-11 object-cover rounded-sm shrink-0 bg-mint"
+                            loading="lazy"
+                          />
+                          <div class="min-w-0">
+                            <div class="text-sm font-semibold text-navy group-hover/item:text-agri">
+                              {cat.name}
                             </div>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div class="col-span-4 min-w-0 bg-mint/90 border border-agri/20 text-navy p-4 rounded-sm flex flex-col justify-between">
-                      <div class="min-w-0">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-agri font-bold">
-                          <Sprout class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Direct Sourcing</span>
-                        </span>
-                        <h3 class="font-display text-lg text-navy mt-2 leading-snug">
-                          Full Export Portfolio
-                        </h3>
-                        <p class="text-xs text-slate font-normal mt-2 leading-relaxed whitespace-normal">
-                          Explore all 48 Indian agricultural commodities graded for international shipment.
-                        </p>
-                      </div>
-                      <a
-                        href="/products"
-                        class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-agri hover:text-navy transition-colors"
-                      >
-                        <span>View All Products</span>
-                        <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
+                            <p class="text-xs text-slate line-clamp-1 mt-0.5">{`${cat.productCount} export items`}</p>
+                          </div>
+                        </a>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -168,75 +144,79 @@ function isActive(href: string, path: string): boolean {
         })}
       </ul>
 
-      <!-- Right: Searchable Liquid Glass Language Selector + Request a Quote CTA + Mobile Trigger -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <div id="lang-selector-wrapper" class="relative hidden sm:block">
-          <button
-            type="button"
-            id="lang-menu-toggle"
-            aria-expanded="false"
-            aria-controls="lang-menu-dropdown"
-            aria-label="Select Language"
-            class="liquid-glass-light h-9 px-3 rounded-sm inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-agri hover:border-agri/40 transition-colors whitespace-nowrap"
-          >
-            <Globe class="w-3.5 h-3.5 text-agri shrink-0" aria-hidden="true" />
-            <span class="hidden xl:inline text-[11px] font-normal text-slate">Select Language</span>
-            <span class="hidden xl:inline text-slate/45" aria-hidden="true">•</span>
-            <span data-lang-current-name class="max-w-[82px] truncate">English</span>
-            <ChevronDown class="w-3.5 h-3.5 text-navy/70 shrink-0" aria-hidden="true" />
-          </button>
+      <!-- Right: Single Language Selector Desktop Slot + Request a Quote (1280px+) + Hamburger (< 1280px) -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div id="desktop-lang-slot" class="hidden xl:block">
+          <div id="lang-selector-wrapper" class="relative w-full xl:w-auto">
+            <button
+              type="button"
+              id="lang-menu-toggle"
+              aria-expanded="false"
+              aria-controls="lang-menu-dropdown"
+              aria-label="Select Language"
+              class="liquid-glass-light w-full xl:w-auto min-h-[44px] xl:min-h-[38px] px-3 rounded-sm inline-flex items-center justify-between xl:justify-start gap-2 text-xs font-semibold text-navy hover:text-agri hover:border-agri/40 transition-colors whitespace-nowrap"
+            >
+              <span class="inline-flex items-center gap-1.5 min-w-0">
+                <Globe class="w-4 h-4 xl:w-3.5 xl:h-3.5 text-agri shrink-0" aria-hidden="true" />
+                <span class="text-[11px] font-normal text-slate">Select Language</span>
+                <span class="text-slate/45" aria-hidden="true">•</span>
+                <span data-lang-current-name class="truncate font-semibold">English</span>
+              </span>
+              <ChevronDown class="w-4 h-4 xl:w-3.5 xl:h-3.5 text-navy/70 shrink-0" aria-hidden="true" />
+            </button>
 
-          <div
-            id="lang-menu-dropdown"
-            role="listbox"
-            aria-label="Available languages"
-            class="hidden absolute right-0 top-full mt-2 w-64 liquid-glass-dropdown p-3 shadow-editorial z-50"
-          >
-            <div class="relative mb-2.5">
-              <Search
-                class="w-3.5 h-3.5 text-slate absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                id="lang-search-input"
-                placeholder="Search language..."
-                aria-label="Search language"
-                class="w-full pl-8 pr-2.5 py-1.5 text-xs liquid-glass-input text-charcoal"
-              />
-            </div>
+            <div
+              id="lang-menu-dropdown"
+              role="listbox"
+              aria-label="Available languages"
+              class="hidden xl:absolute xl:right-0 rtl:xl:right-auto rtl:xl:left-0 xl:top-full mt-2 w-full xl:w-64 max-w-[calc(100vw-2rem)] liquid-glass-dropdown p-3 shadow-editorial z-50"
+            >
+              <div class="relative mb-2.5">
+                <Search
+                  class="w-3.5 h-3.5 text-slate absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  id="lang-search-input"
+                  placeholder="Search language..."
+                  aria-label="Search language"
+                  class="w-full pl-8 pr-2.5 py-2 xl:py-1.5 text-xs liquid-glass-input text-charcoal"
+                />
+              </div>
 
-            <div class="max-h-64 overflow-y-auto space-y-0.5 pr-0.5">
-              {languages.map((lang) => (
-                <button
-                  type="button"
-                  role="option"
-                  data-lang-option={lang.code}
-                  data-lang-name={lang.name}
-                  data-lang-native={lang.nativeName}
-                  data-lang-short={lang.short}
-                  aria-selected={lang.code === 'en' ? 'true' : 'false'}
-                  class="w-full text-left px-2.5 py-1.5 rounded-sm text-xs flex items-center justify-between gap-2 text-navy hover:bg-mint/75 hover:text-agri transition-colors"
-                >
-                  <span class="truncate">
-                    <span class="font-medium">{lang.nativeName}</span>
-                    {lang.nativeName !== lang.name && (
-                      <span class="text-[11px] text-slate ml-1">({lang.name})</span>
-                    )}
-                  </span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate shrink-0">
-                    {lang.short}
-                    {lang.dir === 'rtl' ? ' • RTL' : ''}
-                  </span>
-                </button>
-              ))}
+              <div class="max-h-56 xl:max-h-64 overflow-y-auto space-y-0.5 pr-0.5" data-no-translate>
+                {languages.map((lang) => (
+                  <button
+                    type="button"
+                    role="option"
+                    data-lang-option={lang.code}
+                    data-lang-name={lang.name}
+                    data-lang-native={lang.nativeName}
+                    data-lang-short={lang.short}
+                    aria-selected={lang.code === 'en' ? 'true' : 'false'}
+                    class="w-full text-left px-2.5 py-2 xl:py-1.5 rounded-sm text-xs flex items-center justify-between gap-2 text-navy hover:bg-mint/75 hover:text-agri transition-colors"
+                  >
+                    <span class="truncate">
+                      <span class="font-medium">{lang.nativeName}</span>
+                      {lang.nativeName !== lang.name && (
+                        <span class="text-[11px] text-slate ml-1">({lang.name})</span>
+                      )}
+                    </span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate shrink-0">
+                      {lang.short}
+                      {lang.dir === 'rtl' ? ' • RTL' : ''}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         <a
           href="/request-quote"
-          class="hidden sm:inline-flex btn-primary py-2 px-3.5 xl:px-4 text-xs uppercase tracking-wider whitespace-nowrap"
+          class="hidden xl:inline-flex btn-primary py-2 px-4 text-xs uppercase tracking-wider whitespace-nowrap"
         >
           <span>Request a Quote</span>
           <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
@@ -245,7 +225,7 @@ function isActive(href: string, path: string): boolean {
         <button
           type="button"
           id="mobile-menu-open"
-          class="lg:hidden p-2 rounded-sm border border-navy/20 text-navy hover:border-agri hover:text-agri transition-colors"
+          class="xl:hidden w-11 h-11 flex items-center justify-center rounded-sm border border-navy/20 text-navy hover:border-agri hover:text-agri transition-colors shrink-0"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           aria-label="Open navigation menu"
@@ -255,19 +235,24 @@ function isActive(href: string, path: string): boolean {
       </div>
     </div>
   </nav>
+</header>
 
-  <!-- Mobile Liquid Glass Navigation Drawer -->
-  <div
-    id="mobile-nav-drawer"
-    class="fixed inset-0 z-50 hidden"
+<!-- Mobile & Tablet Liquid Glass Navigation Drawer (< 1280px) -->
+<div
+  id="mobile-nav-drawer"
+  class="fixed inset-0 z-[70] hidden opacity-0 pointer-events-none transition-opacity duration-300 xl:hidden"
     role="dialog"
     aria-modal="true"
-    aria-label="Mobile navigation"
+    aria-hidden="true"
+    aria-label="Navigation menu"
   >
-    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-navy-dark/55 backdrop-blur-sm"></div>
-    <div class="fixed top-0 right-0 bottom-0 w-full max-w-sm liquid-glass-panel text-charcoal shadow-2xl flex flex-col overflow-y-auto border-l border-agri/25">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-navy/10 bg-white/95">
-        <a href="/" class="flex items-center" data-mobile-close>
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-navy-dark/50 backdrop-blur-xs"></div>
+    <div
+      id="mobile-nav-panel"
+      class="fixed top-0 right-0 rtl:right-auto rtl:left-0 bottom-0 w-full max-w-[min(23rem,100vw)] liquid-glass-panel text-charcoal shadow-2xl flex flex-col overflow-y-auto border-l rtl:border-l-0 rtl:border-r border-agri/25 translate-x-full rtl:-translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    >
+      <div class="flex items-center justify-between px-5 py-4 border-b border-navy/10 bg-white/95 shrink-0">
+        <a href="/" class="flex items-center min-h-[44px]" data-mobile-close>
           <img
             src="/images/agrivex-global-impex-logo.webp"
             alt="Agrivex Global Impex"
@@ -279,47 +264,48 @@ function isActive(href: string, path: string): boolean {
         <button
           type="button"
           id="mobile-menu-close"
-          class="p-2 text-navy hover:text-agri rounded-sm border border-navy/15"
+          class="w-11 h-11 flex items-center justify-center text-navy hover:text-agri rounded-sm border border-navy/15 transition-colors"
           aria-label="Close navigation menu"
         >
           <X class="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
 
-      <div class="p-5 flex-1 flex flex-col justify-between gap-6">
+      <div class="p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex-1 flex flex-col justify-between gap-6">
         <ul class="space-y-1">
           {navLinks.map((item) => {
             const active = isActive(item.href, currentPath);
             if (item.hasMegaMenu) {
               return (
                 <li class="border-b border-navy/10 pb-2">
-                  <div class="flex items-center justify-between">
+                  <div class="flex items-center justify-between min-h-[44px]">
                     <a
                       href={item.href}
                       data-mobile-close
-                      class={`block py-2.5 font-semibold text-base ${
-                        active ? 'text-agri font-bold' : 'text-navy'
+                      class={`flex-1 py-2.5 font-semibold text-base ${
+                        active ? 'text-agri font-bold' : 'text-navy hover:text-agri'
                       }`}
+                      aria-current={active ? 'page' : undefined}
                     >
                       {item.label}
                     </a>
                     <button
                       type="button"
                       id="mobile-cat-toggle"
-                      class="p-2 text-navy"
+                      class="w-11 h-11 flex items-center justify-center text-navy hover:text-agri rounded-sm"
                       aria-expanded="false"
                       aria-controls="mobile-cat-list"
                       aria-label="Toggle product categories"
                     >
-                      <ChevronDown class="w-4 h-4 transition-transform" aria-hidden="true" />
+                      <ChevronDown class="w-4 h-4 transition-transform duration-200" aria-hidden="true" />
                     </button>
                   </div>
-                  <div id="mobile-cat-list" class="hidden pl-3 space-y-1 mt-1">
+                  <div id="mobile-cat-list" class="hidden pl-3 rtl:pl-0 rtl:pr-3 space-y-1 mt-1 pb-1">
                     {categories.map((cat) => (
                       <a
                         href={`/products/category/${cat.slug}`}
                         data-mobile-close
-                        class="flex items-center justify-between py-2 text-sm text-slate hover:text-navy"
+                        class="flex items-center justify-between py-2.5 px-2 text-sm text-slate hover:text-navy rounded-sm hover:bg-mint/60 min-h-[40px]"
                       >
                         <span>{cat.name}</span>
                         <span class="text-xs text-agri font-semibold">{cat.productCount}</span>
@@ -335,9 +321,10 @@ function isActive(href: string, path: string): boolean {
                 <a
                   href={item.href}
                   data-mobile-close
-                  class={`block py-2.5 font-semibold text-base ${
+                  class={`flex items-center min-h-[44px] py-2.5 font-semibold text-base ${
                     active ? 'text-agri font-bold' : 'text-navy hover:text-agri'
                   }`}
+                  aria-current={active ? 'page' : undefined}
                 >
                   {item.label}
                 </a>
@@ -347,32 +334,13 @@ function isActive(href: string, path: string): boolean {
         </ul>
 
         <div class="space-y-3 pt-2">
-          <!-- Mobile Language Selector -->
-          <div class="liquid-glass-light p-3 rounded-sm">
-            <label
-              for="mobile-lang-select"
-              class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-navy mb-1.5"
-            >
-              <Globe class="w-3.5 h-3.5 text-agri" aria-hidden="true" />
-              <span>Select Language</span>
-            </label>
-            <select
-              id="mobile-lang-select"
-              aria-label="Select Language"
-              class="w-full px-3 py-2 text-xs font-medium liquid-glass-input text-navy"
-            >
-              {languages.map((lang) => (
-                <option value={lang.code} data-no-translate>
-                  {lang.nativeName} — {lang.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          <!-- Single Language Selector mounts here automatically on mobile & tablet (< 1280px) -->
+          <div id="drawer-lang-slot" class="w-full"></div>
 
           <a
             href="/request-quote"
             data-mobile-close
-            class="btn-primary w-full justify-center text-sm"
+            class="btn-primary w-full min-h-[46px] justify-center text-sm"
           >
             <span>Request a Quote</span>
             <ArrowRight class="w-4 h-4" aria-hidden="true" />
@@ -380,7 +348,7 @@ function isActive(href: string, path: string): boolean {
 
           <div class="liquid-glass-light p-4 text-xs text-slate space-y-2">
             <div class="font-semibold text-navy uppercase tracking-wider">Direct Trade Desk</div>
-            <a href={`mailto:${company.contact.email}`} class="block hover:text-navy">
+            <a href={`mailto:${company.contact.email}`} class="block hover:text-navy break-all">
               {company.contact.email}
             </a>
             <a
@@ -389,11 +357,10 @@ function isActive(href: string, path: string): boolean {
               rel="noopener noreferrer"
               class="block text-agri font-semibold"
             >
-              WhatsApp: {company.contact.whatsappDisplay}
+              <span>WhatsApp:</span> <span data-no-translate>{company.contact.whatsappDisplay}</span>
             </a>
           </div>
         </div>
       </div>
     </div>
   </div>
-</header>

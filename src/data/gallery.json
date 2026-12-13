@@ -40,14 +40,6 @@
     "image": "/images/hero_sesame.webp"
   },
   {
-    "id": "gal-cattle-feed",
-    "title": "Livestock Feed & Alfalfa Pellets",
-    "category": "Warehouses",
-    "caption": "Pelleted cattle feed and oilseed meals staged for bulk and bagged export containers.",
-    "sourceType": "Product Catalog Photography",
-    "image": "/images/category_cattle_feed.webp"
-  },
-  {
     "id": "gal-vegetables",
     "title": "Farm-Fresh Vegetables Sourcing",
     "category": "Agricultural Farms",
@@ -94,5 +86,13 @@
     "caption": "Aromatic Indian cumin seeds checked for cleanliness and uniform grain density.",
     "sourceType": "Product Catalog Photography",
     "image": "/images/spice_cumin_seeds.webp"
+  },
+  {
+    "id": "gal-cattle-feed",
+    "title": "Livestock Feed & Alfalfa Pellets",
+    "category": "Warehouses",
+    "caption": "Pelleted cattle feed and oilseed meals staged for bulk and bagged export containers.",
+    "sourceType": "Product Catalog Photography",
+    "image": "/images/category_cattle_feed.webp"
   }
 ]

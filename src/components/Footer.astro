@@ -10,10 +10,7 @@ const quickLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
   { label: 'All Products', href: '/products' },
-  { label: 'Global Markets', href: '/global-markets' },
-  { label: 'Quality Assurance', href: '/quality-assurance' },
   { label: 'Certifications', href: '/certificates' },
-  { label: 'Gallery', href: '/gallery' },
   { label: 'Request a Quote', href: '/request-quote' },
   { label: 'Contact Us', href: '/contact' },
 ];
@@ -25,7 +22,7 @@ const quickLinks = [
   <footer class="relative bg-forest-deep text-natural overflow-hidden">
     <!-- Subtle Decorative Leaf Watermarks -->
     <svg
-      class="pointer-events-none absolute -left-10 bottom-6 w-64 h-64 text-lime opacity-[0.05] select-none"
+      class="pointer-events-none absolute left-2 bottom-6 w-52 sm:w-64 h-52 sm:h-64 text-lime opacity-[0.05] select-none"
       viewBox="0 0 128 128"
       fill="none"
       aria-hidden="true"
@@ -150,7 +147,7 @@ const quickLinks = [
                     rel="noopener noreferrer"
                     class="hover:text-lime transition-colors font-medium text-white block"
                   >
-                    {company.contact.whatsappDisplay} (WhatsApp / Direct)
+                    <span data-no-translate>{company.contact.whatsappDisplay}</span> <span>(WhatsApp / Direct)</span>
                   </a>
                   <span class="text-[11px] text-mint/65 block mt-0.5">
                     {company.contact.responseSla}
@@ -163,9 +160,9 @@ const quickLinks = [
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-7 pb-14 sm:pb-2 sm:pr-44 lg:pr-48 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mint/75">
+      <div class="pt-7 pb-20 sm:pb-2 sm:pr-44 lg:pr-48 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mint/75">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
-          <span>&copy; {currentYear} {company.legalName}. All Rights Reserved.</span>
+          <span>&copy; <span data-no-translate>{currentYear} {company.legalName}</span>. <span>All Rights Reserved.</span></span>
           <span class="hidden sm:inline opacity-40">|</span>
           <a href="/privacy-policy" class="hover:text-lime transition-colors">Privacy Policy</a>
           <span class="hidden sm:inline opacity-40">|</span>
@@ -174,11 +171,12 @@ const quickLinks = [
 
         <div class="flex items-center gap-4">
           <span class="text-mint/65">
-            Designed &amp; Developed by{' '}
+            <span>Designed &amp; Developed by</span>{' '}
             <a
               href={company.developerCredit.url}
               target="_blank"
               rel="noopener noreferrer"
+              data-no-translate
               class="text-white hover:text-lime underline underline-offset-2"
             >
               {company.developerCredit.name}

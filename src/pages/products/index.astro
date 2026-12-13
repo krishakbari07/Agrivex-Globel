@@ -43,7 +43,7 @@ const breadcrumbs = [{ label: 'Products' }];
             aria-pressed="true"
             class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm border border-forest bg-forest text-white transition-colors"
           >
-            All ({products.length})
+            {`All (${products.length})`}
           </button>
           {categories.map((cat) => (
             <button
@@ -52,7 +52,7 @@ const breadcrumbs = [{ label: 'Products' }];
               aria-pressed="false"
               class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm border border-forest/20 bg-white text-forest hover:border-forest transition-colors"
             >
-              {cat.shortName} ({cat.productCount})
+              {`${cat.shortName} (${cat.productCount})`}
             </button>
           ))}
         </div>
@@ -101,7 +101,7 @@ const breadcrumbs = [{ label: 'Products' }];
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex items-center justify-between mb-8">
         <p id="product-count" class="text-sm font-semibold text-forest">
-          Showing {products.length} commodities
+          {`Showing ${products.length} commodities`}
         </p>
         <a href="/request-quote" class="text-xs font-bold uppercase tracking-wider text-emerald hover:text-forest underline underline-offset-4">
           Need Custom Specifications? Request Quote

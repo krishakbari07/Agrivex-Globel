@@ -1,139 +1,5 @@
 [
   {
-    "id": "alfalfa-pellets",
-    "slug": "alfalfa-pellets",
-    "name": "Alfalfa Pellets",
-    "category": "cattle-feed",
-    "categoryName": "Cattle Feed",
-    "shortDescription": "High-protein dehydrated alfalfa pellets compressed for easy digestion and maximum nutrient retention in cattle.",
-    "description": "High-protein dehydrated alfalfa pellets processed and compressed for optimal digestibility, consistent fiber density, and nutrient retention for dairy and beef cattle rations.",
-    "images": ["/images/cattle_alfalfa_pellets.webp"],
-    "origin": "India",
-    "specifications": [
-      { "label": "Commodity Form", "value": "Compressed Dehydrated Pellets" },
-      { "label": "Application", "value": "Dairy & Beef Cattle Nutrition" },
-      { "label": "Quality Control", "value": "Pre-shipment Moisture & Purity Inspection" }
-    ],
-    "packaging": "25kg / 50kg PP Woven Bags & Jumbo Bags (Confirm upon inquiry)",
-    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
-    "availability": "Export Available — Subject to Seasonal Harvest Confirmation",
-    "featured": true
-  },
-  {
-    "id": "dairy-cattle-feed",
-    "slug": "dairy-cattle-feed",
-    "name": "Dairy Cattle Feed",
-    "category": "cattle-feed",
-    "categoryName": "Cattle Feed",
-    "shortDescription": "Balanced dairy ration mixture of flaked grains, corn, and essential energy supplements for dairy cows.",
-    "description": "Balanced dairy ration formulated from flaked grains, corn, and energy supplements to support consistent milk production and livestock herd health.",
-    "images": ["/images/cattle_dairy_feed.webp"],
-    "origin": "India",
-    "specifications": [
-      { "label": "Composition Base", "value": "Flaked Grains, Corn & Energy Supplements" },
-      { "label": "Application", "value": "Lactating & Dairy Herd Rations" }
-    ],
-    "packaging": "25kg / 50kg Export PP Bags (Confirm upon inquiry)",
-    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
-    "availability": "Export Available — Subject to Order Specification",
-    "featured": false
-  },
-  {
-    "id": "high-protein-mineral-mixtures",
-    "slug": "high-protein-mineral-mixtures",
-    "name": "High Protein & Mineral Mixtures",
-    "category": "cattle-feed",
-    "categoryName": "Cattle Feed",
-    "shortDescription": "Mineralized feed pellets enriched with trace minerals, calcium, and protein for herd growth and vitality.",
-    "description": "Mineralized feed pellets enriched with trace minerals, calcium, and digestible protein designed to support herd growth, metabolic balance, and vitality.",
-    "images": ["/images/cattle_protein_mineral.webp"],
-    "origin": "India",
-    "specifications": [
-      { "label": "Key Nutrients", "value": "Trace Minerals, Calcium & Protein Blend" },
-      { "label": "Form", "value": "Pellets / Granular Mixture" }
-    ],
-    "packaging": "25kg / 50kg Moisture-Barrier Bags (Confirm upon inquiry)",
-    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
-    "availability": "Export Available — Subject to Order Specification",
-    "featured": false
-  },
-  {
-    "id": "soybean-meal",
-    "slug": "soybean-meal",
-    "name": "Soybean Meal",
-    "category": "cattle-feed",
-    "categoryName": "Cattle Feed",
-    "shortDescription": "Solvent-extracted high protein soybean meal, ideal for livestock feed formulations and animal nutrition.",
-    "description": "Solvent-extracted high-protein soybean meal widely used in commercial cattle, poultry, and aquaculture feed formulations.",
-    "images": ["/images/cattle_soybean_meal.webp"],
-    "origin": "India",
-    "specifications": [
-      { "label": "Processing Method", "value": "Solvent-Extracted Meal" },
-      { "label": "Primary Use", "value": "High-Protein Livestock Feed Formulations" }
-    ],
-    "packaging": "50kg PP Bags / Jumbo Tote Bags / Bulk Container",
-    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
-    "availability": "Export Available — Year-Round Supply",
-    "featured": false
-  },
-  {
-    "id": "rice-bran-white-bran",
-    "slug": "rice-bran-white-bran",
-    "name": "Rice Bran & White Bran",
-    "category": "cattle-feed",
-    "categoryName": "Cattle Feed",
-    "shortDescription": "Nutritious de-oiled rice bran and white wheat bran, rich in dietary fiber and essential vitamins.",
-    "description": "De-oiled rice bran (DORB) and white wheat bran providing digestible fiber, natural energy, and essential vitamins for balanced cattle feed rations.",
-    "images": ["/images/cattle_rice_bran.webp"],
-    "origin": "India",
-    "specifications": [
-      { "label": "Variants", "value": "De-Oiled Rice Bran & White Wheat Bran" },
-      { "label": "Nutritional Profile", "value": "High Dietary Fiber & Essential Vitamins" }
-    ],
-    "packaging": "50kg PP Bags / Bulk Containers (Confirm upon inquiry)",
-    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
-    "availability": "Export Available — Year-Round Supply",
-    "featured": false
-  },
-  {
-    "id": "rapeseed-meal",
-    "slug": "rapeseed-meal",
-    "name": "Rapeseed Meal",
-    "category": "cattle-feed",
-    "categoryName": "Cattle Feed",
-    "shortDescription": "Mustard and rapeseed meal cake, rich in essential amino acids for livestock feed.",
-    "description": "Mustard and rapeseed meal cake rich in essential amino acids, widely exported for dairy and beef cattle protein supplementation.",
-    "images": ["/images/cattle_rapeseed_meal.webp"],
-    "origin": "India",
-    "specifications": [
-      { "label": "Commodity Type", "value": "Mustard / Rapeseed Extraction Meal Cake" },
-      { "label": "Key Attribute", "value": "Rich in Essential Amino Acids" }
-    ],
-    "packaging": "50kg PP Bags / Bulk Container",
-    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
-    "availability": "Export Available — Year-Round Supply",
-    "featured": false
-  },
-  {
-    "id": "cottonseed-meal",
-    "slug": "cottonseed-meal",
-    "name": "Cottonseed Meal",
-    "category": "cattle-feed",
-    "categoryName": "Cattle Feed",
-    "shortDescription": "High-protein cottonseed meal cake processed for beef and dairy cattle feed.",
-    "description": "High-protein cottonseed meal cake processed in Gujarat and central Indian oil mills for beef and dairy livestock nutrition.",
-    "images": ["/images/cattle_cottonseed_meal.webp"],
-    "origin": "India",
-    "specifications": [
-      { "label": "Commodity Type", "value": "Cottonseed Meal Cake" },
-      { "label": "Application", "value": "Beef & Dairy Cattle Protein Ration" }
-    ],
-    "packaging": "50kg PP Woven Bags / Container Bulk",
-    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
-    "availability": "Export Available — Year-Round Supply",
-    "featured": false
-  },
-  {
     "id": "chickpeas-chana",
     "slug": "chickpeas-chana",
     "name": "Chickpeas (Chana)",
@@ -916,6 +782,140 @@
       { "label": "Aroma Profile", "value": "Warm Pungent Gingerol Retention" }
     ],
     "packaging": "25kg Food-Grade Kraft Paper / Poly-Lined Bags",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "alfalfa-pellets",
+    "slug": "alfalfa-pellets",
+    "name": "Alfalfa Pellets",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "High-protein dehydrated alfalfa pellets compressed for easy digestion and maximum nutrient retention in cattle.",
+    "description": "High-protein dehydrated alfalfa pellets processed and compressed for optimal digestibility, consistent fiber density, and nutrient retention for dairy and beef cattle rations.",
+    "images": ["/images/cattle_alfalfa_pellets.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Form", "value": "Compressed Dehydrated Pellets" },
+      { "label": "Application", "value": "Dairy & Beef Cattle Nutrition" },
+      { "label": "Quality Control", "value": "Pre-shipment Moisture & Purity Inspection" }
+    ],
+    "packaging": "25kg / 50kg PP Woven Bags & Jumbo Bags (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Seasonal Harvest Confirmation",
+    "featured": true
+  },
+  {
+    "id": "dairy-cattle-feed",
+    "slug": "dairy-cattle-feed",
+    "name": "Dairy Cattle Feed",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Balanced dairy ration mixture of flaked grains, corn, and essential energy supplements for dairy cows.",
+    "description": "Balanced dairy ration formulated from flaked grains, corn, and energy supplements to support consistent milk production and livestock herd health.",
+    "images": ["/images/cattle_dairy_feed.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Composition Base", "value": "Flaked Grains, Corn & Energy Supplements" },
+      { "label": "Application", "value": "Lactating & Dairy Herd Rations" }
+    ],
+    "packaging": "25kg / 50kg Export PP Bags (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Order Specification",
+    "featured": false
+  },
+  {
+    "id": "high-protein-mineral-mixtures",
+    "slug": "high-protein-mineral-mixtures",
+    "name": "High Protein & Mineral Mixtures",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Mineralized feed pellets enriched with trace minerals, calcium, and protein for herd growth and vitality.",
+    "description": "Mineralized feed pellets enriched with trace minerals, calcium, and digestible protein designed to support herd growth, metabolic balance, and vitality.",
+    "images": ["/images/cattle_protein_mineral.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Key Nutrients", "value": "Trace Minerals, Calcium & Protein Blend" },
+      { "label": "Form", "value": "Pellets / Granular Mixture" }
+    ],
+    "packaging": "25kg / 50kg Moisture-Barrier Bags (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Subject to Order Specification",
+    "featured": false
+  },
+  {
+    "id": "soybean-meal",
+    "slug": "soybean-meal",
+    "name": "Soybean Meal",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Solvent-extracted high protein soybean meal, ideal for livestock feed formulations and animal nutrition.",
+    "description": "Solvent-extracted high-protein soybean meal widely used in commercial cattle, poultry, and aquaculture feed formulations.",
+    "images": ["/images/cattle_soybean_meal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Processing Method", "value": "Solvent-Extracted Meal" },
+      { "label": "Primary Use", "value": "High-Protein Livestock Feed Formulations" }
+    ],
+    "packaging": "50kg PP Bags / Jumbo Tote Bags / Bulk Container",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "rice-bran-white-bran",
+    "slug": "rice-bran-white-bran",
+    "name": "Rice Bran & White Bran",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Nutritious de-oiled rice bran and white wheat bran, rich in dietary fiber and essential vitamins.",
+    "description": "De-oiled rice bran (DORB) and white wheat bran providing digestible fiber, natural energy, and essential vitamins for balanced cattle feed rations.",
+    "images": ["/images/cattle_rice_bran.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Variants", "value": "De-Oiled Rice Bran & White Wheat Bran" },
+      { "label": "Nutritional Profile", "value": "High Dietary Fiber & Essential Vitamins" }
+    ],
+    "packaging": "50kg PP Bags / Bulk Containers (Confirm upon inquiry)",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "rapeseed-meal",
+    "slug": "rapeseed-meal",
+    "name": "Rapeseed Meal",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "Mustard and rapeseed meal cake, rich in essential amino acids for livestock feed.",
+    "description": "Mustard and rapeseed meal cake rich in essential amino acids, widely exported for dairy and beef cattle protein supplementation.",
+    "images": ["/images/cattle_rapeseed_meal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Mustard / Rapeseed Extraction Meal Cake" },
+      { "label": "Key Attribute", "value": "Rich in Essential Amino Acids" }
+    ],
+    "packaging": "50kg PP Bags / Bulk Container",
+    "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
+    "availability": "Export Available — Year-Round Supply",
+    "featured": false
+  },
+  {
+    "id": "cottonseed-meal",
+    "slug": "cottonseed-meal",
+    "name": "Cottonseed Meal",
+    "category": "cattle-feed",
+    "categoryName": "Cattle Feed",
+    "shortDescription": "High-protein cottonseed meal cake processed for beef and dairy cattle feed.",
+    "description": "High-protein cottonseed meal cake processed in Gujarat and central Indian oil mills for beef and dairy livestock nutrition.",
+    "images": ["/images/cattle_cottonseed_meal.webp"],
+    "origin": "India",
+    "specifications": [
+      { "label": "Commodity Type", "value": "Cottonseed Meal Cake" },
+      { "label": "Application", "value": "Beef & Dairy Cattle Protein Ration" }
+    ],
+    "packaging": "50kg PP Woven Bags / Container Bulk",
     "minimumOrderQuantity": "Available upon export inquiry (Client verification pending)",
     "availability": "Export Available — Year-Round Supply",
     "featured": false
