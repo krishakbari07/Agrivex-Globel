@@ -1,32 +1,128 @@
 ---
+import { FileCheck2, ShieldCheck } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import Certifications from '../components/Certifications.astro';
 import CTASection from '../components/CTASection.astro';
 
 const breadcrumbs = [{ label: 'Certifications' }];
+
+const certificateTypes = [
+  {
+    name: 'IEC',
+    icon: 'document',
+    description:
+      'Importer-Exporter Code issued by the Directorate General of Foreign Trade (DGFT) for conducting international import and export trade from India.',
+  },
+  {
+    name: 'FSSAI',
+    icon: 'shield',
+    description:
+      'Food Safety and Standards Authority of India registration and licensing framework governing food safety, hygiene, and handling standards in India.',
+  },
+  {
+    name: 'APEDA',
+    icon: 'document',
+    description:
+      'Agricultural and Processed Food Products Export Development Authority registration framework supporting regulated exports of scheduled agricultural products from India.',
+  },
+  {
+    name: 'GST',
+    icon: 'document',
+    description:
+      "Goods and Services Tax registration under India's indirect tax system, enabling compliant domestic sourcing, invoicing, and export documentation.",
+  },
+  {
+    name: 'HACCP',
+    icon: 'shield',
+    description:
+      'Hazard Analysis and Critical Control Points is a preventive food safety management system focused on identifying and controlling biological, chemical, and physical hazards.',
+  },
+  {
+    name: 'ISO',
+    icon: 'shield',
+    description:
+      'International Organization for Standardization standards provide globally recognized frameworks for quality management systems, operational consistency, and process control.',
+  },
+  {
+    name: 'PHYTOSANITARY',
+    icon: 'document',
+    description:
+      'Phytosanitary certification is issued by authorized plant quarantine authorities to attest that export consignments of plant products meet destination pest and disease standards.',
+  },
+  {
+    name: 'SPICE BOARD',
+    icon: 'document',
+    description:
+      'Spices Board India registration and quality framework overseen by the Ministry of Commerce and Industry for the regulated export of Indian spices and spice products.',
+  },
+];
 ---
 
 <Layout
   title="Certifications & Compliance | Agrivex Global Impex"
-  description="Review Agrivex Global Impex's export inspection documentation, Phytosanitary, Certificate of Analysis (COA), Fumigation, and compliance verification status."
+  description="Overview of export registrations, food safety frameworks, and compliance certificate types relevant to international agricultural trade: IEC, FSSAI, APEDA, GST, HACCP, ISO, Phytosanitary, and Spice Board."
   breadcrumbs={breadcrumbs}
 >
   <section class="relative overflow-hidden bg-gradient-to-br from-natural via-mint to-sage/75 py-16 sm:py-22 border-b border-navy/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
       <Breadcrumb items={breadcrumbs} dark={false} />
       <div class="max-w-3xl">
-        <div class="eyebrow mb-3">Verified Trade Credentials</div>
+        <div class="eyebrow mb-3">Compliance &amp; Documentation</div>
         <h1 class="font-display text-4xl sm:text-5xl font-semibold text-navy leading-tight">
           Quality &amp; Compliance Documentation
         </h1>
         <p class="mt-4 text-slate text-base sm:text-lg leading-relaxed">
-          Pre-shipment inspection certificates and transparent accreditation status for international agricultural importers.
+          An overview of key export registrations, food safety frameworks, and compliance documentation relevant to international agricultural trade.
         </p>
       </div>
     </div>
   </section>
 
-  <Certifications />
+  <section class="py-16 sm:py-20 lg:py-24 bg-ivory hairline-b overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div data-reveal class="max-w-2xl mb-10 sm:mb-12">
+        <div class="eyebrow mb-3">Compliance Overview</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest leading-tight">
+          Export Registrations &amp; Compliance Standards
+        </h2>
+        <p class="text-slate mt-3 text-base leading-relaxed">
+          Key certificate and registration categories associated with Indian agricultural exports and international food trade.
+        </p>
+      </div>
+
+      <div
+        data-stagger-grid
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"
+      >
+        {certificateTypes.map((cert) => (
+          <article
+            data-stagger-item
+            class="liquid-glass-light p-6 flex flex-col gap-4 min-w-0 h-full"
+          >
+            <div class="w-10 h-10 rounded-lg bg-mint border border-agri/15 text-agri flex items-center justify-center shrink-0">
+              {cert.icon === 'shield' ? (
+                <ShieldCheck class="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <FileCheck2 class="w-5 h-5" aria-hidden="true" />
+              )}
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg xl:text-xl font-semibold text-forest leading-snug break-words">
+                {cert.name}
+              </h3>
+              <p class="text-sm text-slate mt-2.5 leading-relaxed break-words">
+                {cert.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-8 text-xs sm:text-sm text-slate leading-relaxed max-w-4xl">
+        Note: The descriptions above explain each certificate or registration type for general informational purposes and do not confirm current ownership or validity. Applicable official documents are shared directly with verified buyers upon request during trade inquiries.
+      </p>
+    </div>
+  </section>
+
   <CTASection />
 </Layout>
