@@ -59,12 +59,17 @@ const breadcrumbs = [{ label: 'Contact Us' }];
             </div>
             <div class="min-w-0">
               <h2 class="font-display text-lg font-semibold text-forest">Email Inquiries</h2>
-              <a
-                href={`mailto:${company.contact.email}`}
-                class="text-sm font-semibold text-emerald hover:text-forest mt-1 block break-all"
-              >
-                {company.contact.email}
-              </a>
+              <div class="mt-1 space-y-1">
+                {company.contact.emails.map((email) => (
+                  <a
+                    href={`mailto:${email}`}
+                    data-no-translate
+                    class="text-sm font-semibold text-emerald hover:text-forest block break-all"
+                  >
+                    {email}
+                  </a>
+                ))}
+              </div>
               <p class="text-xs text-slate mt-1">{company.contact.responseSla}</p>
             </div>
           </div>

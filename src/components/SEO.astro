@@ -45,20 +45,29 @@ const organizationLd = {
   name: 'Agrivex Global Impex',
   url: siteUrl,
   logo: `${siteUrl}/images/agrivex-global-impex-logo.png`,
-  email: 'agrivexglobalimpex@gmail.com',
+  email: 'info@agrivexglobalimpex.com',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Ahmedabad',
     addressRegion: 'Gujarat',
     addressCountry: 'IN',
   },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'sales',
-    telephone: '+91-91061-25051',
-    email: 'agrivexglobalimpex@gmail.com',
-    availableLanguage: ['English'],
-  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      telephone: '+91-91061-25051',
+      email: 'info@agrivexglobalimpex.com',
+      availableLanguage: ['English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+91-91061-25051',
+      email: 'export@agrivexglobalimpex.com',
+      availableLanguage: ['English'],
+    },
+  ],
   sameAs: [
     'https://www.instagram.com/agrivex_global',
     'https://www.linkedin.com/company/agrivex-global/',

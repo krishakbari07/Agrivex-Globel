@@ -49,9 +49,14 @@ const breadcrumbs = [{ label: 'Privacy Policy' }];
         <h2 class="font-display text-xl font-semibold text-forest mb-2">4. Contact Regarding Privacy</h2>
         <p>
           For questions or deletion requests regarding business contact records, please email{' '}
-          <a href={`mailto:${company.contact.email}`} class="text-emerald font-semibold underline">
-            {company.contact.email}
-          </a>
+          {company.contact.emails.map((email, idx) => (
+            <>
+              <a href={`mailto:${email}`} data-no-translate class="text-emerald font-semibold underline break-all">
+                {email}
+              </a>
+              {idx < company.contact.emails.length - 1 ? ', ' : ''}
+            </>
+          ))}
           .
         </p>
       </div>

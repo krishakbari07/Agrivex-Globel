@@ -74,7 +74,7 @@ async function handleFormSubmit(form, statusEl) {
   if (!endpoint) {
     statusEl.className =
       'mt-4 p-4 rounded-sm text-sm border bg-amber-50 border-amber-300 text-amber-950 block';
-    statusEl.innerHTML = `<strong>${tr('Form endpoint not yet configured.')}</strong> <span>${tr('Please send your inquiry directly via WhatsApp or email')}</span> <a href="mailto:agrivexglobalimpex@gmail.com" class="underline font-semibold" data-no-translate>agrivexglobalimpex@gmail.com</a>.`;
+    statusEl.innerHTML = `<strong>${tr('Form endpoint not yet configured.')}</strong> <span>${tr('Please send your inquiry directly via WhatsApp or email')}</span> <a href="mailto:info@agrivexglobalimpex.com" class="underline font-semibold" data-no-translate>info@agrivexglobalimpex.com</a> / <a href="mailto:export@agrivexglobalimpex.com" class="underline font-semibold" data-no-translate>export@agrivexglobalimpex.com</a>.`;
     statusEl.focus?.();
     return;
   }
@@ -101,7 +101,7 @@ async function handleFormSubmit(form, statusEl) {
   } catch {
     statusEl.className =
       'mt-4 p-4 rounded-sm text-sm border bg-red-50 border-red-300 text-red-900 block';
-    statusEl.innerHTML = `<strong>${tr('Unable to submit online right now.')}</strong> <span>${tr('Please email or use the WhatsApp option below:')}</span> <a href="mailto:agrivexglobalimpex@gmail.com" class="underline font-semibold" data-no-translate>agrivexglobalimpex@gmail.com</a>`;
+    statusEl.innerHTML = `<strong>${tr('Unable to submit online right now.')}</strong> <span>${tr('Please email or use the WhatsApp option below:')}</span> <a href="mailto:info@agrivexglobalimpex.com" class="underline font-semibold" data-no-translate>info@agrivexglobalimpex.com</a> / <a href="mailto:export@agrivexglobalimpex.com" class="underline font-semibold" data-no-translate>export@agrivexglobalimpex.com</a>`;
   } finally {
     if (submitBtn) submitBtn.disabled = false;
     if (btnText) btnText.textContent = originalLabel;

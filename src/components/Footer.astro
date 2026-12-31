@@ -139,12 +139,17 @@ const quickLinks = [
               </li>
               <li class="flex items-start gap-3">
                 <Mail class="w-4 h-4 text-lime shrink-0 mt-1" aria-hidden="true" />
-                <a
-                  href={`mailto:${company.contact.email}`}
-                  class="hover:text-lime transition-colors break-all"
-                >
-                  {company.contact.email}
-                </a>
+                <div class="space-y-1 min-w-0">
+                  {company.contact.emails.map((email) => (
+                    <a
+                      href={`mailto:${email}`}
+                      data-no-translate
+                      class="block hover:text-lime transition-colors break-all"
+                    >
+                      {email}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li class="flex items-start gap-3">
                 <Phone class="w-4 h-4 text-lime shrink-0 mt-1" aria-hidden="true" />

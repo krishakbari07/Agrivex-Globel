@@ -3,7 +3,8 @@
 const RTL_LANGS = new Set(['ar', 'ur']);
 const PROTECTED_EXACT = new Set([
   'Agrivex Global Impex',
-  'agrivexglobalimpex@gmail.com',
+  'info@agrivexglobalimpex.com',
+  'export@agrivexglobalimpex.com',
   '+91 91061 25051',
   'MT',
   'KG',

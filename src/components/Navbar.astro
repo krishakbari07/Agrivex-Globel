@@ -361,9 +361,17 @@ function isActive(href: string, path: string): boolean {
 
           <div class="liquid-glass-light p-4 text-xs text-slate space-y-2">
             <div class="font-semibold text-navy uppercase tracking-wider">Direct Trade Desk</div>
-            <a href={`mailto:${company.contact.email}`} class="block hover:text-navy break-all">
-              {company.contact.email}
-            </a>
+            <div class="space-y-1">
+              {company.contact.emails.map((email) => (
+                <a
+                  href={`mailto:${email}`}
+                  data-no-translate
+                  class="block hover:text-navy break-all"
+                >
+                  {email}
+                </a>
+              ))}
+            </div>
             <a
               href={`https://wa.me/${company.contact.whatsappNumber}`}
               target="_blank"

@@ -17,7 +17,11 @@
     "mapExternalUrl": "https://maps.google.com/?q=Ahmedabad,Gujarat,India"
   },
   "contact": {
-    "email": "agrivexglobalimpex@gmail.com",
+    "email": "info@agrivexglobalimpex.com",
+    "emails": [
+      "info@agrivexglobalimpex.com",
+      "export@agrivexglobalimpex.com"
+    ],
     "whatsappNumber": "919106125051",
     "whatsappDisplay": "+91 91061 25051",
     "phoneListedLegacy": "+91 (124) 456-7890",
