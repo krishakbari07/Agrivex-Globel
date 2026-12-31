@@ -1,5 +1,5 @@
 ---
-import { MapPin, Mail, Phone, Clock, ExternalLink, AlertCircle } from '@lucide/astro';
+import { MapPin, Mail, Phone, Clock, ExternalLink } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -83,10 +83,6 @@ const breadcrumbs = [{ label: 'Contact Us' }];
               >
                 <span>WhatsApp Direct:</span> <span data-no-translate>{company.contact.whatsappDisplay}</span>
               </a>
-              <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-sm mt-2 flex items-start gap-1.5">
-                <AlertCircle class="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{company.contact.phoneVerificationNote}</span>
-              </p>
             </div>
           </div>
 
