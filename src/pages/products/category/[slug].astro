@@ -25,7 +25,7 @@ const breadcrumbs = [
 ---
 
 <Layout
-  title={`${category.name} Exporter | Indian Agricultural Commodities | Agrivex Global Impex`}
+  title={`${category.name} Exporter India | Agrivex Global Impex`}
   description={category.description}
   image={category.image}
   breadcrumbs={breadcrumbs}
@@ -101,6 +101,7 @@ const breadcrumbs = [
   <!-- Category Products Grid -->
   <section class="py-14 lg:py-16 bg-ivory">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="sr-only">{`${category.name} Product Catalog`}</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {categoryProducts.map((product, idx) => (
           <ProductCard

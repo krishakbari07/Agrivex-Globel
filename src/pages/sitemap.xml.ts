@@ -3,24 +3,24 @@ import categories from '../data/categories.json';
 import products from '../data/products.json';
 
 export const GET: APIRoute = ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://agrivexglobal.com').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://agrivexglobalimpex.com').replace(/\/$/, '');
 
   const staticRoutes = [
     '/',
-    '/about',
-    '/products',
-    '/global-markets',
-    '/quality-assurance',
-    '/certificates',
-    '/gallery',
-    '/contact',
-    '/request-quote',
-    '/privacy-policy',
-    '/terms',
+    '/about/',
+    '/products/',
+    '/global-markets/',
+    '/quality-assurance/',
+    '/certificates/',
+    '/gallery/',
+    '/contact/',
+    '/request-quote/',
+    '/privacy-policy/',
+    '/terms/',
   ];
 
-  const categoryRoutes = categories.map((c) => `/products/category/${c.slug}`);
-  const productRoutes = products.map((p) => `/products/${p.slug}`);
+  const categoryRoutes = categories.map((c) => `/products/category/${c.slug}/`);
+  const productRoutes = products.map((p) => `/products/${p.slug}/`);
 
   const allRoutes = [...staticRoutes, ...categoryRoutes, ...productRoutes];
 

@@ -12,8 +12,8 @@ const breadcrumbs = [{ label: 'Products' }];
 ---
 
 <Layout
-  title="Agricultural Commodities Catalog | Agrivex Global Impex"
-  description="Browse Agrivex Global Impex's export catalog of Indian cattle feed, pulses, fresh vegetables, tropical fruits, oilseeds, and whole & ground spices."
+  title="Agricultural Commodity Supplier India | Products | Agrivex Global Impex"
+  description="Browse Agrivex Global Impex's export catalog of 48 Indian agricultural commodities: cattle feed, pulses, fresh vegetables, fruits, oilseeds, and spices."
   breadcrumbs={breadcrumbs}
 >
   <!-- Page Header -->
@@ -108,6 +108,7 @@ const breadcrumbs = [{ label: 'Products' }];
         </a>
       </div>
 
+      <h2 class="sr-only">All Agricultural Export Commodities</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {products.map((product, idx) => (
           <ProductCard

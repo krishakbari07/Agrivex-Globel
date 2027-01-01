@@ -1,4 +1,6 @@
 ---
+import company from '../data/company.json';
+
 export interface BreadcrumbItem {
   label: string;
   href?: string;
@@ -33,17 +35,22 @@ const {
   productSchema,
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://agrivexglobal.com';
-const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://agrivexglobalimpex.com';
+const withTrailingSlash = (p: string) => (p === '/' || p.endsWith('/') || /\.[a-z0-9]+$/i.test(p) ? p : `${p}/`);
+const canonicalPath = withTrailingSlash(Astro.url.pathname);
+const canonicalUrl = canonical || new URL(canonicalPath, siteUrl).toString();
 const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 const isPreviewNoindex = import.meta.env.PUBLIC_PREVIEW_NOINDEX === 'true';
 const shouldNoindex = noindex || isPreviewNoindex;
+const isHomePath = canonicalPath === '/';
 
 const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Agrivex Global Impex',
-  url: siteUrl,
+  alternateName: 'Agrivex Global',
+  description: company.description,
+  url: `${siteUrl}/`,
   logo: `${siteUrl}/images/agrivex-global-impex-logo.png`,
   email: 'info@agrivexglobalimpex.com',
   address: {
@@ -74,6 +81,22 @@ const organizationLd = {
   ],
 };
 
+const websiteLd = isHomePath
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Agrivex Global Impex',
+      alternateName: 'Agrivex Global',
+      url: `${siteUrl}/`,
+      inLanguage: 'en',
+      publisher: {
+        '@type': 'Organization',
+        name: 'Agrivex Global Impex',
+        url: `${siteUrl}/`,
+      },
+    }
+  : null;
+
 const breadcrumbLd =
   breadcrumbs.length > 0
     ? {
@@ -83,7 +106,7 @@ const breadcrumbLd =
           '@type': 'ListItem',
           position: index + 1,
           name: b.label,
-          ...(b.href ? { item: `${siteUrl}${b.href}` } : {}),
+          ...(b.href ? { item: `${siteUrl}${withTrailingSlash(b.href)}` } : {}),
         })),
       }
     : null;
@@ -140,5 +163,6 @@ const productLd = productSchema
 
 <!-- Structured Data -->
 <script type="application/ld+json" set:html={JSON.stringify(organizationLd)} />
+{websiteLd && <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />}
 {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
 {productLd && <script type="application/ld+json" set:html={JSON.stringify(productLd)} />}

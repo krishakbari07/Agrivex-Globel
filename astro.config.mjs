@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://agrivexglobal.com',
+  site: process.env.SITE_URL || 'https://agrivexglobalimpex.com',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

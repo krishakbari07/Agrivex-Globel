@@ -74,7 +74,7 @@ Because this is a static website with no backend server, forms submit to a confi
    ```
 3. Optional site URL override for canonical links and `sitemap.xml`:
    ```env
-   SITE_URL=https://agrivexglobal.com
+   SITE_URL=https://agrivexglobalimpex.com
    ```
 
 If `PUBLIC_FORM_ENDPOINT` is not configured, the forms explicitly inform the user and direct them to email or WhatsApp instead of displaying a fake success message.
@@ -104,7 +104,7 @@ Because Astro generates a pure static site with zero Node.js runtime or database
 
 1. Build the final production site locally with your production domain and form endpoint:
    ```sh
-   SITE_URL=https://agrivexglobal.com PUBLIC_FORM_ENDPOINT=https://formspree.io/f/your-form-id npm run build
+   SITE_URL=https://agrivexglobalimpex.com PUBLIC_FORM_ENDPOINT=https://formspree.io/f/your-form-id npm run build
    ```
    (Ensure `PUBLIC_PREVIEW_NOINDEX` is **not** set.)
 2. Open Hostinger **hPanel -> File Manager -> `public_html`** (or connect via SFTP/FTP).
@@ -114,4 +114,4 @@ Because Astro generates a pure static site with zero Node.js runtime or database
    - Clean static directory URLs (`/about`, `/products`, `/products/onion`, etc.)
    - Gzip compression (`mod_deflate`) and browser caching (`mod_headers` / `mod_expires`)
    - **HTTPS Redirect**: Once Hostinger SSL is active on your domain, uncomment the `RewriteEngine On` HTTPS redirect block at the bottom of `.htaccess`.
-5. Confirm `https://agrivexglobal.com/sitemap.xml` and `https://agrivexglobal.com/robots.txt` resolve with HTTP `200`.
+5. Confirm `https://agrivexglobalimpex.com/sitemap.xml` and `https://agrivexglobalimpex.com/robots.txt` resolve with HTTP `200`.
